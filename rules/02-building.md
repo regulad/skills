@@ -11,7 +11,7 @@ his other projects handle it:
 - his recorded decisions: each project's AGENTS.md, and its history in
   Basic Memory's `areas/<project>-history/`;
 - his methods: how his projects set up Sentry, CI, releases, settings files
-  and licence notices.
+  and license notices.
 
 Follow an established pattern or decision rather than inventing a parallel
 one. Where his projects already solve something particular to them (glue, an
@@ -30,7 +30,7 @@ let him choose.
 logic that isn't the project's own mechanism, find the respectable,
 maintained FOSS library that already does it, and use it. That covers
 containers and codecs, protocol framing (RTP, SRTP, DNS, HTTP, protobuf),
-request signing, argument parsing, schema validation and licence notices.
+request signing, argument parsing, schema validation and license notices.
 For example, an AGPL program that writes MP4 links FFmpeg's libavformat
 instead of carrying its own muxer.
 
@@ -50,7 +50,7 @@ instead of carrying its own muxer.
   machine-readable output.
 - Experiments and reverse engineering too: search published research and the
   binaries already in hand before designing one.
-- Check the candidate against this project's licence, not only Parker's
+- Check the candidate against this project's license, not only Parker's
   default: a GPL-2.0-only project can't take Apache-2.0 code. Check that the
   library is maintained.
 - Update tools such as Dependabot wait 14 days before proposing a release
@@ -61,7 +61,7 @@ instead of carrying its own muxer.
   start, with what you checked:
   - it is the project's mechanism, and a recorded prior-art search found
     nothing adequate;
-  - every candidate's licence or EULA rules it out;
+  - every candidate's license or EULA rules it out;
   - the platform can't take the library;
   - it's trivial glue of a few dozen lines (never hand-assembled crypto);
   - a measurement shows the library is inadequate.

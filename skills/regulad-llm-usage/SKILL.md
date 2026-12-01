@@ -4,7 +4,7 @@ description: >-
   Parker's (GitHub regulad) standing rules for AI agents: commit trailers,
   commit messages and signing, Signed-off-by, text published under Parker's
   name (issue and PR comments, reviews, descriptions, emails), the
-  AI-disclosure footer, other projects' AI policies, licence text, and version
+  AI-disclosure footer, other projects' AI policies, license text, and version
   schemes. Use before any commit, amend, rebase or push; before drafting or
   posting anything on GitHub or another public channel; when contributing to
   a project Parker doesn't own; and when creating a project, setting up its
@@ -58,7 +58,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
 - **A branch's remote copy goes with the branch.** When you delete a branch,
   merged or abandoned, also delete it on every remote you pushed it to
   (`git push <remote> --delete <branch>`), in the same push as the work it
-  goes with where there is one, and `git fetch --prune` afterwards. Removing
+  goes with where there is one, and `git fetch --prune` afterward. Removing
   a worktree counts: its branch goes, and then its remote copy. Before you
   report work as done, compare `git ls-remote --heads` with the local
   branches and delete any branch of yours that is left only on a remote.
@@ -80,7 +80,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   - `!` after the scope marks a breaking change, for example
     `fix(ceph)!: fix pool import by moving storages to proxmox_storage_rbd`.
   - `<summary>` is lowercase and imperative, with no trailing period, and
-    names the resource or behaviour, for example
+    names the resource or behavior, for example
     `feat(ceph): add proxmox_ceph_mds resource`.
 
   Write a PR title as the squash commit's message, which it becomes.
@@ -106,7 +106,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   specified (a hash, a version, a URL).
 - Draft the text in chat, in a Markdown quote block that Parker can copy,
   paste and edit. Post only the text he approved, verbatim. If you change it
-  afterwards, show it again before posting.
+  afterward, show it again before posting.
 - A new issue or PR fills in the project's template exactly, not your own
   structure: its own `.github` templates, else those in its organization's
   `.github` repository. With no template, follow its recent issues. Read them
@@ -126,7 +126,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   question. Speak in his first person ("I"); the footer says who drafted it.
 - Where the project permits AI-drafted text, a terse reply is enough, often
   one sentence: "This is not possible; the module depends on xyz, which is
-  under an incompatible licence." Closing or declining something takes a
+  under an incompatible license." Closing or declining something takes a
   label and the reason: "Superseded: main already has Pillow 13.0.0.", "Not
   merging: production runs regulad/homelab's copy of this compose file."
 - Be exact, so a reader can check it: short commit SHAs, exact versions,
@@ -137,8 +137,10 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   (`owner/repo#N`, or the URL), so GitHub backlinks them: their maintainers
   see where else the problem shows up, and how far it reaches. Put one in
   backticks only when a backlink would be noise.
-- Answering a maintainer's review: "Thanks! All three are in, rebased onto
-  the latest `main`:", then one numbered item per point, in their order.
+- Answering a maintainer's review: this line, then one numbered item per
+  point, in their order.
+
+  > Thanks! All three are in, rebased onto the latest `main`:
 - **Patches by email (`git send-email`):** never suppress CCs (no
   `--suppress-cc`, `sendemail.suppresscc` or `--no-cc-cover`). Parker
   reviews the `Cc:` lines from `--dry-run` before he approves the send.
@@ -190,17 +192,17 @@ The ones known so far:
   ```
 - bpg/terraform-provider-proxmox: the standard footer is accepted.
 
-## Licence and other canonical text
+## License and other canonical text
 
-- Never write a third-party asset from memory: a licence text, a logo or
+- Never write a third-party asset from memory: a license text, a logo or
   icon's SVG path, a hash, an exact API snippet or config. Download the raw
   file (not through a fetch tool that summarizes it), check it with a script,
-  and cite its source and licence beside it. Say up front if anything was
+  and cite its source and license beside it. Say up front if anything was
   written from memory.
-- Parker's licence is AGPL-3.0-or-later, unless what the code links rules it
+- Parker's license is AGPL-3.0-or-later, unless what the code links rules it
   out: GPL-2.0-only code can't be combined with it, so flag the conflict.
   `LICENSE.md` is https://www.gnu.org/licenses/agpl-3.0.md, byte for byte,
-  and the README says "version 3 or (at your option) any later version".
+  and the README says "version 3 or (at your option) any later version."
 
 ## Versioning
 
@@ -235,7 +237,7 @@ uses). regulad/skills' own config is a working copy.
 - **Pin the `rev`s** as the Pinning rules say: a full commit SHA with the
   release tag in a `# frozen:` comment. `pre-commit autoupdate --freeze`
   writes them that way.
-- **Exclude the licence text** so the whitespace hooks never touch it.
+- **Exclude the license text** so the whitespace hooks never touch it.
 - **Install the commit-message stage too,** so `pre-commit install` installs
   both stages, and set `default_stages: [pre-commit]`. Without it, every
   hook without its own `stages` also runs at the commit-msg stage, against
@@ -259,7 +261,7 @@ uses). regulad/skills' own config is a working copy.
 ```yaml
 default_install_hook_types: [pre-commit, commit-msg]
 default_stages: [pre-commit]
-# The licence text stays exactly as published.
+# The license text stays exactly as published.
 exclude: '^LICENSE\.md$'
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks

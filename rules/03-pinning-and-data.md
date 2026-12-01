@@ -84,7 +84,7 @@ numbers are fine as they are.
   characters), or compare keyed hashes instead of values.
 - **Don't hide a secret with `sed`, `grep` or `awk`.** A multi-line value,
   such as a PEM key, slips past a line pattern, and `grep`'s context flags
-  (`-A`, `-B`, `-C`) print a secret's neighbours. Keep the value out of the
+  (`-A`, `-B`, `-C`) print a secret's neighbors. Keep the value out of the
   output in the first place.
 - **A secret that reaches a session's output is exposed,** since the
   transcript keeps it. Tell Parker at once, and rotate it before any other

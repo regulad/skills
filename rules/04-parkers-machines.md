@@ -2,9 +2,9 @@
 
 - **SSH signatures need Parker.** Pushes, fetches, signed commits and
   pam_rssh sudo all sign through Bitwarden's SSH agent, and he approves each
-  one. Tell him first, and run the command in the background. After "agent
-  refused operation", ssh waits on a passphrase prompt: stop the stuck `git`
-  or `ssh` processes, and retry when he's ready.
+  one. Tell him first, and run the command in the background. After
+  `agent refused operation`, ssh waits on a passphrase prompt: stop the
+  stuck `git` or `ssh` processes, and retry when he's ready.
 - **Read-only SSH** to one of Parker's hosts is permitted whenever you ask
   for it: name the host and what you'll read. Changing anything on a host
   still needs his approval for that change.
@@ -24,7 +24,7 @@
   becomes the Windows home before WSL sees it: use `$HOME` inside
   `-e sh -c '…'`. The Bash tool's shell inside WSL is zsh too: an unquoted
   `$var` doesn't word-split, `for path in …` overwrites `$PATH`, and
-  `$x[1h]` is a subscript. Run anything that relies on sh's behaviour with
+  `$x[1h]` is a subscript. Run anything that relies on sh's behavior with
   `bash -c '…'` or from a script file.
 - **IPv6 is first class** on Parker's networks. Record every machine or
   subnet (firewall, DNS, tailnet policy, configs) with its IPv6 addresses,

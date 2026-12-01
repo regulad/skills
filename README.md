@@ -20,7 +20,7 @@ codex plugin marketplace add regulad/skills
 codex plugin add regulad@regulad
 ```
 
-## Licence
+## License
 
 Free software, under the GNU Affero General Public License, version 3 or (at
 your option) any later version ([`LICENSE.md`](LICENSE.md)).

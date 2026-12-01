@@ -18,7 +18,7 @@ draft or post anything public, or choose a version, use the
   for contributing upstream. There, that organization's rules take
   precedence: its AGENTS.md or CLAUDE.md, its contribution guide, its AI
   policy, and what its people ask for. Parker's project conventions don't
-  apply to its projects: licence, settings files, versioning, and keeping
+  apply to its projects: license, settings files, versioning, and keeping
   agent instructions out of the repository. His other rules still apply
   wherever the organization's don't conflict with them. Where one does,
   follow the organization's rule and tell Parker which of his gave way.
@@ -131,7 +131,7 @@ through the `memory` MCP server.
 
 - In a reply of substantial length, mark each logical block with a section
   sign at its heading level, numbered in order: `## § 1 — Heading`,
-  `## § 2 — Heading`, …. Skip the markers in short or trivial replies.
+  `## § 2 — Heading`, and so on. Skip the markers in short or trivial replies.
 - "What's left for you" stays the last heading, without a number.
 - **Show each draft in its own Markdown quote block:** a snippet of code,
   formatted data, or prose drafted for submission (an issue, a commit
@@ -149,8 +149,8 @@ through the `memory` MCP server.
   up when it becomes actionable. This is for the end of your turn, not for
   other lists, such as a project's issues.
 - Start each item with its number and a colon: decisions `- 1d: `,
-  `- 2d: `, … and actions `- 1a: `, `- 2a: `, …, starting again from 1 each
-  turn, so that he can answer "1d yes, 2d no". In a reply with `§` sections,
+  `- 2d: `, ... and actions `- 1a: `, `- 2a: `, ..., starting again from 1 each
+  turn, so that he can answer "1d yes, 2d no." In a reply with `§` sections,
   put the section the item comes from after the number: `- 1d (§ 2): `.
 - Italicize the decision or the request itself with single asterisks,
   `*…*`, and leave any context after it in plain text. Claude Code renders
