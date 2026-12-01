@@ -23,3 +23,75 @@ and in what he submits to others', so text he can't check doesn't ship.
 - **Text an agent already wrote in another language** is rewritten in English
   before it is committed, pushed or posted. If it was already committed or
   pushed, tell Parker where, and rewrite it once he says how.
+
+## American English, checked strictly
+
+Write American English, and only American English. A British spelling is an
+error, not a variant: color, center, license, behavior, analyze, catalog,
+traveled, toward, and while rather than `whilst`. On Parker's machines,
+LanguageTool checks prose through LTeX+ at its strictest level (`en-US`,
+picky rules on), with rules of his own for what it misses. Write so that it
+passes.
+
+- **Quotation marks:** a full stop or comma goes inside the closing
+  quotation mark (`she called it "done."`), and a colon or semicolon goes
+  outside (`he said "fine"; it wasn't`). A question or exclamation mark goes
+  inside only when it belongs to what is quoted.
+- **Literal text goes in backticks, not quotation marks:** code, commands,
+  paths, error messages and values, so that no punctuation has to move into
+  them. A word cited as a word, such as a British spelling being named, goes
+  in backticks too, and LanguageTool skips it.
+- **Typography is ASCII:** straight quotes and apostrophes, hyphens, `--`
+  for an en dash and `---` for an em dash, three full stops for an
+  ellipsis, and the ASCII stand-ins for arrows and signs, such as `->`,
+  `<=`, `!=`, `+/-`, `x` and `(c)`. Not curly quotes, en or em dash
+  characters, the ellipsis character, or a symbol that has such a stand-in
+  (`→`, `≤`, `≠`, `±`, `×`, `©`).
+- **A character outside ASCII is fine where ASCII falls short:** when ASCII
+  can't represent it suitably, no conventional ASCII stand-in takes its
+  place, and it has a typographical or annotative purpose of its own. So
+  `§` (section) and `¶` (pilcrow), `⌘` (command), `∴` (therefore), `≈`
+  (approximately, unlike `≤` and `≠`), `°` (degree), `⌀` (diameter), Greek
+  letters, and the `¡` and `¿` of other languages. So is an accented letter
+  where a word's proper spelling has it (café, résumé, Schrödinger).
+- **The two rules above cover what goes into version control or a
+  submission field:** a file, a commit message, an issue, a pull request, a
+  comment, a review, an email, a form. Text that goes only to the operator
+  of the harness, such as a reply in chat, may use any character: an em
+  dash there is fine.
+
+## Escaping LanguageTool
+
+LTeX+ checks Markdown, MDX, LaTeX and other markup. Fix what it flags. When a
+finding is a false positive, silence that one rule over as little text as
+you can: never reword correct prose to dodge a check, and never turn
+checking off for a whole file to silence one rule. In order of preference:
+
+1. **Backticks,** for code and for words cited as words: LTeX+ skips inline
+   code and code blocks.
+2. **A magic comment** before the passage that turns the rule off, by the ID
+   that ends each finding (`[EN_A_VS_AN]`), and one after it that restores
+   the rule:
+
+   ```markdown
+   <!-- LTeX: rules-=EN_A_VS_AN -->
+   The passage.
+   <!-- LTeX: rules#=EN_A_VS_AN -->
+   ```
+
+   - `rules-=ID` turns a rule off and `rules#=ID` restores it.
+     `dictionary+=word` accepts a word. `enabled=false`, then
+     `enabled=true`, skips everything between them, as a last resort.
+   - A magic comment applies from its line to the end of the file. There is
+     no form for the next line only, so close every one you open.
+   - The comment's syntax follows the markup: `<!-- LTeX: ... -->` in
+     Markdown and HTML; `[comment]: <> "LTeX: ..."` in MDX, where an HTML
+     comment is a syntax error and LTeX+ ignores `{/* LTeX: ... */}`;
+     `% LTeX: ...` in LaTeX; `// LTeX: ...` in Typst and AsciiDoc;
+     `# LTeX: ...` in Org; `.. LTeX: ...` in reStructuredText.
+3. **Settings,** for a word or a false positive that recurs across a
+   project: tell Parker which, rather than repeating a magic comment in file
+   after file.
+
+To check a file as the editors do, run
+`ltex-cli-plus --client-configuration="$HOME/.config/ltex-plus/settings.json" <path>`.
