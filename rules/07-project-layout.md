@@ -33,3 +33,16 @@ neatness and nothing else, so what a tool needs always comes first.
 - **Record each placement in the project's AGENTS.md:** what moved out of
   the root and how its tools find it, and what stays in the root and which
   tool requires it.
+
+## Editor settings
+
+- **A project's `.gitignore` keeps editor settings out of version
+  control,** except those that pre-commit hooks need in order to run, and
+  those that configure tooling for this particular project. Those are
+  committed. An additional LanguageTool dictionary, holding the words the
+  project uses that LanguageTool doesn't know, is one of them.
+- **Editor directories aren't ignored globally,** so that those exceptions
+  can be committed: Parker's global gitignore lists none of `.claude/`,
+  `.vscode/` or `.idea/` (only `.claude/settings.local.json`). Nothing else
+  keeps them out of a commit, so check what a commit takes from them, and
+  have the project's `.gitignore` ignore the rest.
