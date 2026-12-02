@@ -62,10 +62,19 @@ passes.
 
 ## Escaping LanguageTool
 
-LTeX+ checks Markdown, MDX, LaTeX and other markup. Fix what it flags. When a
-finding is a false positive, silence that one rule over as little text as
-you can: never reword correct prose to dodge a check, and never turn
-checking off for a whole file to silence one rule. In order of preference:
+LTeX+ checks Markdown, MDX, LaTeX and other markup. Fix what it flags where
+the text is wrong.
+
+**Never reword the proper wording to avoid a finding.** A term of the trade
+(`gitignore`), a name, or any other word that is the right one stays as it
+is, though LanguageTool doesn't know it: give the word a dictionary entry
+instead (2 and 3 below), which is what the dictionary is for. A rewording
+loses the proper term, and leaves the dictionary without the word the next
+time it comes up.
+
+When a finding is a false positive, silence that one rule over as little
+text as you can, and never turn checking off for a whole file to silence
+one rule. In order of preference:
 
 1. **Backticks,** for code and for words cited as words: LTeX+ skips inline
    code and code blocks.
