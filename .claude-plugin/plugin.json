@@ -7,5 +7,6 @@
   },
   "homepage": "https://github.com/regulad/skills",
   "repository": "https://github.com/regulad/skills",
-  "license": "AGPL-3.0-or-later"
+  "license": "AGPL-3.0-or-later",
+  "hooks": "./hooks/claude-code.json"
 }

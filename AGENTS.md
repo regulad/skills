@@ -11,6 +11,12 @@ where they are: a project's notes on its own workings, in its AGENTS.md, and
 machine-local extensions describing what dotfiles installs (such as the
 Vencord clone's desktop-discord skill), in dotfiles.
 
+Keep it as harness-agnostic as possible. A rule, a skill, or a hook here
+serves every harness that loads the plugin, Claude Code and Codex today, so
+write for all of them. Only what names one harness's own tools or behavior
+belongs to that harness, and it goes where only that harness loads it:
+Claude Code's in `rules/99-claude-code.md` (below).
+
 ## How it is consumed
 
 - regulad/dotfiles installs the marketplace and its plugin, `regulad@regulad`,
@@ -43,6 +49,18 @@ Vencord clone's desktop-discord skill), in dotfiles.
   `skills/reinit/` is `/regulad:reinit`, which Parker runs to read them back
   into a running session. The hooks and `reinit` each list the files by
   name, so a file added, renamed or removed here changes both.
+- `hooks/hooks.json`, which every harness loads, adds the shared files.
+  `rules/99-claude-code.md` holds the rules that name Claude Code's own tools,
+  and `hooks/claude-code.json` adds it; only `.claude-plugin/plugin.json`
+  names that file, so only Claude Code loads it.
+- Codex has a manifest of its own, `.codex-plugin/plugin.json`, with no
+  `hooks`, so that it never reads the Claude manifest's. Codex takes the
+  first of `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` it
+  finds (`DISCOVERABLE_PLUGIN_MANIFEST_PATHS`, in
+  `codex-rs/exec-server-protocol/src/protocol.rs` of `openai/codex`), and a
+  manifest's `hooks`
+  replaces `hooks/hooks.json` there, where Claude Code merges the two. Keep
+  the two manifests' other fields the same.
 - Each file in `rules/` stands on its own, with its own `#` heading and no
   reference to another file's text: the hooks run in parallel, so the files
   reach the session in no fixed order.
@@ -56,8 +74,9 @@ Vencord clone's desktop-discord skill), in dotfiles.
   ([marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace),
   [manifest](https://code.claude.com/docs/en/plugins/manifest-reference)).
   The plugin is the repository root, `./`.
-- Codex's manifest and marketplace are its own files
-  ([Codex plugins](https://developers.openai.com/codex/plugins/build)).
+- `.codex-plugin/plugin.json` is Codex's manifest. Codex reads the
+  marketplace from `.claude-plugin/marketplace.json`, as a legacy-compatible
+  catalog ([Codex plugins](https://developers.openai.com/codex/plugins/build)).
 
 ## Limits that shape the files
 

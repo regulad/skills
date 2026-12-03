@@ -7,6 +7,8 @@ disable-model-invocation: true
 #
 # One line per file in rules/, in name order, the same files the hooks read.
 # Adding, renaming or removing a rules file means changing this list too.
+# 99-claude-code.md is Claude Code's alone (hooks/claude-code.json), and a
+# skill's !`cat` lines run only in Claude Code, so it is listed here too.
 # No wildcard: Claude Code can't tell that `cat <dir>/*.md` only reads, so in
 # auto mode it hands that line to Claude as a command to run instead of
 # running it (tested with Claude Code 2.1.318). A plain `cat` of one file runs
@@ -36,6 +38,7 @@ no task in progress, say in one line that the rules are loaded.
 If the rules don't appear below, or stand only as placeholders, read every
 file in `${CLAUDE_PLUGIN_ROOT}/rules/` (in Codex, this plugin's `rules/`
 directory, two levels above this file) in name order, and then resume.
+Outside Claude Code, skip `99-claude-code.md`, which is Claude Code's alone.
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/01-working-with-parker.md`
 
@@ -52,3 +55,5 @@ directory, two levels above this file) in name order, and then resume.
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/07-project-layout.md`
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/08-statistics.md`
+
+!`cat ${CLAUDE_PLUGIN_ROOT}/rules/99-claude-code.md`
