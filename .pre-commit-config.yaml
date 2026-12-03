@@ -40,3 +40,11 @@ repos:
         entry: '\b(TODO|FIXME)\b(?!\(#\d+\))'
         exclude_types: [markdown]
         exclude: '^\.pre-commit-config\.yaml$'
+      # Each rules file reaches a session as one hook's additionalContext,
+      # which Claude Code cuts short above 10,000 characters; the script says
+      # how it counts.
+      - id: rules-under-hook-limit
+        name: Each rules file stays within Claude Code's 10,000-character hook limit
+        language: python
+        entry: python tools/check-rules-length.py
+        files: '^rules/.*\.md$'

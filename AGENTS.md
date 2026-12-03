@@ -66,7 +66,8 @@ Vencord clone's desktop-discord skill), in dotfiles.
   to read the file
   ([Add context for Claude](https://code.claude.com/docs/en/hooks#add-context-for-claude)).
   Keep every file in `rules/` well under it, and split a file rather than
-  trim the rules.
+  trim the rules. The `rules-under-hook-limit` pre-commit hook
+  (`tools/check-rules-length.py`) refuses a commit that takes one over it.
 - Codex caps each hook message at about 2,500 tokens unless the hook sets
   `additionalContextLimit`, and runs a new or changed hook only after it is
   trusted in `/hooks` ([Codex hooks](https://developers.openai.com/codex/hooks)).
