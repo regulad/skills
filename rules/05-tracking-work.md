@@ -14,7 +14,7 @@ How far a to-do list escalates depends on how long it has to live.
   - A `TODO` or `FIXME` in code names its issue, as `TODO(#123): …`. The
     pre-commit starter's `todo-needs-issue` hook refuses one without it.
     Don't set up automation that opens issues from comments, such as
-    todo-to-issue-action.
+    `todo-to-issue-action`.
   - Before opening an issue or commenting on one, show Parker the proposed
     text in a quote block, with the AI-disclosure footer, and wait for his
     go-ahead. Only then post it with `gh`, verbatim. The `regulad-llm-usage`
@@ -28,7 +28,7 @@ How far a to-do list escalates depends on how long it has to live.
 - **Nothing goes in `.claude/`, `.codex/` or another harness's folder unless
   it's that harness's own:** its settings (`.claude/settings.json`), or what
   the harness itself makes there, such as `.claude/worktrees/`. No plans,
-  notes or history in those folders.
+  notes, or history in those folders.
 - **Every project keeps a history.** When a piece of work is done, after its
   applies or releases, add an entry: what was done, with the findings a later
   session could use (what a tool really does, what failed and why, what was

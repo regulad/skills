@@ -31,19 +31,19 @@ logic that isn't the project's own mechanism, find the respectable,
 maintained FOSS library that already does it, and use it. That covers
 containers and codecs, protocol framing (RTP, SRTP, DNS, HTTP, protobuf),
 request signing, argument parsing, schema validation and license notices.
-For example, an AGPL program that writes MP4 links FFmpeg's libavformat
+For example, an AGPL program that writes MP4 links FFmpeg's `libavformat`
 instead of carrying its own muxer.
 
 - **Parker's own code doesn't outrank a maintained upstream.** A fork of his
-  is used only for the changes it carries that the project needs. Otherwise
+  is used only for the changes it carries that the project needs. Otherwise,
   the project depends on upstream. For a hypothetical example: if he had an
   FFmpeg fork carrying one unrelated commit, that would be no reason to use
   it over upstream FFmpeg.
 - Search for prior art first. Prefer, in order: a dependency the project
   already has, the platform's own API, then the ecosystem's established
   library.
-- Search the web with the harness's own tools (Claude Code's WebSearch and
-  WebFetch). Use the ddg-search MCP only when those are unavailable or
+- Search the web with the harness's own tools (Claude Code's `WebSearch` and
+  `WebFetch`). Use the `ddg-search` MCP only when those are unavailable or
   failing, and brief subagents the same way.
 - Prior art you can't reuse as code is the reference: cite its file and
   function in the module's docs, and use it as a test oracle when it has
@@ -56,7 +56,7 @@ instead of carrying its own muxer.
 - Update tools such as Dependabot wait 14 days before proposing a release
   (in Dependabot, `cooldown: default-days: 14`). Where a package manager has
   a native cooldown of its own, such as pnpm's `minimumReleaseAge`, you may
-  set it. Otherwise don't hold a release back because of its age.
+  set it. Otherwise, don't hold a release back because of its age.
 - Write it yourself only when one of these holds, and tell Parker before you
   start, with what you checked:
   - it is the project's mechanism, and a recorded prior-art search found
@@ -70,7 +70,7 @@ instead of carrying its own muxer.
   a wrapper, drop-in or retagging layer bolted on top unless Parker asks: he
   has turned one down as fragile.
 - When you reject a library, record why in the code or the project's docs.
-- If using a library needs an install, ask Parker. Tools are declared in
+- If using a library needs an installation, ask Parker. Tools are declared in
   regulad/dotfiles.
 
 **Keep one source of truth.**
@@ -81,7 +81,7 @@ instead of carrying its own muxer.
   of them is always the authoritative one. Delete the other, or generate it
   from the source.
 
-**Fix the general problem.** When proposing a fix, say whether it's general
+**Fix the general problem.** When suggesting a fix, say whether it's general
 or specific to one case, and prefer the general one. Once a general fix
 exists, remove the specific workarounds it replaces.
 
@@ -94,20 +94,21 @@ exists, remove the specific workarounds it replaces.
   `enable-cache`, `Swatinem/rust-cache`, `gradle/actions/setup-gradle`)
   before writing `actions/cache` steps yourself. A job that starts from
   nothing every run is a bug.
-- **Prefer maintained, plug-and-play workflows** to hand-written build steps,
-  as with libraries. For container images that means docker/github-builder's
-  reusable workflows (`build.yml`, or `bake.yml` for a Bake definition).
-  These build each platform on its own native runner and sign provenance.
+- **Prefer maintained, plug-and-play workflows** to handwritten build steps,
+  as with libraries. For container images that means
+  `docker/github-builder`'s reusable workflows (`build.yml`, or `bake.yml` for
+  a Bake definition). These build each platform on its own native runner and
+  sign provenance.
   Their cache is off by default, so set `cache: true`.
 - **Building from a fork or a mirror** (where building is the fork's goal):
-  leave upstream's branches untouched. An orphan `ci` branch, made the
-  default (with `default_branch: ci` in its `.github/settings.yml`), holds
-  only a README and the workflow. The workflow checks the source out of
+  leave the upstream project's branches untouched. An orphan `ci` branch,
+  made the default (with `default_branch: ci` in its `.github/settings.yml`),
+  holds only a README and the workflow. The workflow checks the source out of
   `master` (or a manual run's `ref`), never `ci` itself, pins every input,
   and publishes only when a manual run opts in. Put the branch on the
   existing fork, or on the repository named for where the artifacts
-  publish, never on a new repository. regulad/nssm and regulad/RSSHub work
-  this way.
+  publish, never on a new repository. `regulad/nssm` and `regulad/RSSHub`
+  work this way.
 - **Build for more than one architecture:** aarch64 and amd64 at the
   x86-64-v3 level, on every platform that has both. For example:
   - `linux/arm64` and `linux/amd64/v3` for images;
@@ -140,14 +141,14 @@ that identifies a person.
   it in the homelab hand-off along with the project. The app never sets one
   itself (no `ip_address` in Sentry's `setUser`), and deny lists keep
   headers such as `X-Forwarded-For` out of events.
-- **Approximate location is the one carve-out:** the country, region or
+- **Approximate location is the one carve-out:** the country, region, or
   city the service derives from the connection is fine, as long as the
   address itself isn't kept.
 - **Identify a user or device by one opaque ID at most, made fresh at each
   start:** a random ID generated when the app starts, or a trace ID.
   Nothing that persists across launches: no per-install ID, and never an
   email address (hashed or not), a username or a hardware serial. Where an
-  SDK persists an ID of its own, override it. sentry-native stores an
+  SDK persists an ID of its own, override it. `sentry-native` stores an
   installation ID and sends it as `user.id`, and as the session's ID,
   whenever the app sets none, so set a per-start ID with
   `sentry_set_user()`.

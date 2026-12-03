@@ -1,0 +1,5 @@
+# Editor settings stay out of the repository, except the LTeX+ dictionary of
+# this project's own words, which every client and the ltex-plus hook read.
+.vscode/*
+!.vscode/ltex.dictionary.en-US.txt
+.idea/

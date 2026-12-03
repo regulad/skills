@@ -28,6 +28,12 @@ repos:
     rev: f00599350f1d22c14f431b4e458f1076124c0c0d  # frozen: v2.9.0
     hooks:
       - id: conventional-commits
+  # Prose in markup, checked by LTeX+ with the settings regulad/dotfiles
+  # installs. CI has neither, and runs pre-commit with SKIP=ltex-plus.
+  - repo: https://github.com/regulad/pre-commit-hooks
+    rev: 95be5543d45caa0cdabc7aa49a817718d32cbe38  # frozen: v0.1.0
+    hooks:
+      - id: ltex-plus
   # A TODO or FIXME names its GitHub issue, as TODO(#123). Markdown and this
   # file use the words without being sentinels.
   - repo: local

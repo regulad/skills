@@ -30,8 +30,8 @@ Claude Code's in `rules/99-claude-code.md` (below).
   ([manage plugins](https://code.claude.com/docs/en/plugins/install)).
 - Every commit on `master` reaches every machine, so each one stands on its
   own: manifests that validate, hooks that run, rules that read complete.
-- After pushing, update the installs on the machine you're on, so the change
-  is live without waiting for the next apply: run
+- After pushing, update the installations on the machine you're on, so the
+  change is live without waiting for the next apply: run
   `claude plugin marketplace update regulad`, then
   `claude plugin update regulad@regulad`. On a Windows host, run the same in
   each WSL instance that has Claude Code (`wsl --list` names them), through
@@ -43,8 +43,8 @@ Claude Code's in `rules/99-claude-code.md` (below).
 ## What goes where
 
 - `rules/`: the always-on rules, as plain Markdown. The plugin's
-  [SessionStart](https://code.claude.com/docs/en/hooks#sessionstart) and
-  [SubagentStart](https://code.claude.com/docs/en/hooks#subagentstart) hooks
+  [`SessionStart`](https://code.claude.com/docs/en/hooks#sessionstart) and
+  [`SubagentStart`](https://code.claude.com/docs/en/hooks#subagentstart) hooks
   add them to every session and subagent, one hook per file.
   `skills/reinit/` is `/regulad:reinit`, which Parker runs to read them back
   into a running session. The hooks and `reinit` each list the files by
@@ -65,7 +65,7 @@ Claude Code's in `rules/99-claude-code.md` (below).
   reference to another file's text: the hooks run in parallel, so the files
   reach the session in no fixed order.
 - `hooks/emit-rules.sh` turns one rules file into the hook's JSON. It's POSIX
-  `sh` and `awk`, because it runs under Git Bash, macOS and Linux alike.
+  `sh` and `awk`, because it runs under Git Bash, macOS, and Linux alike.
 - `skills/<name>/SKILL.md`: the skills, which load when a task calls for
   them. Both tools find them under `skills/`
   ([Claude Code skills](https://code.claude.com/docs/en/skills),

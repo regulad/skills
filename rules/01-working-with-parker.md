@@ -12,7 +12,7 @@ draft or post anything public, or choose a version, use the
   the skill are the instructions. A project's own AGENTS.md or CLAUDE.md
   holds only what is specific to how that project works: its mechanism, its
   commands, its pitfalls, its deliberate exceptions. Never put a general rule
-  there. regulad/.github's AGENTS.md shows the shape to follow.
+  there. `regulad/.github`'s AGENTS.md shows the shape to follow.
 - **Another organization's workspace** is an employer's or client's
   repository or environment, or someone else's project, including a fork kept
   for contributing upstream. There, that organization's rules take
@@ -20,7 +20,7 @@ draft or post anything public, or choose a version, use the
   policy, and what its people ask for. Parker's project conventions don't
   apply to its projects: license, settings files, versioning, and keeping
   agent instructions out of the repository. His other rules still apply
-  wherever the organization's don't conflict with them. Where one does,
+  wherever the organization's rules don't conflict with them. Where one does,
   follow the organization's rule and tell Parker which of his gave way.
 - **In a fork,** don't spend time writing pipelines, pre-commit hooks or
   AGENTS.md rules, unless that is an explicit goal of the fork.
@@ -35,7 +35,7 @@ draft or post anything public, or choose a version, use the
   services his projects use: hosting, production deployments, secrets,
   Sentry DSNs and every cloud provider's configuration. From another
   project, never set these up yourself. Write a hand-off for a homelab agent
-  that says only what the project needs (its objects, values and outputs),
+  that says only what the project needs (its objects, values, and outputs),
   and show it to Parker in a quote block. Leave out what's out of scope,
   "don't" and "not now" lines, and cautions that belong to the receiving
   agent: raise those with Parker in chat.
@@ -48,8 +48,8 @@ draft or post anything public, or choose a version, use the
   `.sops.yaml` at the repository's root encrypts files named
   `*.sops.<json|yaml|yml|env>` to two age keys: Parker's local SOPS key, and
   a key made only for this repository, whose private half CI gets as the
-  `SOPS_AGE_KEY` secret from homelab's `tofu/github`. regulad/doppelganger's
-  `.sops.yaml` is the pattern.
+  `SOPS_AGE_KEY` secret from homelab's `tofu/github`.
+  `regulad/doppelganger`'s `.sops.yaml` is the pattern.
 
 ## Basic Memory
 
@@ -114,7 +114,7 @@ through the `memory` MCP server.
   share a folder, so one's cleanup can't delete another's work.
 - Anything a later session needs goes somewhere durable: the project's own
   repository (its AGENTS.md or docs), Basic Memory, or a location
-  Parker names. Never point a note, a doc or a hand-off at a scratch path as
+  Parker names. Never point a note, a doc, or a hand-off at a scratch path as
   if it will still be there.
 - **One exception, for hand-offs:** to pass a file to another agent running
   on the same machine, create it with the system's own temporary-file tool
@@ -136,7 +136,7 @@ through the `memory` MCP server.
 - **Show each draft in its own Markdown quote block:** a snippet of code,
   formatted data, or prose drafted for submission (an issue, a commit
   message, release notes, a pull request, a comment), so what would be
-  submitted stands apart from the conversation around it.
+  submitted stands apart from the surrounding conversation.
 
 ## Ending a turn
 
@@ -154,7 +154,7 @@ through the `memory` MCP server.
   put the section the item comes from after the number: `- 1d (§ 2): `.
 - Italicize the decision or the request itself with single asterisks,
   `*…*`, and leave any context after it in plain text. Claude Code renders
-  no underline, and underscores break on snake_case names.
+  no underline, and underscores break on `snake_case` names.
 - For example:
 
   ```markdown

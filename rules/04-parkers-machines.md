@@ -1,13 +1,13 @@
 # Parker's machines
 
 - **SSH signatures need Parker.** Pushes, fetches, signed commits and
-  pam_rssh sudo all sign through Bitwarden's SSH agent, and he approves each
-  one. Tell him first, and run the command in the background. After
+  `pam_rssh` sudo all sign through Bitwarden's SSH agent, and he approves
+  each one. Tell him first, and run the command in the background. After
   `agent refused operation`, ssh waits on a passphrase prompt: stop the
   stuck `git` or `ssh` processes, and retry when he's ready.
 - **Read-only SSH** to one of Parker's hosts is permitted whenever you ask
   for it: name the host and what you'll read. Changing anything on a host
-  still needs his approval for that change.
+  still requires his approval for that change.
 - **Elevated work goes in one script and one process:** one UAC or sudo
   prompt, progress written to a file, and in-process APIs rather than a loop
   of console programs (`EventLogSession.GlobalSession.ClearLog()`, not
@@ -24,7 +24,7 @@
   `$SHELL` when that is bash or zsh
   ([environment variables](https://code.claude.com/docs/en/env-vars)), and
   Codex runs `<login shell> -lc '…'` and ignores `$SHELL`
-  ([openai/codex#48678](https://github.com/openai/codex/issues/48678)).
+  ([`openai/codex#48678`](https://github.com/openai/codex/issues/48678)).
   Parker's login shell is zsh in WSL and on the Macs.
   When it is zsh:
   - an unquoted `$var` doesn't word-split, and an unmatched glob, such as the

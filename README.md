@@ -1,4 +1,4 @@
-# skills
+# `skills`
 
 [regulad](https://github.com/regulad)'s rules and skills for coding agents, as
 a plugin marketplace for

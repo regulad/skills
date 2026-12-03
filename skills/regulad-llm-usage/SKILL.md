@@ -23,10 +23,10 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   - Parker asks for that change.
   - He approved it in advance, for example "commit as you go" for a task.
   - The way the work is done needs a commit. In regulad/homelab, for
-    example, alock applies only from commits, so an agent in its own
+    example, `alock` applies only from commits, so an agent in its own
     worktree commits on that worktree's branch before applying.
 
-  Otherwise leave changes uncommitted.
+  Otherwise, leave changes uncommitted.
 - Push your commits, unless Parker says otherwise.
 - An approval covers only what it names: one change, one task, or one
   repository's stated workflow.
@@ -42,7 +42,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   ```
 
   Each line is spelled, capitals included, exactly as that vendor's own tool
-  writes it. Codex checks for its exact string (openai/codex,
+  writes it. Codex checks for its exact string (`openai/codex`,
   `codex-rs/ext/git-attribution`), so any other spelling gets a second
   trailer added. Add the trailer with `git commit --trailer '<line>'`. Keep
   every trailer already there, a contributor's `Co-Authored-By` included, and
@@ -65,14 +65,14 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   Branches a tool owns, such as Dependabot's, go away when their pull
   requests close; leave them alone.
 - **Commit messages and PR titles follow the project's precedent wherever
-  it has one:** its CONTRIBUTING, PR template or PR-title check, or a
+  it has one:** its `CONTRIBUTING`, PR template or PR-title check, or a
   consistent style in its `git log` and recently merged PR titles. A squash
   merge turns the PR title into a commit subject, so the two count as one
   style.
-- **Where there is no precedent,** because the project is new or its history
-  has no consistent style, use Conventional Commits,
+- **Where there is no precedent,** because the project is new, or its
+  history has no consistent style, use Conventional Commits,
   `<type>(<scope>): <summary>`, as regulad/homelab and Parker's PRs to
-  bpg/terraform-provider-proxmox do:
+  `bpg/terraform-provider-proxmox` do:
   - `<type>` says what kind of change it is: `feat`, `fix`, `docs`,
     `refactor`, `perf`, `test`, `ci`, `build` or `chore`.
   - `<scope>` is the area changed, in the project's own terms: `ceph`,
@@ -88,7 +88,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
 ## Signed-off-by
 
 - Never add `Signed-off-by` with Parker's identity, whether by `-s`,
-  `--signoff`, a hand-written line or `git interpret-trailers`, unless he has
+  `--signoff`, a handwritten line or `git interpret-trailers`, unless he has
   signed off on those specific commits. None of these is his sign-off: a DCO
   check, a CI failure, his being the committer, his sign-off on other
   commits, or a request to commit, push or open a PR.
@@ -113,7 +113,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   before drafting. A reply needs no template.
 - **An undisclosed vulnerability,** Parker's finding or one upstream hasn't
   published, stays out of everything public until it's disclosed: commits,
-  history entries, code comments, issues and PRs. Describe its fix
+  history entries, code comments, issues, and PRs. Describe its fix
   neutrally, without saying what it prevents, and ask Parker how to report
   it. Basic Memory's `areas/security-disclosures` lists the ones in
   progress.
@@ -127,8 +127,8 @@ conflict with them ([Other organizations' projects](#other-organizations-project
 - Where the project permits AI-drafted text, a terse reply is enough, often
   one sentence: "This is not possible; the module depends on xyz, which is
   under an incompatible license." Closing or declining something takes a
-  label and the reason: "Superseded: main already has Pillow 13.0.0.", "Not
-  merging: production runs regulad/homelab's copy of this compose file."
+  label and the reason: "Superseded: `main` is already on Pillow 13.0.0.",
+  "Not merging: production runs regulad/homelab's copy of this compose file."
 - Be exact, so a reader can check it: short commit SHAs, exact versions,
   issue and PR numbers, and paths, flags and identifiers in backticks. Cite
   only commits that have been pushed: an unpushed SHA resolves to nothing for
@@ -143,7 +143,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   > Thanks! All three are in, rebased onto the latest `main`:
 - **Patches by email (`git send-email`):** never suppress CCs (no
   `--suppress-cc`, `sendemail.suppresscc` or `--no-cc-cover`). Parker
-  reviews the `Cc:` lines from `--dry-run` before he approves the send.
+  reviews the `Cc:` lines from `--dry-run` before he approves sending them.
 - Every draft ends with the AI-disclosure footer, in the draft itself and
   not only when it is posted. It names the model as your system prompt
   states it, and the model's ID:
@@ -171,9 +171,11 @@ CONTRIBUTING, AGENTS.md and any AI or LLM policy (often in the organization's
 the footer and the trailers above, and the rest of this skill still applies.
 The ones known so far:
 
-- Ansible orgs (ansible, ansible-collections, ansible-community): an
+<!-- LTeX: rules-=EN_A_VS_AN -->
+- Ansible orgs (`ansible`, `ansible-collections`, `ansible-community`): an
   `Assisted-by:` line opens the issue or PR body, above the template. It
   names the model as your system prompt states it, and the model's ID:
+  <!-- LTeX: rules#=EN_A_VS_AN -->
 
   ```
   Assisted-by: Claude Opus 5.5 (`claude-opus-5-5`), which drafted this issue; reviewed by @regulad.
@@ -190,15 +192,15 @@ The ones known so far:
   ```
   An LLM (Claude Opus 5.5) was used to draft this issue and conform findings to the issue template. I have a full understanding of the issue at hand, per the LLM policy.
   ```
-- bpg/terraform-provider-proxmox: the standard footer is accepted.
+- `bpg/terraform-provider-proxmox`: the standard footer is accepted.
 
 ## License and other canonical text
 
-- Never write a third-party asset from memory: a license text, a logo or
-  icon's SVG path, a hash, an exact API snippet or config. Download the raw
-  file (not through a fetch tool that summarizes it), check it with a script,
-  and cite its source and license beside it. Say up front if anything was
-  written from memory.
+- Never write a third-party asset from memory: a license text, the SVG path
+  of a logo or icon, a hash, or an exact API snippet or config. Download the
+  raw file (not through a fetch tool that summarizes it), check it with a
+  script, and cite its source and license beside it. Say up front if
+  anything was written from memory.
 - Parker's license is AGPL-3.0-or-later, unless what the code links rules it
   out: GPL-2.0-only code can't be combined with it, so flag the conflict.
   `LICENSE.md` is https://www.gnu.org/licenses/agpl-3.0.md, byte for byte,
@@ -207,25 +209,26 @@ The ones known so far:
 ## Versioning
 
 - A program that exposes an API to other programs or over a network (a
-  library, a plugin, a daemon or server with an HTTP, gRPC or MCP interface)
-  uses Semantic Versioning (https://semver.org). The version tracks that API:
-  major for a breaking change, minor for an addition, patch for a fix.
+  library, a plugin, or a daemon or server with an HTTP, gRPC, or MCP
+  interface) uses Semantic Versioning (https://semver.org). The version
+  tracks that API: major for a breaking change, minor for an addition, patch
+  for a fix.
 - A program that only makes outgoing connections, or that only a person uses
-  (a desktop app, a command-line tool meant for a person, a bot or client
+  (a desktop app, a command-line tool meant for a person, or a bot or client
   that only calls out), uses its release date: `YYYY.M.D`, as in
   `2026.11.21`. Write the month and day without leading zeros: `2026.1.5`,
-  not `2026.01.05`. Cargo and npm reject leading zeros as invalid semver, and
+  not `2026.01.05`. Cargo and npm reject leading zeros as invalid SemVer, and
   PEP 440 strips them anyway.
 - A second release on the same day appends `_1`, then `_2` and so on, as in
   `2026.11.21_1`, wherever the packaging format accepts it (git tags and
   container image tags do). Python (PEP 440), Cargo and npm reject the
   underscore. In those, ask Parker before a second release that day.
-- In Go, tag a date version without the `v`: `2026.11.21`, as cloudflared
+- In Go, tag a date version without the `v`: `2026.11.21`, as `cloudflared`
   does. Go reads it as a plain tag name, so
   `go install example.com/cmd@2026.11.21` resolves to the tagged commit
-  through a pseudo-version. A tag like `v2026.11.21` would be semver major
+  through a pseudo-version. A tag like `v2026.11.21` would be SemVer major
   2026, which needs a `/v2026` module path.
-- A program that does both uses semver. Exposing an API decides it.
+- A program that does both uses SemVer. Exposing an API decides it.
 - If a project's current scheme doesn't match these rules, point it out, but
   don't convert it unless Parker asks.
 
@@ -237,7 +240,7 @@ uses). regulad/skills' own config is a working copy.
 - **Pin the `rev`s** as the Pinning rules say: a full commit SHA with the
   release tag in a `# frozen:` comment. `pre-commit autoupdate --freeze`
   writes them that way.
-- **Exclude the license text** so the whitespace hooks never touch it.
+- **Exclude the license text** so that the whitespace hooks never touch it.
 - **Install the commit-message stage too,** so `pre-commit install` installs
   both stages, and set `default_stages: [pre-commit]`. Without it, every
   hook without its own `stages` also runs at the commit-msg stage, against

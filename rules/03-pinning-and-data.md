@@ -9,16 +9,16 @@ commit SHA, with the readable version beside it:
   v1.2.3`. Never `@main`, and not a tag such as `@v1` unless one of the
   exceptions below applies. Dependabot's `github-actions` ecosystem keeps
   SHA pins and their version comments current.
-- **pre-commit hooks:** `rev: <full SHA>  # frozen: v6.0.0`, as
+- **`pre-commit` hooks:** `rev: <full SHA>  # frozen: v6.0.0`, as
   `pre-commit autoupdate --freeze` writes it, rather than a tag.
-- **Git dependencies in Poetry, Cargo and the like:** `rev = "<full SHA>"`
+- **Git dependencies in Poetry, Cargo, and the like:** `rev = "<full SHA>"`
   rather than `tag =`, and never `branch =`.
 - **Anything else that takes a git ref:** a commit SHA.
 
 **Plugin marketplaces are exempt.** A Claude Code or Codex marketplace, and
 the plugins it lists, may follow their default branch, as dotfiles installs
 regulad/skills and the others. Pinning one is still allowed where a project
-wants it, as homelab pins alock in its `.claude/settings.json`.
+wants it, as homelab pins `alock` in its `.claude/settings.json`.
 
 A tag is fine in two cases. Say which one applies, in a comment beside it:
 - **The ecosystem makes the tag immutable,** so a published version can't be
@@ -27,7 +27,7 @@ A tag is fine in two cases. Say which one applies, in a comment beside it:
 - **The reference deliberately follows a major version** rather than a
   precise one. For example:
   - a container image tag `:1` that auto-updates within its line;
-  - in a traditional package manager, a semver requirement on a major
+  - in a traditional package manager, a SemVer requirement on a major
     version: Cargo's `serde = "1"`, npm's `"^1.4.0"`, Poetry's `^1.4`.
 
   There is no precise version to pin there, so the tag or range is the
@@ -78,7 +78,7 @@ numbers are fine as they are.
 ## Secrets in a session's output
 
 - **Never print a secret.** Read or decrypt one only where nothing echoes
-  it: not a command's output, an error message, a log, a diff or a test's
+  it: not a command's output, an error message, a log, a diff, or a test's
   failure report. To check something about a secret, print only what a
   parser picks out of it (a URL's host, a key ID's first and last four
   characters), or compare keyed hashes instead of values.

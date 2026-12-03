@@ -40,6 +40,8 @@ file in `${CLAUDE_PLUGIN_ROOT}/rules/` (in Codex, this plugin's `rules/`
 directory, two levels above this file) in name order, and then resume.
 Outside Claude Code, skip `99-claude-code.md`, which is Claude Code's alone.
 
+<!-- LTeX: rules-=SENTENCE_WHITESPACE -->
+<!-- LTeX: rules-=PUNCTUATION_PARAGRAPH_END -->
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/01-working-with-parker.md`
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/02-building.md`
@@ -57,3 +59,6 @@ Outside Claude Code, skip `99-claude-code.md`, which is Claude Code's alone.
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/08-statistics.md`
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/99-claude-code.md`
+
+<!-- LTeX: rules#=SENTENCE_WHITESPACE -->
+<!-- LTeX: rules#=PUNCTUATION_PARAGRAPH_END -->

@@ -15,8 +15,8 @@ and in what he submits to others', so text he can't check doesn't ship.
   as it is; don't translate it unasked.
 - **Where another language must appear verbatim,** such as a string a
   translation file holds, a test fixture, or a text an API requires word for
-  word, keep it to that value, with an English note beside it saying what it
-  says and where it comes from.
+  word, keep it to that value. An English note beside it says what it says
+  and where it comes from.
 - **A brief to a subagent says this too:** subagents don't read these rules
   from the project, and one asked to match a project's style will match its
   language.
