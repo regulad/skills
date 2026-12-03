@@ -39,8 +39,9 @@ neatness and nothing else, so what a tool needs always comes first.
 - **A project's `.gitignore` keeps editor settings out of version
   control,** except those that pre-commit hooks need in order to run, and
   those that configure tooling for this particular project. Those are
-  committed. An additional LanguageTool dictionary, holding the words the
-  project uses that LanguageTool doesn't know, is one of them.
+  committed. An additional LanguageTool dictionary,
+  `.vscode/ltex.dictionary.en-US.txt`, holding the words the project uses
+  that LanguageTool doesn't know, is one of them.
 - **Editor directories aren't ignored globally,** so that those exceptions
   can be committed: Parker's global gitignore lists none of `.claude/`,
   `.vscode/` or `.idea/` (only `.claude/settings.local.json`). Nothing else
