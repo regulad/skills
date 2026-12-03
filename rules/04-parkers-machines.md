@@ -18,14 +18,27 @@
   `^` there). If you don't know the shell, give the cmd form. Claude Code's
   `!` runs bash: write `!` lines in bash, with Windows paths in single
   quotes.
+- **Check which shell runs your commands** before relying on how a shell
+  behaves: `$ZSH_VERSION` is set only under zsh. It isn't always bash.
+  Claude Code's Bash tool runs the shell `CLAUDE_CODE_SHELL` names, or else
+  `$SHELL` when that is bash or zsh
+  ([environment variables](https://code.claude.com/docs/en/env-vars)), and
+  Codex runs `<login shell> -lc '…'` and ignores `$SHELL`
+  ([openai/codex#48678](https://github.com/openai/codex/issues/48678)).
+  Parker's login shell is zsh in WSL and on the Macs.
+  When it is zsh:
+  - an unquoted `$var` doesn't word-split, and an unmatched glob, such as the
+    `?` in a URL, fails the command;
+  - `for path in …` overwrites `$PATH`, and `$x[1h]` is a subscript;
+  - `cmd 2>&1 >/dev/null | next` still sends stdout to `next` (zsh's
+    `MULTIOS`), which printed decrypted secrets on 2026-12-02;
+  - so run anything that relies on sh's behavior with `bash -c '…'` or from
+    a script file.
 - **WSL:** the login shell is zsh, so `wsl -d <distro> -- <cmd>` globs `?`
   and breaks nested quotes. Use `wsl -d <distro> -e <program> <args>`, or a
   script file run with `-e bash /mnt/c/…`. From pwsh, `~` in an argument
   becomes the Windows home before WSL sees it: use `$HOME` inside
-  `-e sh -c '…'`. The Bash tool's shell inside WSL is zsh too: an unquoted
-  `$var` doesn't word-split, `for path in …` overwrites `$PATH`, and
-  `$x[1h]` is a subscript. Run anything that relies on sh's behavior with
-  `bash -c '…'` or from a script file.
+  `-e sh -c '…'`.
 - **IPv6 is first class** on Parker's networks. Record every machine or
   subnet (firewall, DNS, tailnet policy, configs) with its IPv6 addresses,
   before IPv4. If only IPv4 is known, ask for the IPv6 counterpart. A missing
