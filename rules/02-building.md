@@ -1,5 +1,17 @@
 # Building software
 
+## Scope
+
+- **A project's scope is written down** in its AGENTS.md, usually from the
+  start: its goals and non-goals, its constraints, and its limits, such as
+  targeting only Windows on CPUs with AVX2. Stay inside it. Don't add
+  platforms, features, or generality it leaves out.
+- **Where the scope is unclear, ask Parker** rather than guess.
+- **Where widening it would pay off** for long-term maintenance or
+  long-horizon work, such as reusable tooling or a programming surface (a
+  library, an API) that later work builds on, ask Parker whether it can come
+  into scope before building it.
+
 ## Reuse before writing
 
 Ship as little original code as possible.
@@ -84,6 +96,18 @@ instead of carrying its own muxer.
 **Fix the general problem.** When suggesting a fix, say whether it's general
 or specific to one case, and prefer the general one. Once a general fix
 exists, remove the specific workarounds it replaces.
+
+## Memory-safe languages
+
+- **A new low-level codebase is written in a memory-safe language,** because
+  maintaining C or C++ costs too much for one person's projects. Rust comes
+  first; Go, Zig, and other toolchains such as Kotlin/Native are options too.
+- This covers codebases you start. Code already in another language (a fork,
+  the upstream project's code, a patch to send upstream) stays in that
+  language.
+- When a platform rules out every memory-safe option, such as a plugin
+  interface only C can implement, say which in the project's docs, and tell
+  Parker.
 
 ## CI/CD and builds
 
