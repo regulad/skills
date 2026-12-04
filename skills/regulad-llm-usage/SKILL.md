@@ -261,6 +261,9 @@ uses). regulad/skills' own config is a working copy.
   doesn't have, so a CI run of pre-commit sets `SKIP=ltex-plus`. The
   project's own words go in `.vscode/ltex.dictionary.en-US.txt` (Escaping
   LanguageTool, in the rules).
+- **Names in code are checked by Codebook:** a project with code adds the
+  `codebook` hook from the same repository, which CI skips with
+  `SKIP=codebook`, as it does `ltex-plus`.
 - **Keep working trees LF:** add a `.gitattributes` of `* text=auto eol=lf`,
   unless the project targets Windows and needs CRLF files there (`.cmd` or
   `.bat` scripts, for example). Without `eol=lf`, what a Windows checkout
@@ -291,12 +294,14 @@ repos:
     rev: <full SHA>  # frozen: <release tag>
     hooks:
       - id: conventional-commits
-  # Prose in markup, checked by LTeX+ with the settings regulad/dotfiles
-  # installs. CI has neither, and runs pre-commit with SKIP=ltex-plus.
+  # Prose in markup, checked by LTeX+, and the names code defines, checked
+  # by Codebook, both with the settings regulad/dotfiles installs. CI has
+  # neither, and runs pre-commit with SKIP=ltex-plus,codebook.
   - repo: https://github.com/regulad/pre-commit-hooks
     rev: <full SHA>  # frozen: <release tag>
     hooks:
       - id: ltex-plus
+      - id: codebook
   # A TODO or FIXME names its GitHub issue, as TODO(#123). Markdown and this
   # file use the words without being sentinels.
   - repo: local
