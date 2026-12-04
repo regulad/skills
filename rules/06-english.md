@@ -100,9 +100,10 @@ one rule. In order of preference:
      `# LTeX: ...` in Org; `.. LTeX: ...` in reStructuredText.
 3. **The project's dictionary,** for a word that recurs across a project:
    one line in `.vscode/ltex.dictionary.en-US.txt` at its root, which every
-   client and the `ltex-plus` hook read, rather than a magic comment in file
-   after file. A word or a false positive that recurs across projects
-   belongs in the shared settings, which are dotfiles': tell Parker which.
+   client, the `ltex-plus` hook and Codebook read, rather than a magic
+   comment in file after file. A word or a false positive that recurs across
+   projects belongs in the shared settings, which are dotfiles': tell Parker
+   which.
 
 To check a file as the editors do, run this from the project's root, where
 the project's dictionary is read from:

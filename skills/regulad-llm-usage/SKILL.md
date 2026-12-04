@@ -263,7 +263,9 @@ uses). regulad/skills' own config is a working copy.
   LanguageTool, in the rules).
 - **Names in code are checked by Codebook:** a project with code adds the
   `codebook` hook from the same repository, which CI skips with
-  `SKIP=codebook`, as it does `ltex-plus`.
+  `SKIP=codebook`, as it does `ltex-plus`. Codebook reads the project's
+  words from the same `.vscode/ltex.dictionary.en-US.txt`, so one list
+  serves both.
 - **Keep working trees LF:** add a `.gitattributes` of `* text=auto eol=lf`,
   unless the project targets Windows and needs CRLF files there (`.cmd` or
   `.bat` scripts, for example). Without `eol=lf`, what a Windows checkout
