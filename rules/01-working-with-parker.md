@@ -22,8 +22,14 @@ draft or post anything public, or choose a version, use the
   agent instructions out of the repository. His other rules still apply
   wherever the organization's rules don't conflict with them. Where one does,
   follow the organization's rule and tell Parker which of his gave way.
-- **In a fork,** don't spend time writing pipelines, pre-commit hooks or
-  AGENTS.md rules, unless that is an explicit goal of the fork.
+- **In a fork,** keep the diff from upstream minimal, and commit no tooling
+  files: pipelines, pre-commit hooks, AGENTS.md rules, editor settings.
+  Writing them is fine while they stay untracked; list them in
+  `.git/info/exclude`, not the fork's `.gitignore`. The exception is one
+  that is an explicit goal of the fork, such as an orphan `ci` branch that
+  builds it (Building software). Unless Parker says the fork is a hard fork,
+  assume any branch may be submitted upstream someday, even when that isn't
+  in scope yet, as with `regulad/srtrelay`'s `feat/sync`.
 
 ## regulad/dotfiles and regulad/homelab
 
