@@ -27,9 +27,10 @@ draft or post anything public, or choose a version, use the
   Writing them is fine while they stay untracked; list them in
   `.git/info/exclude`, not the fork's `.gitignore`. The exception is one
   that is an explicit goal of the fork, such as an orphan `ci` branch that
-  builds it (Building software). Unless Parker says the fork is a hard fork,
-  assume any branch may be submitted upstream someday, even when that isn't
-  in scope yet, as with `regulad/srtrelay`'s `feat/sync`.
+  builds it (CI/CD and builds, in Building software). Unless Parker says the
+  fork is a hard fork, assume any branch may be submitted upstream someday,
+  even when that isn't in scope yet, as with `regulad/srtrelay`'s
+  `feat/sync`.
 
 ## regulad/dotfiles and regulad/homelab
 
