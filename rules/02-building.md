@@ -102,11 +102,14 @@ exists, remove the specific workarounds it replaces.
 - **A new low-level codebase is written in a memory-safe language,** because
   maintaining C or C++ costs too much for one person's projects. Rust comes
   first; Go, Zig, and other toolchains such as Kotlin/Native are options too.
+- **That holds when it works closely with C:** one that links a C library,
+  includes its headers or plugs into a C program still uses a memory-safe
+  language, calling the C through FFI (Rust's `bindgen`, Go's `cgo`).
 - This covers codebases you start. Code already in another language (a fork,
   the upstream project's code, a patch to send upstream) stays in that
   language.
-- When a platform rules out every memory-safe option, such as a plugin
-  interface only C can implement, say which in the project's docs, and tell
+- When a platform rules out every memory-safe option, such as a target none
+  of their toolchains support, say which in the project's docs, and tell
   Parker.
 
 ## CI/CD and builds
