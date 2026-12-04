@@ -58,6 +58,8 @@ Outside Claude Code, skip `99-claude-code.md`, which is Claude Code's alone.
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/08-statistics.md`
 
+!`cat ${CLAUDE_PLUGIN_ROOT}/rules/09-web.md`
+
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/99-claude-code.md`
 
 <!-- LTeX: rules#=SENTENCE_WHITESPACE -->
