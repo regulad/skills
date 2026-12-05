@@ -77,7 +77,12 @@ text as you can, and never turn checking off for a whole file to silence
 one rule. In order of preference:
 
 1. **Backticks,** for code and for words cited as words: LTeX+ skips inline
-   code and code blocks.
+   code and code blocks. It checks a dummy word in a code span's place,
+   though, so `an` before one sets off `EN_A_VS_AN`, as in
+   `` an `outline` ``, and a plural `s` right after one sets off
+   `NUMBERS_IN_WORDS`, as in `` `<Link>`s ``. Write
+   `` `<Link>` components `` instead, and keep a name after `an` out of
+   backticks unless it's code.
 2. **A magic comment** before the passage that turns the rule off, by the ID
    that ends each finding (`[EN_A_VS_AN]`), and one after it that restores
    the rule:
@@ -93,6 +98,15 @@ one rule. In order of preference:
      `enabled=true`, skips everything between them, as a last resort.
    - A magic comment applies from its line to the end of the file. There is
      no form for the next line only, so close every one you open.
+   - Several rules take several pairs in one comment, as in
+     `rules-=A rules-=B`. A comma list didn't turn off both:
+     `rules-=YOUR_YOU_2,IT_IS_2` left `YOUR_YOU_2` on.
+   - Once a rule is off, the same finding can come back under another ID,
+     as `YOUR_YOU_2` came back as `IT_IS_2`: check the file again after
+     each comment.
+   - A plural possessive after a word LanguageTool doesn't know, such as
+     `tsParticles'`, sets off `EN_UNPAIRED_QUOTES` whether or not the word
+     has a dictionary entry, so it takes a magic comment.
    - The comment's syntax follows the markup: `<!-- LTeX: ... -->` in
      Markdown and HTML; `[comment]: <> "LTeX: ..."` in MDX, where an HTML
      comment is a syntax error and LTeX+ ignores `{/* LTeX: ... */}`;
@@ -108,3 +122,5 @@ one rule. In order of preference:
 To check a file as the editors do, run this from the project's root, where
 the project's dictionary is read from:
 `ltex-cli-plus --client-configuration="$HOME/.config/ltex-plus/settings.json" --initialization-options="$HOME/.config/ltex-plus/initialization-options.json" <path>`.
+`pre-commit run --files` skips a file git doesn't track, so check a new
+file this way.
