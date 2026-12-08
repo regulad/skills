@@ -266,6 +266,13 @@ uses). regulad/skills' own config is a working copy.
   `SKIP=codebook`, as it does `ltex-plus`. Codebook reads the project's
   words from the same `.vscode/ltex.dictionary.en-US.txt`, so one list
   serves both.
+- **Keep the dictionary sorted:** the `file-contents-sorter` hook from
+  pre-commit/pre-commit-hooks keeps it in alphabetical order without regard
+  to case (`--ignore-case`), so a word added at its end lands in its place,
+  and two branches that each add a word seldom conflict. It fails the commit
+  once, having sorted the file: stage it again and commit again. Its
+  `--unique`, which would also drop a repeated word, can't be combined with
+  `--ignore-case`.
 - **Keep working trees LF:** add a `.gitattributes` of `* text=auto eol=lf`,
   unless the project targets Windows and needs CRLF files there (`.cmd` or
   `.bat` scripts, for example). Without `eol=lf`, what a Windows checkout
@@ -290,6 +297,11 @@ repos:
       - id: check-toml
       - id: check-merge-conflict
       - id: check-added-large-files
+      # The project's words for LTeX+ and Codebook, in alphabetical order
+      # without regard to case, wherever a word was added.
+      - id: file-contents-sorter
+        files: '^\.vscode/ltex\.dictionary\.en-US\.txt$'
+        args: [--ignore-case]
   # Commit messages follow Conventional Commits where the project has no
   # other precedent (see Commits).
   - repo: https://github.com/qoomon/git-conventional-commits
