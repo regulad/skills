@@ -119,7 +119,8 @@ trace: a second vMix can't take port 8088 while a hidden one holds it.
    program exits as it starts (`winver.exe` did). `WaitForInputIdle` waits
    until a GUI program waits for input, by which time it has attached. It
    returns at once for a console program (Microsoft's page for it), so this
-   covers GUI programs only.
+   covers GUI programs only (for a console program, see A script and what
+   it starts, below).
 4. **Wait on the program's own interface,** its API or a file it writes,
    with a deadline, never on its window: from your desktop it has none.
    `Process.MainWindowHandle` is 0, and tools that look a window up by its
@@ -344,6 +345,31 @@ windows, as nothing from outside can.
   but `SelectionItemPattern.Select` on a combo box item reverted when the
   combo box collapsed.
 
+## A script and what it starts
+
+A test that starts programs of its own can run on the desktop itself.
+ChronoTV's release test does, with Windows Sandbox
+(`test/sandbox/hidden-desktop.ps1`, `host.ps1` and `stop.ps1` in its
+repository).
+
+- **A script can move itself there.** A process started without `lpDesktop`
+  lands on the desktop of the process that starts it, so a console program
+  started on the hidden desktop takes everything it starts with it. Given the
+  caller's standard handles (`STARTF_USESTDHANDLES`), it writes to the
+  caller's console and opens none. `WaitForInputIdle` returns at once for
+  it, so hold the desktop handle for the whole run instead, and close it in
+  `finally`.
+- **Packaged apps follow to the desktop, but leave the job.** Windows
+  Sandbox's server and window (0.8.114.0) opened there, and ending the run's
+  job object didn't end them. Record what you start by ID, and stop those.
+- **Stop a virtual machine through its own server.** Ending Windows
+  Sandbox's server while a sandbox ran left its virtual machine running,
+  where a new server couldn't list it. `wsb stop` first, and end the server
+  only once it lists none.
+- **The desktop lasts as long as any process on it.** Windows Sandbox's
+  server stays for minutes after its last sandbox, so a run ends it, then
+  checks the desktop is gone.
+
 ## It still runs as Parker
 
 - **The program reads and writes Parker's own profile:** its settings,
@@ -380,9 +406,14 @@ windows, as nothing from outside can.
   started with `CREATE_NO_WINDOW`, clicking, selecting and typing in its
   windows, reading their text, and capturing them with `PrintWindow`; and UI
   Automation of them (Driving its windows, above).
-- **Not tried:** packaged (MSIX or Store) apps, elevated programs, Windows
-  Graphics Capture or DWM capture of a window on that desktop, `SendInput`
-  to it, and a screenshot of the whole desktop.
+- **With Windows Sandbox,** in ChronoTV's release test (2026-12-09):
+  PowerShell 7 as a console program that moved itself there, and Windows
+  Sandbox, a packaged app, started from it (A script and what it starts,
+  above). One sandbox window in three never signed its user in, so a start
+  retries.
+- **Not tried:** elevated programs, Windows Graphics Capture or DWM capture
+  of a window on that desktop, `SendInput` to it, and a screenshot of the
+  whole desktop.
 
 ## Sources
 
