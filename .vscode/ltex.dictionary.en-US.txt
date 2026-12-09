@@ -1,4 +1,8 @@
+ChronoTV
 Jupytext
+libsodium
+PyNaCl
 Vencord
 vMix
+WinRT
 Zig

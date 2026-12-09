@@ -13,7 +13,8 @@
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/06-english.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/07-project-layout.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/08-statistics.md" },
-          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/09-web.md" }
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/09-web.md" },
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/10-toolchains.md" }
         ]
       }
     ],
@@ -28,7 +29,8 @@
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/06-english.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/07-project-layout.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/08-statistics.md" },
-          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/09-web.md" }
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/09-web.md" },
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/10-toolchains.md" }
         ]
       }
     ]
