@@ -1,3 +1,4 @@
 Jupytext
 Vencord
+vMix
 Zig

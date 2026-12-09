@@ -13,6 +13,18 @@
   of console programs (`EventLogSession.GlobalSession.ClearLog()`, not
   `wevtutil cl` once per log). An interrupted elevated loop once filled his
   desktop with error dialogs that kept coming back (2026-11-13).
+- **A GUI program you start on Windows that Parker doesn't need to see runs
+  out of sight,** on a Win32 desktop of its own that nothing shows: one for
+  a test, a measurement, or other automation, driven through its API, its
+  files or its outputs rather than its window. The `hidden-desktop` skill
+  says how. He asked for this after vMix covered his screen during a
+  measurement (2026-12-09).
+- **Whatever starts a program out of sight always releases everything it
+  took when it fails,** at any step, and when it's interrupted: the program
+  and every process it started, the desktop, and his files, put back from
+  their backups. Before your turn ends, check that nothing you started is
+  left there. A window he can't see still holds ports, files and devices,
+  and his own programs then fail in ways he can't trace.
 - **Commands for Parker to paste:** split a long Windows command with its
   shell's continuation character: `^` in cmd, a backtick in PowerShell (never
   `^` there). If you don't know the shell, give the cmd form. Claude Code's
