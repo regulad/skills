@@ -193,6 +193,11 @@ The ones known so far:
   An LLM (Claude Opus 5.5) was used to draft this issue and conform findings to the issue template. I have a full understanding of the issue at hand, per the LLM policy.
   ```
 - `bpg/terraform-provider-proxmox`: the standard footer is accepted.
+- OBS Project (`obsproject`): all submitted text must be human written
+  (`CONTRIBUTING.md`, "AI/Machine Learning Policy"), so no draft is posted.
+  Give Parker notes of observations to write from, with no footer. Feature
+  requests go to `ideas.obsproject.com`, and API changes through
+  `obsproject/rfcs`.
 
 ## License and other canonical text
 
