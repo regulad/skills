@@ -5,7 +5,7 @@ description: >-
   a Win32 desktop that nothing shows, and how to leave nothing behind on it,
   whatever fails. Use before starting a GUI program for a test, a
   measurement or any automation that Parker doesn't need to watch, and
-  before writing a script that does.
+  before writing a script that does, or one that drives its windows.
 ---
 
 # Running a GUI program out of sight on Windows
@@ -15,7 +15,8 @@ runs on a Win32 desktop of its own, which nothing ever shows, so that it
 doesn't cover Parker's screen while he works. He asked for this on
 2026-12-09, after vMix took over his screen during the interposer's
 measurements, where it was worked out (`test/measure/hidden-desktop.ps1`,
-`start-vmix.ps1` and `stop-vmix.ps1` in the interposer's repository).
+`start-vmix.ps1`, `stop-vmix.ps1` and `ui/window.ps1` in the interposer's
+repository).
 
 Two things are called desktops. A **virtual desktop** is what Task View
 shows, and only arranges windows. A **desktop object** is a Win32 object that
@@ -27,10 +28,12 @@ below. This skill uses a desktop object.
 
 - **Use it** for any GUI program you start that Parker doesn't need to see,
   driven through something other than its window: an API (vMix's HTTP API),
-  its files, its outputs (a recording, a stream, a virtual device).
+  its files, its outputs (a recording, a stream, a virtual device). For a
+  setting it has no API for, drive its windows from a helper on the same
+  desktop (Driving its windows, below).
 - **Not for** a program Parker asked to see, or one whose window is what
-  you're testing. Capturing a window there, UI Automation and elevated
-  programs weren't tried (below).
+  you're testing. Capturing a window there by any means but `PrintWindow`,
+  and elevated programs, weren't tried (below).
 
 ## Release everything, whatever happens
 
@@ -45,6 +48,7 @@ trace: a second vMix can't take port 8088 while a hidden one holds it.
   pipeline) skips `catch` but runs `finally`.
 - **What to release:**
   - the program, and every process it started;
+  - every helper you started on its desktop (Driving its windows, below);
   - the desktop handle, with `CloseDesktop`: `CloseHandle` fails on one with
     `ERROR_INVALID_HANDLE` and leaves the desktop open (tested on Windows 11,
     build 26300);
@@ -58,6 +62,24 @@ trace: a second vMix can't take port 8088 while a hidden one holds it.
 - **If the desktop outlives the stop,** list its windows (While it runs,
   below), stop the processes that own them, and check again. If it's still
   there, fail, and name what's left.
+- **Make that stop find the helpers too.** A helper with no window, such as
+  a console helper started with `CREATE_NO_WINDOW`, still holds the desktop,
+  and a list of the desktop's windows can't show it. So the stop script also
+  stops processes by something only the helpers have: the interposer's
+  `stop-vmix.ps1` stops any `pwsh` whose command line names its helpers'
+  folder. This is a design rule, not an observed failure.
+- **A program may hold files for a moment after it exits,** so removing the
+  run's temporary folder right after stopping it can fail. It did, silently
+  (`-ErrorAction SilentlyContinue`), and left 1.25 GB of recordings on a RAM
+  disk across 13 runs (2026-12-09). Retry the removal for a bounded time,
+  and report it if it still fails. Never swallow the error.
+- **Never cut off the pipeline of a script whose cleanup must run.**
+  A run in a child `pwsh`, piped to `Select-Object -First 3`, never
+  finished: the program, its sender and the desktop stayed up until it was
+  stopped by hand (2026-12-09). Most likely the child blocked writing output
+  that nobody read anymore, so it never reached its cleanup. Redirect the
+  output to a temporary file
+  (`*> $file`, from `New-TemporaryFile`), and read it afterward.
 - **Before your turn ends,** stop everything you started there, and check
   that each desktop you made is gone. Leave nothing running between turns:
   Parker works on the machine in between.
@@ -89,8 +111,8 @@ trace: a second vMix can't take port 8088 while a hidden one holds it.
    `CreateDesktopW` and `GENERIC_ALL`. If one of that name exists, it
    returns that one (Microsoft's page for `CreateDesktopW`). Name it after
    the task, so that two tasks never share one.
-2. **Start the program on it** with `CreateProcessW`, its
-   `STARTUPINFO.lpDesktop` set to `WinSta0\<name>`.
+2. **Start the program on it** with `CreateProcessW`, setting its
+   `STARTUPINFO.lpDesktop` to `WinSta0\<name>`.
 3. **Hold the desktop handle until the program has attached to it,** then
    close it. `CreateProcessW` returns before the program's first thread
    reaches the desktop, and a desktop closed before then is destroyed: the
@@ -144,6 +166,19 @@ public static class HiddenDesktop {
 
     const uint GENERIC_ALL = 0x10000000;
     const uint DESKTOP_READOBJECTS = 0x0001, DESKTOP_ENUMERATE = 0x0040;
+    const uint CREATE_NO_WINDOW = 0x08000000;
+
+    static PROCESS_INFORMATION Create(string desktop, string application, string commandLine, string directory, uint flags) {
+        var startup = new STARTUPINFO();
+        startup.cb = Marshal.SizeOf(typeof(STARTUPINFO));
+        startup.lpDesktop = @"WinSta0\" + desktop;
+        PROCESS_INFORMATION information;
+        if (!CreateProcessW(application, new StringBuilder(commandLine), IntPtr.Zero, IntPtr.Zero,
+                false, flags, IntPtr.Zero, directory, ref startup, out information))
+            throw new Win32Exception(Marshal.GetLastWin32Error(), "CreateProcessW");
+        CloseHandle(information.hThread);
+        return information;
+    }
 
     // Makes the desktop, or opens it if it exists, starts the command on it,
     // and returns the process's ID. Closes the desktop handle on every path.
@@ -151,14 +186,7 @@ public static class HiddenDesktop {
         IntPtr handle = CreateDesktopW(desktop, IntPtr.Zero, IntPtr.Zero, 0, GENERIC_ALL, IntPtr.Zero);
         if (handle == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error(), "CreateDesktopW");
         try {
-            var startup = new STARTUPINFO();
-            startup.cb = Marshal.SizeOf(typeof(STARTUPINFO));
-            startup.lpDesktop = @"WinSta0\" + desktop;
-            PROCESS_INFORMATION information;
-            if (!CreateProcessW(application, new StringBuilder(commandLine), IntPtr.Zero, IntPtr.Zero,
-                    false, 0, IntPtr.Zero, directory, ref startup, out information))
-                throw new Win32Exception(Marshal.GetLastWin32Error(), "CreateProcessW");
-            CloseHandle(information.hThread);
+            PROCESS_INFORMATION information = Create(desktop, application, commandLine, directory, 0);
             // This handle keeps the desktop alive until the program's thread
             // has attached to it.
             WaitForInputIdle(information.hProcess, 30000);
@@ -167,6 +195,26 @@ public static class HiddenDesktop {
         } finally {
             CloseDesktop(handle);
         }
+    }
+
+    // Opens a desktop that exists, never making one. Hold the handle while a
+    // helper runs on the desktop, and release it with Close.
+    public static IntPtr Open(string desktop) {
+        IntPtr handle = OpenDesktopW(desktop, 0, false, GENERIC_ALL);
+        if (handle == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error(), "OpenDesktopW " + desktop);
+        return handle;
+    }
+
+    public static void Close(IntPtr handle) { CloseDesktop(handle); }
+
+    // Starts a console program on the desktop with no console window. Without
+    // CREATE_NO_WINDOW, Windows 11 may hand the console to Windows Terminal,
+    // a process of its own, which lpDesktop doesn't bind, so its window would
+    // likely open where the user sees it (inferred, not observed).
+    public static int StartConsoleless(string desktop, string application, string commandLine, string directory) {
+        PROCESS_INFORMATION information = Create(desktop, application, commandLine, directory, CREATE_NO_WINDOW);
+        CloseHandle(information.hProcess);
+        return information.dwProcessId;
     }
 
     // Whether anything still holds the desktop.
@@ -226,8 +274,9 @@ The command line repeats the program's path as its first word, quoted, as
 - **Never call `SwitchDesktop`.** It would make that desktop the one
   Parker's screen and keyboard are on, with no taskbar and nothing to switch
   back.
-- **Nothing can answer a dialog there,** and a program blocked on one may
-  still look alive through its API. When it stops responding as expected,
+- **Nothing can answer a dialog there,** short of a helper (Driving its
+  windows, below), and a program blocked on one may still look alive through
+  its API. When it stops responding as expected,
   list the desktop's visible windows (`Windows` above). Both vMix's and
   `winver.exe`'s desktops held, beside the program's own window, two of its
   windows of the classes `UAC_InputIndicatorOverlayWnd` and
@@ -236,6 +285,64 @@ The command line repeats the program's path as its first word, quoted, as
 - **See what it shows through the program itself,** where it can export
   it: vMix's API wrote PNGs of what it rendered (`SnapshotInput`,
   `Snapshot`).
+- **Or capture its window from a helper on the desktop,** with
+  `PrintWindow` and `PW_RENDERFULLCONTENT` (2). The helper's thread must be
+  per-monitor DPI aware first, with `SetThreadDpiAwarenessContext(-4)`
+  (`DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2`), or the image is scaled
+  wrong. Video panes that the GPU rendered came out as solid blue.
+
+## Driving its windows
+
+A program may have no API for what you need: vMix 30 adds a Replay input only
+through its Add Input window. A helper on the program's desktop can drive its
+windows, as nothing from outside can.
+
+- **Input from outside goes to the input desktop, the one Parker sees:**
+  `SendInput` can't reach this one (from its documentation; not tried), and
+  `SwitchDesktop` must never make it the input desktop (above).
+- **Run a helper process on the same desktop** that sends or posts window
+  messages to the program's windows: `CreateProcessW` with
+  `STARTUPINFO.lpDesktop` set to `WinSta0\<name>`, as for the program.
+  Start a console helper, such as `pwsh`, with `CREATE_NO_WINDOW`
+  (`StartConsoleless` above), so that it has no console window. Without it,
+  Windows 11 may hand the console to Windows Terminal, a process `lpDesktop`
+  doesn't bind, whose window would then open where Parker sees it (inferred,
+  not observed).
+- **The launcher holds a handle to the desktop while the helper runs:**
+  `Open`, which is `OpenDesktopW`, never `CreateDesktopW`, so that a desktop
+  that's gone is an error, not a new one to clean up. It stops the helper at
+  a deadline, and closes the handle with `CloseDesktop` in `finally`.
+- **Post, don't send, anything that may open a modal window,** since
+  `SendMessage` blocks until the modal window closes. Send the rest with
+  `SendMessageTimeoutW`, `SMTO_ABORTIFHUNG` and a deadline of 5 s, and throw
+  when it fails, so that a hung program can't hang the helper.
+- **Which messages work** (vMix 30.0.0.38's WinForms controls, 2026-12-09).
+  A notification to a control's parent is `WM_COMMAND`, with the code in the
+  high word of `wParam`, the control's ID (`GetDlgCtrlID`) in the low word,
+  and the control's handle in `lParam`.
+  - The program's own owner-drawn or custom buttons ignored `BM_CLICK` and a
+    `BN_CLICKED` to their parent. They answered only a posted `WM_MOUSEMOVE`,
+    `WM_LBUTTONDOWN` (`wParam` `MK_LBUTTON`) and `WM_LBUTTONUP` at the
+    control's client center. A standard dialog's OK and Cancel buttons
+    answered `BM_CLICK` or a posted click.
+  - A list box: `LB_SETCURSEL`, then `LBN_SELCHANGE` to the parent.
+  - A combo box: `CB_SETCURSEL`, then post `CBN_SELENDOK` (9) and
+    `CBN_SELCHANGE` (1) to the parent, in that order. WinForms reflects them
+    to the control, which raises `SelectionChangeCommitted`,
+    `SelectedValueChanged` and `SelectedIndexChanged`. A posted mouse click
+    on a combo box destroyed its handle: the next message failed with error
+    1400 (invalid window handle).
+  - Edit text: `WM_SETTEXT`.
+- **Read another process's control text with `WM_GETTEXTLENGTH` and
+  `WM_GETTEXT`,** sent through `SendMessageTimeoutW`. `GetWindowText`
+  returned an empty string for another process's edit and combo controls: it
+  returns only the caption the system stores. For items, use
+  `CB_GETLBTEXTLEN` and `CB_GETLBTEXT`, or `LB_GETTEXTLEN` and
+  `LB_GETTEXT`. `WM_GETTEXT` takes the buffer's size in `wParam`, and the
+  item messages take the index.
+- **Prefer window messages to UI Automation.** It showed the window tree,
+  but `SelectionItemPattern.Select` on a combo box item reverted when the
+  combo box collapsed.
 
 ## It still runs as Parker
 
@@ -245,9 +352,16 @@ The command line repeats the program's path as its first word, quoted, as
   Parker's last preset with a test's (2026-12-09). Out of sight, nothing
   showed it happening.
 - **Before starting it, back up every file it writes; after stopping it,
-  put them back.** Find them by comparing timestamps and hashes before and
-  after a short run. Keep each backup beside its file, durably, not in a
-  temporary folder that a reboot clears.
+  put them back.** Find them by comparing timestamps and hashes of the
+  profile before and after a run that does all that the real one will,
+  windows included, not only a start. Keep each backup beside its file,
+  durably, not in a temporary folder that a reboot clears.
+- **It writes into Parker's other data, not only its settings.** vMix's Add
+  Input window opened Parker's last Replay session folder, under
+  `%LOCALAPPDATA%`, and saved the window's choices into that session's file
+  as they were made, though the input was then created elsewhere
+  (2026-12-09). So the list must cover any data the program may open by
+  default.
 - **Where the program can run on settings of its own,** a portable mode or
   a flag naming its settings folder, use that instead.
 - **One instance at a time:** check that Parker's own copy isn't running
@@ -262,17 +376,25 @@ The command line repeats the program's path as its first word, quoted, as
   start that failed at its deadline stopped vMix, put its files back with
   the same hashes, and left no desktop. A start of a program that doesn't
   exist left no desktop either.
-- **Not tried:** console programs, packaged (MSIX or Store) apps, elevated
-  programs, Windows Graphics Capture, DWM capture or UI Automation of a
-  window on that desktop, `SendInput` to it, and a screenshot of the whole
-  desktop.
+- **Also tried** with vMix (2026-12-09): a `pwsh` helper on its desktop,
+  started with `CREATE_NO_WINDOW`, clicking, selecting and typing in its
+  windows, reading their text, and capturing them with `PrintWindow`; and UI
+  Automation of them (Driving its windows, above).
+- **Not tried:** packaged (MSIX or Store) apps, elevated programs, Windows
+  Graphics Capture or DWM capture of a window on that desktop, `SendInput`
+  to it, and a screenshot of the whole desktop.
 
 ## Sources
 
 - Microsoft Learn: [`CreateDesktopW`](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-createdesktopw),
   [`CloseDesktop`](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-closedesktop),
   [`WaitForInputIdle`](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-waitforinputidle),
-  [`IVirtualDesktopManager::MoveWindowToDesktop`](https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ivirtualdesktopmanager-movewindowtodesktop).
+  [`IVirtualDesktopManager::MoveWindowToDesktop`](https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ivirtualdesktopmanager-movewindowtodesktop),
+  [`SendMessageTimeoutW`](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-sendmessagetimeoutw),
+  [`PrintWindow`](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-printwindow),
+  [`SetThreadDpiAwarenessContext`](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setthreaddpiawarenesscontext),
+  [process creation flags](https://learn.microsoft.com/windows/win32/procthread/process-creation-flags)
+  (`CREATE_NO_WINDOW`).
 - Windows SDK team, [Virtual Desktop Switching in Windows 10](https://learn.microsoft.com/archive/blogs/winsdk/virtual-desktop-switching-in-windows-10)
   (2015, archived on Microsoft Learn), and its comments on desktop objects.
 - Raymond Chen, [Virtual desktops are an end-user window management feature, not a programmatic one](https://devblogs.microsoft.com/oldnewthing/20201123-00/?p=104476)

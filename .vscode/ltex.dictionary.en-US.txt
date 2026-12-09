@@ -4,5 +4,6 @@ libsodium
 PyNaCl
 Vencord
 vMix
+WinForms
 WinRT
 Zig
