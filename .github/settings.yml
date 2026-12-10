@@ -6,8 +6,10 @@ _extends: .github
 
 repository:
   name: skills
+  # README.md's first paragraph, as the readme-description hook checks.
   description: >-
-    Agent rules and skills, as a Claude Code and Codex plugin marketplace
+    regulad's rules and skills for coding agents, as a plugin marketplace for
+    Claude Code and Codex.
   homepage: ""
   # Public: Claude Code and Codex fetch the marketplace from GitHub on every
   # machine, without a token.

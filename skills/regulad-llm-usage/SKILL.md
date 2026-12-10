@@ -273,6 +273,13 @@ uses). regulad/skills' own config is a working copy.
   `SKIP=codebook`, as it does `ltex-plus`. Codebook reads the project's
   words from the same `.vscode/ltex.dictionary.en-US.txt`, so one list
   serves both.
+- **The README opens with the repository's description:** GitHub's
+  description, `repository.description` in `.github/settings.yml`, is the
+  README's first paragraph that isn't a heading, and the
+  `readme-description` hook from the same repository (v0.3.0 on) fails when
+  the two differ. So an agent, human or LLM, editing the README or the
+  description doesn't overlook the other file. It compares the paragraph's
+  plain text, so links in it are fine, and it runs in CI too.
 - **Keep the dictionary sorted:** the `file-contents-sorter` hook from
   pre-commit/pre-commit-hooks keeps it in alphabetical order without regard
   to case (`--ignore-case`), so a word added at its end lands in its place,
@@ -317,12 +324,15 @@ repos:
       - id: conventional-commits
   # Prose in markup, checked by LTeX+, and the names code defines, checked
   # by Codebook, both with the settings regulad/dotfiles installs. CI has
-  # neither, and runs pre-commit with SKIP=ltex-plus,codebook.
+  # neither, and runs pre-commit with SKIP=ltex-plus,codebook. And README.md's
+  # first paragraph, which is the repository's description in
+  # .github/settings.yml.
   - repo: https://github.com/regulad/pre-commit-hooks
     rev: <full SHA>  # frozen: <release tag>
     hooks:
       - id: ltex-plus
       - id: codebook
+      - id: readme-description
   # A TODO or FIXME names its GitHub issue, as TODO(#123). Markdown and this
   # file use the words without being sentinels.
   - repo: local
