@@ -32,8 +32,10 @@ below. This skill uses a desktop object.
   setting it has no API for, drive its windows from a helper on the same
   desktop (Driving its windows, below).
 - **Not for** a program Parker asked to see, or one whose window is what
-  you're testing. Capturing a window there by any means but `PrintWindow`,
-  and elevated programs, weren't tried (below).
+  you're testing. Elevated programs weren't tried (below).
+- **Not for** a program whose window another program captures through DWM,
+  such as Windows Graphics Capture or vMix's Local Desktop Capture: it fails
+  there (Tried, and not, below).
 
 ## Release everything, whatever happens
 
@@ -411,9 +413,15 @@ repository).
   Sandbox, a packaged app, started from it (A script and what it starts,
   above). One sandbox window in three never signed its user in, so a start
   retries.
-- **Not tried:** elevated programs, Windows Graphics Capture or DWM capture
-  of a window on that desktop, `SendInput` to it, and a screenshot of the
-  whole desktop.
+- **Tried, and failed: Windows Graphics Capture of a window there.** DWM
+  composes only the desktop on screen, so a window on this one has no frame
+  in it. FFmpeg 9.1's `gfxcapture`, run on the same desktop, found
+  `ffplay`'s window there but failed to set up: `Failed to get valid window
+  rect`, then `CreateFreeThreaded` failed with `E_INVALIDARG`. The same
+  filter captured the visible monitor at once (Windows 11 build 26300,
+  2026-12-10).
+- **Not tried:** elevated programs, other DWM capture of a window on that
+  desktop, `SendInput` to it, and a screenshot of the whole desktop.
 
 ## Sources
 
