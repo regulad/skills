@@ -214,10 +214,12 @@ The ones known so far:
 ## Versioning
 
 - A program that exposes an API to other programs or over a network (a
-  library, a plugin, or a daemon or server with an HTTP, gRPC, or MCP
-  interface) uses Semantic Versioning (https://semver.org). The version
-  tracks that API: major for a breaking change, minor for an addition, patch
-  for a fix.
+  library, a plugin that other code calls, or a daemon or server with an
+  HTTP, gRPC, or MCP interface) uses Semantic Versioning
+  (https://semver.org). The version tracks that API: major for a breaking
+  change, minor for an addition, patch for a fix.
+- A plugin whose only interfaces are its host's API and the published
+  standards it implements has no API of its own, and uses its release date.
 - A program that only makes outgoing connections, or that only a person uses
   (a desktop app, a command-line tool meant for a person, or a bot or client
   that only calls out), uses its release date: `YYYY.M.D`, as in
