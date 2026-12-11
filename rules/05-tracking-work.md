@@ -22,9 +22,34 @@ How far a to-do list escalates depends on how long it has to live.
 
 ## A project's plans and history
 
-- **Plans and instructions go in the project's AGENTS.md:** its goal, its
-  design and decisions, and how agents work in it. No `PLAN.md`,
+- **AGENTS.md says what is true at `HEAD`, in the present tense:** how agents
+  work in the project (its tools, commands, conventions, and layout), its
+  scope, its design and the decisions behind it, and what it already has for
+  a job: "`clock.rs` pairs the clocks; use it rather than reading either
+  clock again," not "we're moving the pairing into `clock.rs`." No `PLAN.md`,
   `DECISIONS.md` or similar file beside it.
+- **State goes where it's kept current, never into AGENTS.md or the README:**
+  - Open work, plans, and transitions (`we're switching to X`,
+    `until #12 lands`, a configuration someone should try) are GitHub
+    issues. A
+    workaround that waits on something is a `TODO(#N)` at the code it works
+    around.
+  - What was done, measured or found, and the designs the code had before,
+    are the project's history in Basic Memory.
+  - AGENTS.md keeps the conclusion as a standing fact, pinned to the version
+    it holds for rather than to a date ("locks within 35 s at 30 fps, in OBS
+    33.0.0"). A pitfall stays, stated as the pitfall it is.
+- **Name what's supported, not what hasn't been tried.** A README lists the
+  configurations a release supports, and anything else is unsupported by
+  omission. "Not tried" and "experimental" go stale the day someone tries it,
+  in every place that said so.
+- **What the code does for an older version is present behavior:**
+  `the MSI replaces an installed OpenClockInject`, not `in 0.2.0 it was`.
+- **A decision is credited, not dated:** "as Parker decided" keeps a later
+  agent from reversing it, and `git log` has the date. Dates already written
+  stay.
+- **A change that makes any of it untrue updates AGENTS.md and the README in
+  the same commit,** and closes its issue with `Fixes #N`.
 - **Nothing goes in `.claude/`, `.codex/` or another harness's folder unless
   it's that harness's own:** its settings (`.claude/settings.json`), or what
   the harness itself makes there, such as `.claude/worktrees/`. No plans,
