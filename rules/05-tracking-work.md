@@ -31,9 +31,10 @@ How far a to-do list escalates depends on how long it has to live.
 - **State goes where it's kept current, never into AGENTS.md or the README:**
   - Open work, plans, and transitions (`we're switching to X`,
     `until #12 lands`, a configuration someone should try) are GitHub
-    issues. A
-    workaround that waits on something is a `TODO(#N)` at the code it works
-    around.
+    issues.
+  - A workaround for another project's bug isn't open work of this
+    project's own, so it gets no `TODO` and no issue here: the code it works
+    around says `This is a workaround for <URL of the upstream issue>`.
   - What was done, measured or found, and the designs the code had before,
     are the project's history in Basic Memory.
   - AGENTS.md keeps the conclusion as a standing fact, pinned to the version
