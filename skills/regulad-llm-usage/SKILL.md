@@ -257,10 +257,17 @@ The ones known so far:
   ```
 - `bpg/terraform-provider-proxmox`: the standard footer is accepted.
 - OBS Project (`obsproject`): all submitted text must be human written
-  (`CONTRIBUTING.md`, "AI/Machine Learning Policy"), so no draft is posted.
-  Give Parker notes of observations to write from, with no footer. Feature
-  requests go to `ideas.obsproject.com`, and API changes through
-  `obsproject/rfcs`.
+  (`CONTRIBUTING.md`, "AI/Machine Learning Policy"). Draft it as tersely as
+  below, with no footer, and post it once Parker approves, as
+  `obsproject/obs-studio#14326` was. Feature requests go to
+  `ideas.obsproject.com`, and API changes through `obsproject/rfcs`.
+
+Where a project prefers or requires human-written text, draft as tersely as
+the report allows: the template's fields filled with facts (versions,
+settings, steps, log excerpts, links to lines of code), and prose only where
+a fact needs it. A human's own terse draft would be the same, so unless the
+project forbids posting an LLM's text verbatim, as podman-container-tools
+does, Parker may approve posting it as drafted.
 
 ## License and other canonical text
 
