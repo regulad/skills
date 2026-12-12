@@ -20,6 +20,12 @@ codex plugin marketplace add regulad/skills
 codex plugin add regulad@regulad
 ```
 
+## LLM usage
+
+<!--AI_USAGE_DISCLOSED-->
+Anthropic's Claude Code using the models Claude Opus 5.5 and Claude Fable 5.2
+was used to accelerate the iteration of this project.
+
 ## License
 
 Free software, under the GNU Affero General Public License, version 3 or (at

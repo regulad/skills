@@ -2,6 +2,7 @@ ChronoTV
 Jupytext
 libsodium
 PyNaCl
+Qwen
 Vencord
 vMix
 WinForms

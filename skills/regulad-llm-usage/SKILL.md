@@ -4,11 +4,12 @@ description: >-
   Parker's (GitHub regulad) standing rules for AI agents: commit trailers,
   commit messages and signing, Signed-off-by, text published under Parker's
   name (issue and PR comments, reviews, descriptions, emails), the
-  AI-disclosure footer, other projects' AI policies, license text, and version
-  schemes. Use before any commit, amend, rebase or push; before drafting or
-  posting anything on GitHub or another public channel; when contributing to
-  a project Parker doesn't own; and when creating a project, setting up its
-  pre-commit hooks, choosing or bumping a version, or cutting a release.
+  AI-disclosure footer, the README's disclosure of LLM use, other projects' AI
+  policies, license text, and version schemes. Use before any commit, amend,
+  rebase or push; before drafting or posting anything on GitHub or another
+  public channel; when contributing to a project Parker doesn't own; and when
+  creating a project, setting up its pre-commit hooks, choosing or bumping a
+  version, or cutting a release.
 ---
 
 # Parker's standing rules for agents
@@ -163,6 +164,58 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   Claude Code asks for in a web or Remote Control session stays, after the
   footer.
 
+## LLM use in the README
+
+Parker's own projects say in their README that LLMs helped build them. This
+holds in his repositories only: never in a fork, nor in another
+organization's project.
+
+- **A repository carries the disclosure** when either of these holds, among
+  the commits reachable from its default branch, merges included:
+  - **Its first commit carries an agent trailer.** A project an agent
+    creates has the disclosure in the README of that first commit.
+  - **More than half of its commits carry one.**
+
+  An agent trailer is a `Co-authored-by` whose address is at `anthropic.com`,
+  `openai.com`, `alibabacloud.com` or `alibaba-inc.com`, or a subdomain of
+  one, or any `Assisted-by`. A contributor's `Co-authored-by` naming a person doesn't
+  count.
+- **The `ai-usage-disclosure` hook from regulad/pre-commit-hooks checks it**
+  at each commit, the commit being made included, and fails when the
+  repository qualifies and the README lacks the tag. The starter config below
+  has it. In a repository without the hook, count before you commit, and add
+  the disclosure in that commit if the repository now qualifies. Once there,
+  it stays, even if the share later falls below half.
+- **The text** is one sentence, with the tag `<!--AI_USAGE_DISCLOSED-->` on
+  the line above it, in a section of its own that suits the README's
+  structure. In a README with a few sections and `## License` last, as
+  regulad/skills has, it is this, right before `## License`:
+
+  ```markdown
+  ## LLM usage
+
+  <!--AI_USAGE_DISCLOSED-->
+  Anthropic's Claude Code using the model Claude Opus 5.5 was used to accelerate the iteration of this project.
+  ```
+
+  - **Never write the tag without the sentence.** The hook looks only for the
+    tag, so a tag alone passes it and discloses nothing.
+  - It names each harness by its maker (`Anthropic's Claude Code` for
+    `anthropic.com`, `OpenAI's Codex` for `openai.com`, `Alibaba's Qwen Code`
+    for `alibabacloud.com` and `alibaba-inc.com`) and each model the
+    repository's trailers name, spelled as they spell it, the oldest first:
+    `using the models Claude Opus 5 and Claude Opus 5.5`. Two harnesses take
+    `were`: `Anthropic's Claude Code using the model Claude Opus 5.5 and
+    OpenAI's Codex using the model GPT-5.5 were used to accelerate the
+    iteration of this project.`
+  - Codex's and Qwen Code's trailers don't name their model. In a session of
+    either, name the model your own system prompt states; in a retrofit of
+    their commits, ask Parker which models they were.
+  - A commit made with a harness or model the sentence doesn't name yet adds
+    it, in that commit.
+  - It never becomes the README's first paragraph, which is the repository's
+    description ([Starting pre-commit hooks](#starting-pre-commit-hooks)).
+
 ## Other organizations' projects
 
 Before drafting anything for a project Parker doesn't own, read its
@@ -280,6 +333,11 @@ uses). regulad/skills' own config is a working copy.
   the two differ. So an agent, human or LLM, editing the README or the
   description doesn't overlook the other file. It compares the paragraph's
   plain text, so links in it are fine, and it runs in CI too.
+- **The README discloses LLM use** where the history says agents helped
+  ([LLM use in the README](#llm-use-in-the-readme)): the
+  `ai-usage-disclosure` hook from the same repository (v0.4.1 on) checks for
+  its tag. It runs at the commit-msg stage, so that the commit being made
+  counts, and a CI run of pre-commit leaves it out by itself.
 - **Keep the dictionary sorted:** the `file-contents-sorter` hook from
   pre-commit/pre-commit-hooks keeps it in alphabetical order without regard
   to case (`--ignore-case`), so a word added at its end lands in its place,
@@ -324,15 +382,17 @@ repos:
       - id: conventional-commits
   # Prose in markup, checked by LTeX+, and the names code defines, checked
   # by Codebook, both with the settings regulad/dotfiles installs. CI has
-  # neither, and runs pre-commit with SKIP=ltex-plus,codebook. And README.md's
+  # neither, and runs pre-commit with SKIP=ltex-plus,codebook. README.md's
   # first paragraph, which is the repository's description in
-  # .github/settings.yml.
+  # .github/settings.yml. And README.md's disclosure of LLM use, at the
+  # commit-msg stage.
   - repo: https://github.com/regulad/pre-commit-hooks
     rev: <full SHA>  # frozen: <release tag>
     hooks:
       - id: ltex-plus
       - id: codebook
       - id: readme-description
+      - id: ai-usage-disclosure
   # A TODO or FIXME names its GitHub issue, as TODO(#123). Markdown and this
   # file use the words without being sentinels.
   - repo: local

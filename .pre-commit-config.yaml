@@ -35,15 +35,17 @@ repos:
       - id: conventional-commits
   # Prose in markup, checked by LTeX+, and the names code defines, checked
   # by Codebook, both with the settings regulad/dotfiles installs. CI has
-  # neither, and runs pre-commit with SKIP=ltex-plus,codebook. And README.md's
+  # neither, and runs pre-commit with SKIP=ltex-plus,codebook. README.md's
   # first paragraph, which is the repository's description in
-  # .github/settings.yml.
+  # .github/settings.yml. And README.md's disclosure of LLM use, at the
+  # commit-msg stage.
   - repo: https://github.com/regulad/pre-commit-hooks
-    rev: 1f128507611b747210c805532391d2a2c8d68f1b  # frozen: v0.3.0
+    rev: 83c4096bab50ff8a30ba19959f888e1ace0119b3  # frozen: v0.4.1
     hooks:
       - id: ltex-plus
       - id: codebook
       - id: readme-description
+      - id: ai-usage-disclosure
   # A TODO or FIXME names its GitHub issue, as TODO(#123). Markdown and this
   # file use the words without being sentinels.
   - repo: local
