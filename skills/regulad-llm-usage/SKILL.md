@@ -208,6 +208,11 @@ organization's project.
     `were`: `Anthropic's Claude Code using the model Claude Opus 5.5 and
     OpenAI's Codex using the model GPT-5.5 were used to accelerate the
     iteration of this project.`
+  - Where the project's AGENTS.md limits what agents write, the sentence says
+    so and points at it. regulad/landing's, whose prose is Parker's, ends:
+    `was used to accelerate the iteration of this project's code, not its
+    prose: as [AGENTS.md](AGENTS.md) says, the site's prose is Parker's,
+    apart from the few exceptions it lists.`
   - Codex's and Qwen Code's trailers don't name their model. In a session of
     either, name the model your own system prompt states; in a retrofit of
     their commits, ask Parker which models they were.
