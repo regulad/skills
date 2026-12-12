@@ -157,6 +157,11 @@ conflict with them ([Other organizations' projects](#other-organizations-project
 
   A project whose AI policy asks for a different form gets that form instead
   ([Other organizations' projects](#other-organizations-projects)).
+- **Where the template already asks for the disclosure,** the template's
+  fields carry it, and the footer is left off. `regulad/.github`'s issue forms
+  ask for it in `AI use disclosure`, which a draft of yours answers with
+  `Mostly AI-generated`, and `AI use details`, which names the model as the
+  footer would, with its ID, and says what it drafted.
 - In a PR body the footer stands in for a tool's own attribution line: don't
   add Claude Code's `🤖 Generated with [Claude Code](https://claude.com/claude-code)`
   (Parker's settings turn it off) or Codex's

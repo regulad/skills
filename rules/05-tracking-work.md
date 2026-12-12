@@ -16,9 +16,10 @@ How far a to-do list escalates depends on how long it has to live.
     Don't set up automation that opens issues from comments, such as
     `todo-to-issue-action`.
   - Before opening an issue or commenting on one, show Parker the proposed
-    text in a quote block, with the AI-disclosure footer, and wait for his
+    text in a quote block, with its AI disclosure, and wait for his
     go-ahead. Only then post it with `gh`, verbatim. The `regulad-llm-usage`
-    skill covers the text and the footer.
+    skill covers the text and the disclosure: the footer, or the template's
+    own fields where it has them.
 
 ## A project's plans and history
 
