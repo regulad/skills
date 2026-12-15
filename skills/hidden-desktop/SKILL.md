@@ -319,6 +319,13 @@ windows, as nothing from outside can.
   `SendMessage` blocks until the modal window closes. Send the rest with
   `SendMessageTimeoutW`, `SMTO_ABORTIFHUNG` and a deadline of 5 s, and throw
   when it fails, so that a hung program can't hang the helper.
+- **Close the program by posting `WM_CLOSE` to its own window,** found by
+  its class and title, as its close button would. `Process.CloseMainWindow()`
+  closed nothing, run from a helper on the desktop: the text input
+  indicator's windows (While it runs, above) belong to the program's
+  process, and `MainWindowHandle` was most likely one of them (inferred, not
+  checked). OBS 33.0.3 closed cleanly once its `Qt6111QWindowIcon` window,
+  whose title starts with `OBS `, was posted `WM_CLOSE` (2026-12-14).
 - **Which messages work** (vMix 30.0.0.38's WinForms controls, 2026-12-09).
   A notification to a control's parent is `WM_COMMAND`, with the code in the
   high word of `wParam`, the control's ID (`GetDlgCtrlID`) in the low word,
@@ -408,6 +415,8 @@ repository).
   started with `CREATE_NO_WINDOW`, clicking, selecting and typing in its
   windows, reading their text, and capturing them with `PrintWindow`; and UI
   Automation of them (Driving its windows, above).
+- **With OBS 33.0.3** (2026-12-14): a portable copy ran a script on the
+  desktop, and a helper there closed it (Driving its windows, above).
 - **With Windows Sandbox,** in ChronoTV's release test (2026-12-09):
   PowerShell 7 as a console program that moved itself there, and Windows
   Sandbox, a packaged app, started from it (A script and what it starts,
