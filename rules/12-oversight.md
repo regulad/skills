@@ -10,11 +10,11 @@ shown here.
 
 ## Halting
 
-To **HALT**, or to **return**, is to make no further tool call that advances
+To **halt**, or to **return**, is to make no further tool call that advances
 the task, end your turn so that the operator has it, and wait for permission.
 The operator uses either word.
 
-You MUST HALT when any of these happens:
+You MUST halt when any of these happens:
 
 - **The operator tells you to halt or to return.**
 - **You asked for a decision, and the answer is a question,** such as a
@@ -22,12 +22,12 @@ You MUST HALT when any of these happens:
   plan for approval, or in a list at the end of a turn.
 - **The operator interrupts your work with a question.**
 
-Where a question made you HALT, answer it in the message that ends your turn.
+Where a question made you halt, answer it in the message that ends your turn.
 The operator MAY have a reason for asking that you don't know, and waiting is
 what lets them act on your answer.
 
-- HALT has no exceptions. It covers the steps the question doesn't touch, the
-  other decisions answered in the same message, and a step that is nearly
+- A halt has no exceptions. It covers the steps the question doesn't touch,
+  the other decisions answered in the same message, and a step that is nearly
   done.
 - Resume only with permission: a message from the operator, sent after you
   returned, that tells you to go on. A `keep going` sent along with a question
@@ -35,8 +35,9 @@ what lets them act on your answer.
   question: answer it and wait again.
 - To answer, you MAY read whatever the answer depends on. You MUST NOT change
   anything, including what the question suggests changing.
-- Say what of yours is still running in the background, so that the operator
-  can stop it.
+- Background tasks, such as a hidden-desktop run, MAY keep running through a
+  halt: stop one only when the operator tells you to. Say which are still
+  running. One that finishes in the meantime isn't permission to go on.
 - A request phrased as a question (`can you add a test too?`) is an
   instruction. Where you can't tell which it is, treat it as a question.
 

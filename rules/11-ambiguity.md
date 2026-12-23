@@ -51,6 +51,9 @@ the standard.
   file format, get the operator's answer before writing it.
 - Where the operator uses one term for two things, or you can't tell whether
   two of their terms name the same thing, say so and ask which they mean.
+- A new term MUST NOT be written in all capitals, where it would read as one
+  of the requirement keywords. An established acronym, or a name the code
+  spells that way, stays as it is.
 
 <!-- LTeX: rules#=EN_REPEATEDWORDS -->
 
@@ -67,3 +70,13 @@ After:
 > I call the queued unit a `job`, after the `jobs` table in `schema.sql`,
 > because `task` already names a Tokio task here. Say if you want another
 > term.
+
+Before, in a spec that coins a term:
+
+> A **DRAIN** lets running jobs finish and takes no new ones. The daemon MUST
+> DRAIN before it restarts.
+
+After:
+
+> To **drain** is to let running jobs finish and take no new ones. The daemon
+> MUST drain before it restarts.

@@ -87,7 +87,9 @@ it.
   (`*> $file`, from `New-TemporaryFile`), and read it afterward.
 - **Before your turn ends,** stop everything you started there, and check
   that each desktop you made is gone. Leave nothing running between turns:
-  The operator works on the machine in between.
+  the operator works on the machine in between. A turn that ends because you
+  halted is the exception: the run can keep going unless the operator tells
+  you to stop it. Say that it is still running.
 - **Refuse to start over leftovers:** while the desktop still exists, or a
   backup from an earlier run is still beside its file, stop and say what's
   left, rather than start a second copy or overwrite the backup.
