@@ -15,6 +15,8 @@
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/08-statistics.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/09-web.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/10-toolchains.md" },
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/11-ambiguity.md" },
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/12-oversight.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/13-replies.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SessionStart rules/14-telemetry.md" }
         ]
@@ -33,6 +35,8 @@
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/08-statistics.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/09-web.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/10-toolchains.md" },
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/11-ambiguity.md" },
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/12-oversight.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/13-replies.md" },
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rules.sh\" SubagentStart rules/14-telemetry.md" }
         ]

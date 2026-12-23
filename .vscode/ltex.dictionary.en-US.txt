@@ -3,6 +3,7 @@ Jupytext
 libsodium
 PyNaCl
 Qwen
+Tokio
 Vencord
 vMix
 WinForms

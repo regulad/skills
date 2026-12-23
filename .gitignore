@@ -1,5 +1,8 @@
-# Editor settings stay out of the repository, except the LTeX+ dictionary of
-# this project's own words, which every client and the ltex-plus hook read.
+# Editor settings stay out of the repository, except LTeX+'s files for this
+# project: the dictionary of its own words, which every client and the
+# ltex-plus hook read, and the rules turned off for it, which the hook reads
+# only where the shared settings name the file.
 .vscode/*
 !.vscode/ltex.dictionary.en-US.txt
+!.vscode/ltex.disabledRules.en-US.txt
 .idea/

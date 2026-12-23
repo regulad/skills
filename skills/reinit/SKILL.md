@@ -62,6 +62,10 @@ Outside Claude Code, skip `99-claude-code.md`, which is Claude Code's alone.
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/10-toolchains.md`
 
+!`cat ${CLAUDE_PLUGIN_ROOT}/rules/11-ambiguity.md`
+
+!`cat ${CLAUDE_PLUGIN_ROOT}/rules/12-oversight.md`
+
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/13-replies.md`
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/14-telemetry.md`
