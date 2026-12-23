@@ -34,7 +34,6 @@ After:
 
 ## One thing per term
 
-<!-- LTeX: rules-=EN_REPEATEDWORDS -->
 This borrows from ASD-STE100 (Simplified Technical English) without adopting
 the standard.
 
@@ -54,8 +53,6 @@ the standard.
 - A new term MUST NOT be written in all capitals, where it would read as one
   of the requirement keywords. An established acronym, or a name the code
   spells that way, stays as it is.
-
-<!-- LTeX: rules#=EN_REPEATEDWORDS -->
 
 Before:
 
