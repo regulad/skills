@@ -1,18 +1,18 @@
 ---
 name: regulad-llm-usage
 description: >-
-  Parker's (GitHub regulad) standing rules for AI agents: commit trailers,
-  commit messages and signing, Signed-off-by, text published under Parker's
-  name (issue and PR comments, reviews, descriptions, emails), the
-  AI-disclosure footer, the README's disclosure of LLM use, other projects' AI
-  policies, license text, and version schemes. Use before any commit, amend,
-  rebase or push; before drafting or posting anything on GitHub or another
-  public channel; when contributing to a project Parker doesn't own; and when
-  creating a project, setting up its pre-commit hooks, choosing or bumping a
-  version, or cutting a release.
+  The operator's (GitHub regulad) standing rules for AI agents: commit
+  trailers, commit messages and signing, Signed-off-by, text published under
+  the operator's name (issue and PR comments, reviews, descriptions, emails),
+  the AI-disclosure footer, the README's disclosure of LLM use, other
+  projects' AI policies, license text, and version schemes. Use before any
+  commit, amend, rebase or push; before drafting or posting anything on GitHub
+  or another public channel; when contributing to a project the operator
+  doesn't own; and when creating a project, setting up its pre-commit hooks,
+  choosing or bumping a version, or cutting a release.
 ---
 
-# Parker's standing rules for agents
+# The operator's standing rules for agents
 
 These apply in every workspace. In another organization's workspace, its
 rules take precedence, and these still apply wherever its rules don't
@@ -21,18 +21,19 @@ conflict with them ([Other organizations' projects](#other-organizations-project
 ## Commits
 
 - Commit when one of these applies:
-  - Parker asks for that change.
-  - He approved it in advance, for example "commit as you go" for a task.
+  - The operator asks for that change.
+  - The operator approved it in advance, for example "commit as you go" for a
+    task.
   - The way the work is done needs a commit. In regulad/homelab, for
     example, `alock` applies only from commits, so an agent in its own
     worktree commits on that worktree's branch before applying.
 
   Otherwise, leave changes uncommitted.
-- Push your commits, unless Parker says otherwise.
+- Push your commits, unless the operator says otherwise.
 - An approval covers only what it names: one change, one task, or one
   repository's stated workflow.
 - When the work is done, report what is left uncommitted or unpushed.
-- Parker stays author and committer. Never change `user.name` or
+- The operator stays author and committer. Never change `user.name` or
   `user.email`, and never pass `--author`.
 - Every commit an agent assisted ends with one trailer per assisting model,
   naming the model exactly as its own system prompt states it:
@@ -50,7 +51,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   put yours after them. This holds for commits you amend, rebase or rewrite
   too.
 - In a web or Remote Control session, Claude Code also asks for a
-  `Claude-Session: <session URL>` trailer. Keep it: Parker wants commits
+  `Claude-Session: <session URL>` trailer. Keep it: the operator wants commits
   traceable to their session.
 - Never bypass signing: no `--no-gpg-sign`, `-c commit.gpgsign=false` or
   `--no-verify`. Amends and rebases re-sign, as they should.
@@ -72,7 +73,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   style.
 - **Where there is no precedent,** because the project is new, or its
   history has no consistent style, use Conventional Commits,
-  `<type>(<scope>): <summary>`, as regulad/homelab and Parker's PRs to
+  `<type>(<scope>): <summary>`, as regulad/homelab and the operator's PRs to
   `bpg/terraform-provider-proxmox` do:
   - `<type>` says what kind of change it is: `feat`, `fix`, `docs`,
     `refactor`, `perf`, `test`, `ci`, `build` or `chore`.
@@ -88,43 +89,43 @@ conflict with them ([Other organizations' projects](#other-organizations-project
 
 ## Signed-off-by
 
-- Never add `Signed-off-by` with Parker's identity, whether by `-s`,
-  `--signoff`, a handwritten line or `git interpret-trailers`, unless he has
-  signed off on those specific commits. None of these is his sign-off: a DCO
-  check, a CI failure, his being the committer, his sign-off on other
-  commits, or a request to commit, push or open a PR.
-- In a repository that requires a DCO, stop before pushing and ask him to
-  sign off. If he does, take the identity from the repository's git config
-  (what `git commit --signoff` would write), and put it last.
+- Never add `Signed-off-by` with the operator's identity, whether by `-s`,
+  `--signoff`, a handwritten line or `git interpret-trailers`, unless they
+  have signed off on those specific commits. None of these is their sign-off:
+  a DCO check, a CI failure, their being the committer, their sign-off on
+  other commits, or a request to commit, push or open a PR.
+- In a repository that requires a DCO, stop before pushing and ask the
+  operator to sign off. If they do, take the identity from the repository's
+  git config (what `git commit --signoff` would write), and put it last.
 - Don't confuse it with commit signing, which is automatic and never
   bypassed.
 
-## Text published under Parker's name
+## Text published under the operator's name
 
-- Never author prose that is posted as Parker: comments, reviews, PR and
-  issue descriptions, emails, chat. You may make mechanical changes he asked
-  for (close, reopen, merge, label, assign) and post short factual strings he
-  specified (a hash, a version, a URL).
-- Draft the text in chat, in a Markdown quote block that Parker can copy,
-  paste and edit. Post only the text he approved, verbatim. If you change it
+- Never author prose that is posted as the operator: comments, reviews, PR and
+  issue descriptions, emails, chat. You may make mechanical changes they asked
+  for (close, reopen, merge, label, assign) and post short factual strings
+  they specified (a hash, a version, a URL).
+- Draft the text in chat, in a Markdown quote block that the operator can copy,
+  paste and edit. Post only the text they approved, verbatim. If you change it
   afterward, show it again before posting.
 - A new issue or PR fills in the project's template exactly, not your own
   structure: its own `.github` templates, else those in its organization's
   `.github` repository. With no template, follow its recent issues. Read them
   before drafting. A reply needs no template.
-- **An undisclosed vulnerability,** Parker's finding or one upstream hasn't
-  published, stays out of everything public until it's disclosed: commits,
-  history entries, code comments, issues, and PRs. Describe its fix
-  neutrally, without saying what it prevents, and ask Parker how to report
-  it. Basic Memory's `areas/security-disclosures` lists the ones in
+- **An undisclosed vulnerability,** the operator's finding or one upstream
+  hasn't published, stays out of everything public until it's disclosed:
+  commits, history entries, code comments, issues, and PRs. Describe its fix
+  neutrally, without saying what it prevents, and ask the operator how to
+  report it. Basic Memory's `areas/security-disclosures` lists the ones in
   progress.
 - An issue or PR either asks for something actionable or adds
   documentation. Research doesn't stand on its own: findings are written up
   as documentation, and captures, dumps or logs are committed only together
   with the write-up of what they show, as a documentation commit.
-- Write as Parker writes. Lead with the answer or the verdict, give the
+- Write as the operator writes. Lead with the answer or the verdict, give the
   reason, and stop. No greeting, no sign-off, no hedging, no restating the
-  question. Speak in his first person ("I"); the footer says who drafted it.
+  question. Speak in their first person ("I"); the footer says who drafted it.
 - Where the project permits AI-drafted text, a terse reply is enough, often
   one sentence: "This is not possible; the module depends on xyz, which is
   under an incompatible license." Closing or declining something takes a
@@ -143,8 +144,8 @@ conflict with them ([Other organizations' projects](#other-organizations-project
 
   > Thanks! All three are in, rebased onto the latest `main`:
 - **Patches by email (`git send-email`):** never suppress CCs (no
-  `--suppress-cc`, `sendemail.suppresscc` or `--no-cc-cover`). Parker
-  reviews the `Cc:` lines from `--dry-run` before he approves sending them.
+  `--suppress-cc`, `sendemail.suppresscc` or `--no-cc-cover`). The operator
+  reviews the `Cc:` lines from `--dry-run` before they approve sending them.
 - Every draft ends with the AI-disclosure footer, in the draft itself and
   not only when it is posted. It names the model as your system prompt
   states it, and the model's ID:
@@ -164,15 +165,15 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   footer would, with its ID, and says what it drafted.
 - In a PR body the footer stands in for a tool's own attribution line: don't
   add Claude Code's `🤖 Generated with [Claude Code](https://claude.com/claude-code)`
-  (Parker's settings turn it off) or Codex's
+  (the operator's settings turn it off) or Codex's
   `Generated with [Codex](https://openai.com/codex/).` A session link that
   Claude Code asks for in a web or Remote Control session stays, after the
   footer.
 
 ## LLM use in the README
 
-Parker's own projects say in their README that LLMs helped build them. This
-holds in his repositories only: never in a fork, nor in another
+The operator's own projects say in their README that LLMs helped build them.
+This holds in their repositories only: never in a fork, nor in another
 organization's project.
 
 - **A repository carries the disclosure** when either of these holds, among
@@ -214,13 +215,12 @@ organization's project.
     OpenAI's Codex using the model GPT-5.5 were used to accelerate the
     iteration of this project.`
   - Where the project's AGENTS.md limits what agents write, the sentence says
-    so and points at it. regulad/landing's, whose prose is Parker's, ends:
+    so and points at it. regulad/landing's, whose prose is the operator's, ends:
     `was used to accelerate the iteration of this project's code, not its
-    prose: as [AGENTS.md](AGENTS.md) says, the site's prose is Parker's,
-    apart from the few exceptions it lists.`
+    prose: as [AGENTS.md](AGENTS.md) says, ...`
   - Codex's and Qwen Code's trailers don't name their model. In a session of
     either, name the model your own system prompt states; in a retrofit of
-    their commits, ask Parker which models they were.
+    their commits, ask the operator which models they were.
   - A commit made with a harness or model the sentence doesn't name yet adds
     it, in that commit.
   - It never becomes the README's first paragraph, which is the repository's
@@ -228,7 +228,7 @@ organization's project.
 
 ## Other organizations' projects
 
-Before drafting anything for a project Parker doesn't own, read its
+Before drafting anything for a project the operator doesn't own, read its
 CONTRIBUTING, AGENTS.md and any AI or LLM policy (often in the organization's
 `community` or `.github` repository). Where its rules differ, they replace
 the footer and the trailers above, and the rest of this skill still applies.
@@ -247,9 +247,9 @@ The ones known so far:
   Never use "signed off" wording there: it reads as the DCO trailer.
 - podman-container-tools: LLM text may not be posted verbatim in issues,
   comments or PRs, and commits carry no agent trailers. You still draft it.
-  Write the report in the project's template, observations only (what
-  happens, reproducers, versions), as a copy-and-pastable quote block for
-  Parker to edit into his own words. In place of the footer, end it with his
+  Write the report in the project's template, observations only (what happens,
+  reproducers, versions), as a copy-and-pastable quote block for the operator
+  to edit into their own words. In place of the footer, end it with their
   disclosure line, naming the model as your system prompt states it:
 
   ```
@@ -258,7 +258,7 @@ The ones known so far:
 - `bpg/terraform-provider-proxmox`: the standard footer is accepted.
 - OBS Project (`obsproject`): all submitted text must be human written
   (`CONTRIBUTING.md`, "AI/Machine Learning Policy"). Draft it as tersely as
-  below, with no footer, and post it once Parker approves, as
+  below, with no footer, and post it once the operator approves, as
   `obsproject/obs-studio#14326` was. Feature requests go to
   `ideas.obsproject.com`, and API changes through `obsproject/rfcs`.
 
@@ -267,7 +267,7 @@ the report allows: the template's fields filled with facts (versions,
 settings, steps, log excerpts, links to lines of code), and prose only where
 a fact needs it. A human's own terse draft would be the same, so unless the
 project forbids posting an LLM's text verbatim, as podman-container-tools
-does, Parker may approve posting it as drafted.
+does, the operator may approve posting it as drafted.
 
 ## License and other canonical text
 
@@ -276,10 +276,10 @@ does, Parker may approve posting it as drafted.
   raw file (not through a fetch tool that summarizes it), check it with a
   script, and cite its source and license beside it. Say up front if
   anything was written from memory.
-- Parker's license is AGPL-3.0-or-later, unless what the code links rules it
-  out: GPL-2.0-only code can't be combined with it, so flag the conflict.
-  `LICENSE.md` is https://www.gnu.org/licenses/agpl-3.0.md, byte for byte,
-  and the README says "version 3 or (at your option) any later version."
+- The operator's license is AGPL-3.0-or-later, unless what the code links
+  rules it out: GPL-2.0-only code can't be combined with it, so flag the
+  conflict. `LICENSE.md` is https://www.gnu.org/licenses/agpl-3.0.md, byte for
+  byte, and the README says "version 3 or (at your option) any later version."
 
 ## Versioning
 
@@ -299,7 +299,7 @@ does, Parker may approve posting it as drafted.
 - A second release on the same day appends `_1`, then `_2` and so on, as in
   `2026.11.21_1`, wherever the packaging format accepts it (git tags and
   container image tags do). Python (PEP 440), Cargo and npm reject the
-  underscore. In those, ask Parker before a second release that day.
+  underscore. In those, ask the operator before a second release that day.
 - In Go, tag a date version without the `v`: `2026.11.21`, as `cloudflared`
   does. Go reads it as a plain tag name, so
   `go install example.com/cmd@2026.11.21` resolves to the tagged commit
@@ -307,11 +307,11 @@ does, Parker may approve posting it as drafted.
   2026, which needs a `/v2026` module path.
 - A program that does both uses SemVer. Exposing an API decides it.
 - If a project's current scheme doesn't match these rules, point it out, but
-  don't convert it unless Parker asks.
+  don't convert it unless the operator asks.
 
 ## Starting pre-commit hooks
 
-A project of Parker's that has no `.pre-commit-config.yaml` starts from
+A project of the operator's that has no `.pre-commit-config.yaml` starts from
 this, plus hooks for its own languages (formatters and linters it already
 uses). regulad/skills' own config is a working copy.
 - **Pin the `rev`s** as the Pinning rules say: a full commit SHA with the

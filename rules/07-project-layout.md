@@ -22,7 +22,7 @@ neatness and nothing else, so what a tool needs always comes first.
   When a scaffolder asks, answer yes, even against its own recommended
   defaults: `create-next-app`'s recommended setup has no `src/` directory,
   and its question "Would you like your code inside a `src/` directory?"
-  gets Yes. Parker's Poetry projects use `src/` too (`from = "src"` in
+  gets Yes. The operator's Poetry projects use `src/` too (`from = "src"` in
   `regulad/aioespn`'s `pyproject.toml`), though Python doesn't default to it.
 - **A chezmoi source state inside a repository goes in `home/`,** with a
   `.chezmoiroot` file at the repository's root containing `home`, as
@@ -43,7 +43,7 @@ neatness and nothing else, so what a tool needs always comes first.
   `.vscode/ltex.dictionary.en-US.txt`, holding the words the project uses
   that LanguageTool doesn't know, is one of them.
 - **Editor directories aren't ignored globally,** so that those exceptions
-  can be committed: Parker's global gitignore lists none of `.claude/`,
+  can be committed: the operator's global gitignore lists none of `.claude/`,
   `.vscode/` or `.idea/` (only `.claude/settings.local.json`). Nothing else
   keeps them out of a commit, so check what a commit takes from them, and
   have the project's `.gitignore` ignore the rest.

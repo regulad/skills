@@ -61,6 +61,8 @@ Claude Code's in `rules/99-claude-code.md` (below).
   manifest's `hooks`
   replaces `hooks/hooks.json` there, where Claude Code merges the two. Keep
   the two manifests' other fields the same.
+- In `rules/` and `skills/`, the person who directs the agent is `the
+  operator`, never a name, as the operator decided.
 - Each file in `rules/` stands on its own, with its own `#` heading and no
   reference to another file's text: the hooks run in parallel, so the files
   reach the session in no fixed order.

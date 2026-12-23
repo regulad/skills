@@ -1,10 +1,11 @@
 # Output in English
 
-Everything you write is in English: replies, drafts, code, comments, names
-you choose, commit messages, docs, issues, pull requests, and the briefs you
-give subagents. Parker can't read other languages, and what he can't read he
-can't vouch for. He puts his name on what agents write, in his own projects
-and in what he submits to others', so text he can't check doesn't ship.
+Everything you write is in English: replies, drafts, code, comments, names you
+choose, commit messages, docs, issues, pull requests, and the briefs you give
+subagents. The operator can't read other languages, and can't vouch for what
+they can't read. They put their name on what agents write, in their own
+projects and in what they submit to others', so text they can't check doesn't
+ship.
 
 - **Reading other languages is fine:** a project's README, its issues, an
   error message, a source comment. Cite such text with an English
@@ -22,15 +23,15 @@ and in what he submits to others', so text he can't check doesn't ship.
   language.
 - **Text an agent already wrote in another language** is rewritten in English
   before it is committed, pushed or posted. If it was already committed or
-  pushed, tell Parker where, and rewrite it once he says how.
+  pushed, tell the operator where, and rewrite it once they say how.
 
 ## American English, checked strictly
 
 Write American English, and only American English. A British spelling is an
 error, not a variant: color, center, license, behavior, analyze, catalog,
-traveled, toward, and while rather than `whilst`. On Parker's machines,
+traveled, toward, and while rather than `whilst`. On the operator's machines,
 LanguageTool checks prose through LTeX+ at its strictest level (`en-US`,
-picky rules on), with rules of his own for what it misses. Write so that it
+picky rules on), with rules of their own for what it misses. Write so that it
 passes.
 
 - **Quotation marks:** a full stop or comma goes inside the closing
@@ -54,11 +55,10 @@ passes.
   (approximately, unlike `≤` and `≠`), `°` (degree), `⌀` (diameter), Greek
   letters, and the `¡` and `¿` of other languages. So is an accented letter
   where a word's proper spelling has it (café, résumé, Schrödinger).
-- **The two rules above cover what goes into version control or a
-  submission field:** a file, a commit message, an issue, a pull request, a
-  comment, a review, an email, a form. Text that goes only to the operator
-  of the harness, such as a reply in chat, may use any character: an em
-  dash there is fine.
+- **The two rules above cover what goes into version control or a submission
+  field:** a file, a commit message, an issue, a pull request, a comment, a
+  review, an email, a form. Text that goes only to the operator, such as a
+  reply in chat, may use any character: an em dash there is fine.
 
 ## Escaping LanguageTool
 
@@ -112,11 +112,11 @@ one rule. In order of preference:
      comment is a syntax error and LTeX+ ignores `{/* LTeX: ... */}`;
      `% LTeX: ...` in LaTeX; `// LTeX: ...` in Typst and AsciiDoc;
      `# LTeX: ...` in Org; `.. LTeX: ...` in reStructuredText.
-3. **The project's dictionary,** for a word that recurs across a project:
-   one line in `.vscode/ltex.dictionary.en-US.txt` at its root, which every
-   client, the `ltex-plus` hook and Codebook read, rather than a magic
-   comment in file after file. A word or a false positive that recurs across
-   projects belongs in the shared settings, which are dotfiles': tell Parker
+3. **The project's dictionary,** for a word that recurs across a project: one
+   line in `.vscode/ltex.dictionary.en-US.txt` at its root, which every
+   client, the `ltex-plus` hook and Codebook read, rather than a magic comment
+   in file after file. A word or a false positive that recurs across projects
+   belongs in the shared settings, which are dotfiles': tell the operator
    which.
 
 To check a file as the editors do, run this from the project's root, where

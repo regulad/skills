@@ -1,10 +1,10 @@
 ---
 name: hidden-desktop
 description: >-
-  How to run a GUI program on Parker's Windows machines out of his sight, on
-  a Win32 desktop that nothing shows, and how to leave nothing behind on it,
-  whatever fails. Use before starting a GUI program for a test, a
-  measurement or any automation that Parker doesn't need to watch, and
+  How to run a GUI program on the operator's Windows machines out of their
+  sight, on a Win32 desktop that nothing shows, and how to leave nothing
+  behind on it, whatever fails. Use before starting a GUI program for a test,
+  a measurement or any automation that the operator doesn't need to watch, and
   before writing a script that does, or one that drives its windows.
 ---
 
@@ -12,8 +12,8 @@ description: >-
 
 A GUI program an agent starts for a test, a measurement, or other automation
 runs on a Win32 desktop of its own, which nothing ever shows, so that it
-doesn't cover Parker's screen while he works. He asked for this on
-2026-12-09, after vMix took over his screen during the interposer's
+doesn't cover the operator's screen while they work. The operator asked for
+this on 2026-12-09, after vMix took over their screen during the interposer's
 measurements, where it was worked out (`test/measure/hidden-desktop.ps1`,
 `start-vmix.ps1`, `stop-vmix.ps1` and `ui/window.ps1` in the interposer's
 repository).
@@ -26,12 +26,12 @@ below. This skill uses a desktop object.
 
 ## When
 
-- **Use it** for any GUI program you start that Parker doesn't need to see,
-  driven through something other than its window: an API (vMix's HTTP API),
-  its files, its outputs (a recording, a stream, a virtual device). For a
-  setting it has no API for, drive its windows from a helper on the same
+- **Use it** for any GUI program you start that the operator doesn't need to
+  see, driven through something other than its window: an API (vMix's HTTP
+  API), its files, its outputs (a recording, a stream, a virtual device). For
+  a setting it has no API for, drive its windows from a helper on the same
   desktop (Driving its windows, below).
-- **Not for** a program Parker asked to see, or one whose window is what
+- **Not for** a program the operator asked to see, or one whose window is what
   you're testing. Elevated programs weren't tried (below).
 - **Not for** a program whose window another program captures through DWM,
   such as Windows Graphics Capture or vMix's Local Desktop Capture: it fails
@@ -39,9 +39,12 @@ below. This skill uses a desktop object.
 
 ## Release everything, whatever happens
 
-A program left running there is one Parker can't see. It still holds its
-ports, files and devices, and his own programs then fail in ways he can't
-trace: a second vMix can't take port 8088 while a hidden one holds it.
+<!-- LTeX: rules-=IF_OF -->
+A program left running there is one the operator can't see. It still holds its
+ports, files and devices, and the operator's own programs then fail in ways
+they can't trace: a second vMix can't take port 8088 while a hidden one holds
+it.
+<!-- LTeX: rules#=IF_OF -->
 
 - **Every way out of a start releases what it took:** success, a failure at
   any step, and an interruption. Write the start as `try` and `finally`, with
@@ -54,7 +57,7 @@ trace: a second vMix can't take port 8088 while a hidden one holds it.
   - the desktop handle, with `CloseDesktop`: `CloseHandle` fails on one with
     `ERROR_INVALID_HANDLE` and leaves the desktop open (tested on Windows 11,
     build 26300);
-  - every file you backed up for it, put back (It still runs as Parker,
+  - every file you backed up for it, put back (It still runs as the operator,
     below).
 - **Check that it's gone by the desktop, not by the process list.** The
   desktop exists only while a handle to it is open or a thread runs on it,
@@ -84,7 +87,7 @@ trace: a second vMix can't take port 8088 while a hidden one holds it.
   (`*> $file`, from `New-TemporaryFile`), and read it afterward.
 - **Before your turn ends,** stop everything you started there, and check
   that each desktop you made is gone. Leave nothing running between turns:
-  Parker works on the machine in between.
+  The operator works on the machine in between.
 - **Refuse to start over leftovers:** while the desktop still exists, or a
   backup from an earlier run is still beside its file, stop and say what's
   left, rather than start a second copy or overwrite the backup.
@@ -103,9 +106,9 @@ trace: a second vMix can't take port 8088 while a hidden one holds it.
   management feature, not a programmatic one" (The Old New Thing,
   2020-11-23) says they are "for end users to organize their windows, not
   for other programs to organize the windows."
-- So Parker would have to move the window by hand at every start. Tools that
-  drive the undocumented `IVirtualDesktopManagerInternal` change with each
-  Windows build: don't use them.
+- So the operator would have to move the window by hand at every start. Tools
+  that drive the undocumented `IVirtualDesktopManagerInternal` change with
+  each Windows build: don't use them.
 
 ## How
 
@@ -213,7 +216,7 @@ public static class HiddenDesktop {
     // Starts a console program on the desktop with no console window. Without
     // CREATE_NO_WINDOW, Windows 11 may hand the console to Windows Terminal,
     // a process of its own, which lpDesktop doesn't bind, so its window would
-    // likely open where the user sees it (inferred, not observed).
+    // likely open where the operator sees it (inferred, not observed).
     public static int StartConsoleless(string desktop, string application, string commandLine, string directory) {
         PROCESS_INFORMATION information = Create(desktop, application, commandLine, directory, CREATE_NO_WINDOW);
         CloseHandle(information.hProcess);
@@ -260,7 +263,7 @@ put back, then the desktop checked as above.
 if ([HiddenDesktop]::Exists($desktop)) { throw "WinSta0\$desktop still exists: something from an earlier run is on it." }
 $started = $false
 try {
-    # Back up the files the program writes here (It still runs as Parker).
+    # Back up the files the program writes here (It still runs as the operator).
     $id = [HiddenDesktop]::Start($desktop, $exe, "`"$exe`" `"$argument`"", (Split-Path -LiteralPath $exe))
     # Wait here for its API or a file it writes, and throw at the deadline.
     $started = $true
@@ -274,8 +277,8 @@ The command line repeats the program's path as its first word, quoted, as
 
 ## While it runs
 
-- **Never call `SwitchDesktop`.** It would make that desktop the one
-  Parker's screen and keyboard are on, with no taskbar and nothing to switch
+- **Never call `SwitchDesktop`.** It would make that desktop the one the
+  operator's screen and keyboard are on, with no taskbar and nothing to switch
   back.
 - **Nothing can answer a dialog there,** short of a helper (Driving its
   windows, below), and a program blocked on one may still look alive through
@@ -300,17 +303,16 @@ A program may have no API for what you need: vMix 30 adds a Replay input only
 through its Add Input window. A helper on the program's desktop can drive its
 windows, as nothing from outside can.
 
-- **Input from outside goes to the input desktop, the one Parker sees:**
+- **Input from outside goes to the input desktop, the one the operator sees:**
   `SendInput` can't reach this one (from its documentation; not tried), and
   `SwitchDesktop` must never make it the input desktop (above).
 - **Run a helper process on the same desktop** that sends or posts window
   messages to the program's windows: `CreateProcessW` with
-  `STARTUPINFO.lpDesktop` set to `WinSta0\<name>`, as for the program.
-  Start a console helper, such as `pwsh`, with `CREATE_NO_WINDOW`
-  (`StartConsoleless` above), so that it has no console window. Without it,
-  Windows 11 may hand the console to Windows Terminal, a process `lpDesktop`
-  doesn't bind, whose window would then open where Parker sees it (inferred,
-  not observed).
+  `STARTUPINFO.lpDesktop` set to `WinSta0\<name>`, as for the program. Start a
+  console helper, such as `pwsh`, with `CREATE_NO_WINDOW` (`StartConsoleless`
+  above), so that it has no console window. Without it, Windows 11 may hand
+  the console to Windows Terminal, a process `lpDesktop` doesn't bind, whose
+  window would then open where the operator sees it (inferred, not observed).
 - **The launcher holds a handle to the desktop while the helper runs:**
   `Open`, which is `OpenDesktopW`, never `CreateDesktopW`, so that a desktop
   that's gone is an error, not a new one to clean up. It stops the helper at
@@ -379,34 +381,33 @@ repository).
   server stays for minutes after its last sandbox, so a run ends it, then
   checks the desktop is gone.
 
-## It still runs as Parker
+## It still runs as the operator
 
-- **The program reads and writes Parker's own profile:** its settings,
+- **The program reads and writes the operator's own profile:** its settings,
   recent files and autosaves. vMix 30 rewrote its `user.config` seconds
   after starting, and its `%APPDATA%\last.vmix` while it ran, which replaced
-  Parker's last preset with a test's (2026-12-09). Out of sight, nothing
+  the operator's last preset with a test's (2026-12-09). Out of sight, nothing
   showed it happening.
 - **Before starting it, back up every file it writes; after stopping it,
   put them back.** Find them by comparing timestamps and hashes of the
   profile before and after a run that does all that the real one will,
   windows included, not only a start. Keep each backup beside its file,
   durably, not in a temporary folder that a reboot clears.
-- **It writes into Parker's other data, not only its settings.** vMix's Add
-  Input window opened Parker's last Replay session folder, under
-  `%LOCALAPPDATA%`, and saved the window's choices into that session's file
-  as they were made, though the input was then created elsewhere
-  (2026-12-09). So the list must cover any data the program may open by
-  default.
+- **It writes into the operator's other data, not only its settings.** vMix's
+  Add Input window opened the operator's last Replay session folder, under
+  `%LOCALAPPDATA%`, and saved the window's choices into that session's file as
+  they were made, though the input was then created elsewhere (2026-12-09). So
+  the list must cover any data the program may open by default.
 - **Where the program can run on settings of its own,** a portable mode or
   a flag naming its settings folder, use that instead.
-- **One instance at a time:** check that Parker's own copy isn't running
+- **One instance at a time:** check that the operator's own copy isn't running
   before starting one (vMix holds port 8088), and stop only what you
   started.
 
 ## Tried, and not
 
 - **Tried** on Windows 11 Pro, build 26300 (2026-12-09), with vMix
-  30.0.0.38 and `winver.exe`. Neither showed a window on Parker's screen.
+  30.0.0.38 and `winver.exe`. Neither showed a window on the operator's screen.
   vMix's HTTP API answered, it decoded SRT streams and rendered them. A
   start that failed at its deadline stopped vMix, put its files back with
   the same hashes, and left no desktop. A start of a program that doesn't

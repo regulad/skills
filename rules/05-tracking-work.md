@@ -15,8 +15,8 @@ How far a to-do list escalates depends on how long it has to live.
     pre-commit starter's `todo-needs-issue` hook refuses one without it.
     Don't set up automation that opens issues from comments, such as
     `todo-to-issue-action`.
-  - Before opening an issue or commenting on one, show Parker the proposed
-    text in a quote block, with its AI disclosure, and wait for his
+  - Before opening an issue or commenting on one, show the operator the
+    proposed text in a quote block, with its AI disclosure, and wait for their
     go-ahead. Only then post it with `gh`, verbatim. The `regulad-llm-usage`
     skill covers the text and the disclosure: the footer, or the template's
     own fields where it has them.
@@ -47,7 +47,7 @@ How far a to-do list escalates depends on how long it has to live.
   in every place that said so.
 - **What the code does for an older version is present behavior:**
   `the MSI replaces an installed OpenClockInject`, not `in 0.2.0 it was`.
-- **A decision is credited, not dated:** "as Parker decided" keeps a later
+- **A decision is credited, not dated:** "as the operator decided" keeps a later
   agent from reversing it, and `git log` has the date. Dates already written
   stay.
 - **A change that makes any of it untrue updates AGENTS.md and the README in

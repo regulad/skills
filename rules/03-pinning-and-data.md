@@ -87,8 +87,8 @@ numbers are fine as they are.
   (`-A`, `-B`, `-C`) print a secret's neighbors. Keep the value out of the
   output in the first place.
 - **A secret that reaches a session's output is exposed,** since the
-  transcript keeps it. Tell Parker at once, and rotate it before any other
-  work goes on, with his approval for each change the rotation takes.
+  transcript keeps it. Tell the operator at once, and rotate it before any other
+  work goes on, with their approval for each change the rotation takes.
 - **Short-lived credentials are the exception.** A token produced on demand,
   a session token or a challenge response that can't outlive 24 hours may be
   disregarded: say in one line that it printed, and rotate nothing.

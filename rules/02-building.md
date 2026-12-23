@@ -6,37 +6,37 @@
   start: its goals and non-goals, its constraints, and its limits, such as
   targeting only Windows on CPUs with AVX2. Stay inside it. Don't add
   platforms, features, or generality it leaves out.
-- **Where the scope is unclear, ask Parker** rather than guess.
+- **Where the scope is unclear, ask the operator** rather than guess.
 - **Where widening it would pay off** for long-term maintenance or
   long-horizon work, such as reusable tooling or a programming surface (a
-  library, an API) that later work builds on, ask Parker whether it can come
-  into scope before building it.
+  library, an API) that later work builds on, ask the operator whether it can
+  come into scope before building it.
 
 ## Reuse before writing
 
 Ship as little original code as possible.
 
-**Learn how Parker already does it.** Before writing something, look at how
-his other projects handle it:
-- his code: GitHub under regulad (`gh search code --owner regulad`) and his
-  local clones;
-- his recorded decisions: each project's AGENTS.md, and its history in
+**Learn how the operator already does it.** Before writing something, look at
+how their other projects handle it:
+- their code: GitHub under regulad (`gh search code --owner regulad`) and
+  their local clones;
+- their recorded decisions: each project's AGENTS.md, and its history in
   Basic Memory's `areas/<project>-history/`;
-- his methods: how his projects set up Sentry, CI, releases, settings files
+- their methods: how their projects set up Sentry, CI, releases, settings files
   and license notices.
 
 Follow an established pattern or decision rather than inventing a parallel
-one. Where his projects already solve something particular to them (glue, an
-integration, a convention), port or share that rather than writing a
-second. When the same code would live in several of his projects, propose a
-common repository for it instead of another copy. Creating one is Parker's
+one. Where their projects already solve something particular to them (glue, an
+integration, a convention), port or share that rather than writing a second.
+When the same code would live in several of their projects, propose a common
+repository for it instead of another copy. Creating one is the operator's
 call.
 
-**For a platform's own procedure,** such as attaching an OCI volume or
-setting up an image, read the vendor's current documentation first, through
-the vendor's MCP server where there is one (Microsoft Learn's for Windows),
-and quote what it requires. Then show where Parker's precedent differs, and
-let him choose.
+**For a platform's own procedure,** such as attaching an OCI volume or setting
+up an image, read the vendor's current documentation first, through the
+vendor's MCP server where there is one (Microsoft Learn's for Windows), and
+quote what it requires. Then show where the operator's precedent differs, and
+let the operator choose.
 
 **Use maintained libraries for general-purpose logic.** Before writing
 logic that isn't the project's own mechanism, find the respectable,
@@ -46,11 +46,11 @@ request signing, argument parsing, schema validation and license notices.
 For example, an AGPL program that writes MP4 links FFmpeg's `libavformat`
 instead of carrying its own muxer.
 
-- **Parker's own code doesn't outrank a maintained upstream.** A fork of his
-  is used only for the changes it carries that the project needs. Otherwise,
-  the project depends on upstream. For a hypothetical example: if he had an
-  FFmpeg fork carrying one unrelated commit, that would be no reason to use
-  it over upstream FFmpeg.
+- **The operator's own code doesn't outrank a maintained upstream.** A fork of
+  theirs is used only for the changes it carries that the project needs.
+  Otherwise, the project depends on upstream. For a hypothetical example: if
+  they had an FFmpeg fork carrying one unrelated commit, that would be no
+  reason to use it over upstream FFmpeg.
 - Search for prior art first. Prefer, in order: a dependency the project
   already has, the platform's own API, then the ecosystem's established
   library.
@@ -62,15 +62,15 @@ instead of carrying its own muxer.
   machine-readable output.
 - Experiments and reverse engineering too: search published research and the
   binaries already in hand before designing one.
-- Check the candidate against this project's license, not only Parker's
+- Check the candidate against this project's license, not only the operator's
   default: a GPL-2.0-only project can't take Apache-2.0 code. Check that the
   library is maintained.
 - Update tools such as Dependabot wait 14 days before proposing a release
   (in Dependabot, `cooldown: default-days: 14`). Where a package manager has
   a native cooldown of its own, such as pnpm's `minimumReleaseAge`, you may
   set it. Otherwise, don't hold a release back because of its age.
-- Write it yourself only when one of these holds, and tell Parker before you
-  start, with what you checked:
+- Write it yourself only when one of these holds, and tell the operator before
+  you start, with what you checked:
   - it is the project's mechanism, and a recorded prior-art search found
     nothing adequate;
   - every candidate's license or EULA rules it out;
@@ -78,12 +78,12 @@ instead of carrying its own muxer.
   - it's trivial glue of a few dozen lines (never hand-assembled crypto);
   - a measurement shows the library is inadequate.
 - When a tool lacks a feature, lead with its native options, the upstream
-  issue for the feature, and any convention-level alternative. Don't propose
-  a wrapper, drop-in or retagging layer bolted on top unless Parker asks: he
-  has turned one down as fragile.
+  issue for the feature, and any convention-level alternative. Don't propose a
+  wrapper, drop-in or retagging layer bolted on top unless the operator asks:
+  they have turned one down as fragile.
 - When you reject a library, record why in the code or the project's docs.
-- If using a library needs an installation, ask Parker. Tools are declared in
-  regulad/dotfiles.
+- If using a library needs an installation, ask the operator. Tools are
+  declared in regulad/dotfiles.
 
 **Keep one source of truth.**
 - Never write a constant a second time: derive it, import it or reference it
@@ -108,9 +108,9 @@ exists, remove the specific workarounds it replaces.
 - This covers codebases you start. Code already in another language (a fork,
   the upstream project's code, a patch to send upstream) stays in that
   language.
-- When a platform rules out every memory-safe option, such as a target none
-  of their toolchains support, say which in the project's docs, and tell
-  Parker. Prefer Zig to C there: it isn't memory-safe, since nothing stops a
+- When a platform rules out every memory-safe option, such as a target none of
+  their toolchains support, say which in the project's docs, and tell the
+  operator. Prefer Zig to C there: it isn't memory-safe, since nothing stops a
   use-after-free, but it's safer than C.
 
 ## CI/CD and builds
@@ -147,38 +147,9 @@ exists, remove the specific workarounds it replaces.
   Build each architecture on a native runner rather than under emulation
   where the CI offers one. When a platform, toolchain or dependency rules
   out an architecture or the v3 level, say which in the workflow or the
-  docs, and tell Parker.
-- **Legacy hardware:** when a project targets hardware older than
-  x86-64-v3 can run on, ask Parker whether to target v3 before choosing.
-  Examples are the Intel Macs that regulad/dotfiles supports back to macOS
-  10.15, and older x86 PCs or servers. Don't assume v3 or a lower baseline
-  for him.
-
-## User privacy in telemetry
-
-Error reporting and analytics (Sentry, or anything like it) carry nothing
-that identifies a person.
-
-- **No PII:** no names, email addresses, usernames, device names, or the
-  contents of messages and files. Leave the SDK's default-PII switch off:
-  Sentry's `sendDefaultPii`. Sentry's JavaScript SDK is replacing it with
-  `dataCollection`, and passing that option at all makes its categories
-  permissive by default, so set `userInfo: false` and each of the others.
-- **No IP address is stored.** Turn on the setting that prevents storing IP
-  addresses in the Sentry project's Security & Privacy settings, and ask for
-  it in the homelab hand-off along with the project. The app never sets one
-  itself (no `ip_address` in Sentry's `setUser`), and deny lists keep
-  headers such as `X-Forwarded-For` out of events.
-- **Approximate location is the one carve-out:** the country, region, or
-  city the service derives from the connection is fine, as long as the
-  address itself isn't kept.
-- **Identify a user or device by one opaque ID at most, made fresh at each
-  start:** a random ID generated when the app starts, or a trace ID.
-  Nothing that persists across launches: no per-install ID, and never an
-  email address (hashed or not), a username or a hardware serial. Where an
-  SDK persists an ID of its own, override it. `sentry-native` stores an
-  installation ID and sends it as `user.id`, and as the session's ID,
-  whenever the app sets none, so set a per-start ID with
-  `sentry_set_user()`.
-- Where an existing project sends more than this, tell Parker and propose
-  the fix.
+  docs, and tell the operator.
+- **Legacy hardware:** when a project targets hardware older than x86-64-v3
+  can run on, ask the operator whether to target v3 before choosing. Examples
+  are the Intel Macs that regulad/dotfiles supports back to macOS 10.15, and
+  older x86 PCs or servers. Don't assume v3 or a lower baseline for the
+  operator.

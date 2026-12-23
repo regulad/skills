@@ -1,6 +1,6 @@
 ---
 name: reinit
-description: Reads regulad's always-on rules back into the current session, for when they have dropped out of context. Parker runs it by hand; it changes nothing.
+description: Reads regulad's always-on rules back into the current session, for when they have dropped out of context. The operator runs it by hand; it changes nothing.
 disable-model-invocation: true
 # How the rules get in: each !`cat` line below runs while the skill renders,
 # and its output replaces the line, so Claude receives the rules themselves.
@@ -21,7 +21,7 @@ disable-model-invocation: true
 # followed, and reading them again is the point.
 #
 # powershell, not bash: on Windows, bash would run the lines through the Bash
-# tool, which Parker's settings deny, and the deny rule aborts the
+# tool, which the operator's settings deny, and the deny rule aborts the
 # invocation. With powershell, Windows runs them through the PowerShell tool,
 # and macOS and Linux, which have no PowerShell tool, run them through bash
 # anyway. `cat <file>` works in both. The paths are unquoted: the plugin cache
@@ -42,13 +42,13 @@ Outside Claude Code, skip `99-claude-code.md`, which is Claude Code's alone.
 
 <!-- LTeX: rules-=SENTENCE_WHITESPACE -->
 <!-- LTeX: rules-=PUNCTUATION_PARAGRAPH_END -->
-!`cat ${CLAUDE_PLUGIN_ROOT}/rules/01-working-with-parker.md`
+!`cat ${CLAUDE_PLUGIN_ROOT}/rules/01-working-with-the-operator.md`
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/02-building.md`
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/03-pinning-and-data.md`
 
-!`cat ${CLAUDE_PLUGIN_ROOT}/rules/04-parkers-machines.md`
+!`cat ${CLAUDE_PLUGIN_ROOT}/rules/04-operator-machines.md`
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/05-tracking-work.md`
 
@@ -61,6 +61,10 @@ Outside Claude Code, skip `99-claude-code.md`, which is Claude Code's alone.
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/09-web.md`
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/10-toolchains.md`
+
+!`cat ${CLAUDE_PLUGIN_ROOT}/rules/13-replies.md`
+
+!`cat ${CLAUDE_PLUGIN_ROOT}/rules/14-telemetry.md`
 
 !`cat ${CLAUDE_PLUGIN_ROOT}/rules/99-claude-code.md`
 

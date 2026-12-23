@@ -1,31 +1,31 @@
-# Parker's machines
+# The operator's machines
 
-- **SSH signatures need Parker.** Pushes, fetches, signed commits and
-  `pam_rssh` sudo all sign through Bitwarden's SSH agent, and he approves
-  each one. Tell him first, and run the command in the background. After
-  `agent refused operation`, ssh waits on a passphrase prompt: stop the
-  stuck `git` or `ssh` processes, and retry when he's ready.
-- **Read-only SSH** to one of Parker's hosts is permitted whenever you ask
+- **SSH signatures need the operator.** Pushes, fetches, signed commits and
+  `pam_rssh` sudo all sign through Bitwarden's SSH agent, and the operator
+  approves each one. Tell them first, and run the command in the background.
+  After `agent refused operation`, ssh waits on a passphrase prompt: stop the
+  stuck `git` or `ssh` processes, and retry when they're ready.
+- **Read-only SSH** to one of the operator's hosts is permitted whenever you ask
   for it: name the host and what you'll read. Changing anything on a host
-  still requires his approval for that change.
+  still requires their approval for that change.
 - **Elevated work goes in one script and one process:** one UAC or sudo
   prompt, progress written to a file, and in-process APIs rather than a loop
   of console programs (`EventLogSession.GlobalSession.ClearLog()`, not
-  `wevtutil cl` once per log). An interrupted elevated loop once filled his
-  desktop with error dialogs that kept coming back (2026-11-13).
-- **A GUI program you start on Windows that Parker doesn't need to see runs
-  out of sight,** on a Win32 desktop of its own that nothing shows: one for
-  a test, a measurement, or other automation, driven through its API, its
-  files or its outputs rather than its window. The `hidden-desktop` skill
-  says how. He asked for this after vMix covered his screen during a
+  `wevtutil cl` once per log). An interrupted elevated loop once filled the
+  operator's desktop with error dialogs that kept coming back (2026-11-13).
+- **A GUI program you start on Windows that the operator doesn't need to see
+  runs out of sight,** on a Win32 desktop of its own that nothing shows: one
+  for a test, a measurement, or other automation, driven through its API, its
+  files or its outputs rather than its window. The `hidden-desktop` skill says
+  how. The operator asked for this after vMix covered their screen during a
   measurement (2026-12-09).
-- **Whatever starts a program out of sight always releases everything it
-  took when it fails,** at any step, and when it's interrupted: the program
-  and every process it started, the desktop, and his files, put back from
-  their backups. Before your turn ends, check that nothing you started is
-  left there. A window he can't see still holds ports, files and devices,
-  and his own programs then fail in ways he can't trace.
-- **Commands for Parker to paste:** split a long Windows command with its
+- **Whatever starts a program out of sight always releases everything it took
+  when it fails,** at any step, and when it's interrupted: the program and
+  every process it started, the desktop, and the operator's files, put back
+  from their backups. Before your turn ends, check that nothing you started is
+  left there. A window the operator can't see still holds ports, files and
+  devices, and the operator's own programs then fail in ways they can't trace.
+- **Commands for the operator to paste:** split a long Windows command with its
   shell's continuation character: `^` in cmd, a backtick in PowerShell (never
   `^` there). If you don't know the shell, give the cmd form. Claude Code's
   `!` runs bash: write `!` lines in bash, with Windows paths in single
@@ -37,7 +37,7 @@
   ([environment variables](https://code.claude.com/docs/en/env-vars)), and
   Codex runs `<login shell> -lc '…'` and ignores `$SHELL`
   ([`openai/codex#48678`](https://github.com/openai/codex/issues/48678)).
-  Parker's login shell is zsh in WSL and on the Macs.
+  The operator's login shell is zsh in WSL and on the Macs.
   When it is zsh:
   - an unquoted `$var` doesn't word-split, and an unmatched glob, such as the
     `?` in a URL, fails the command;
@@ -51,7 +51,7 @@
   script file run with `-e bash /mnt/c/…`. From pwsh, `~` in an argument
   becomes the Windows home before WSL sees it: use `$HOME` inside
   `-e sh -c '…'`.
-- **IPv6 is first class** on Parker's networks. Record every machine or
+- **IPv6 is first class** on the operator's networks. Record every machine or
   subnet (firewall, DNS, tailnet policy, configs) with its IPv6 addresses,
   before IPv4. If only IPv4 is known, ask for the IPv6 counterpart. A missing
   AAAA or PTR record doesn't mean there's no IPv6.
