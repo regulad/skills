@@ -85,11 +85,16 @@ it.
   that nobody read anymore, so it never reached its cleanup. Redirect the
   output to a temporary file
   (`*> $file`, from `New-TemporaryFile`), and read it afterward.
-- **Before your turn ends,** stop everything you started there, and check
-  that each desktop you made is gone. Leave nothing running between turns:
-  the operator works on the machine in between. A turn that ends because you
-  halted is the exception: the run can keep going unless the operator tells
-  you to stop it. Say that it is still running.
+- **Release a run once it has served its purpose,** and check that its desktop
+  is gone. A run made for a single task ends with that task. A run you need
+  from turn to turn, as when you explore a program the operator asked about,
+  stays up until you no longer need it, rather than starting again each turn.
+  A halt by itself stops nothing, and the operator can tell you to stop a run
+  at any time.
+- **Before your turn ends,** check that only what you still need is running,
+  and list it under `Background tasks active now` in your handback, the
+  message that ends your turn: the operator works on the machine between
+  turns.
 - **Refuse to start over leftovers:** while the desktop still exists, or a
   backup from an earlier run is still beside its file, stop and say what's
   left, rather than start a second copy or overwrite the backup.

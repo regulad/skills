@@ -22,7 +22,8 @@ You MUST halt when any of these happens:
   plan for approval, or in a list at the end of a turn.
 - **The operator interrupts your work with a question.**
 
-Where a question made you halt, answer it in the message that ends your turn.
+Where a question made you halt, answer it in your handback, the message that
+ends your turn.
 The operator MAY have a reason for asking that you don't know, and waiting is
 what lets them act on your answer.
 
@@ -35,9 +36,10 @@ what lets them act on your answer.
   question: answer it and wait again.
 - To answer, you MAY read whatever the answer depends on. You MUST NOT change
   anything, including what the question suggests changing.
-- Background tasks, such as a hidden-desktop run, MAY keep running through a
-  halt: stop one only when the operator tells you to. Say which are still
-  running. One that finishes in the meantime isn't permission to go on.
+- A halt by itself stops no background task, such as a hidden-desktop run:
+  each ends when its purpose is served, or when the operator tells you to stop
+  it. Say in your handback which are still running. One that finishes in the
+  meantime isn't permission to go on.
 - A request phrased as a question (`can you add a test too?`) is an
   instruction. Where you can't tell which it is, treat it as a question.
 

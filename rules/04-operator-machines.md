@@ -22,11 +22,14 @@
 - **Whatever starts a program out of sight always releases everything it took
   when it fails,** at any step, and when it's interrupted: the program and
   every process it started, the desktop, and the operator's files, put back
-  from their backups. Before your turn ends, check that nothing you started is
-  left there. A window the operator can't see still holds ports, files and
-  devices, and the operator's own programs then fail in ways they can't trace.
-  A halt is the exception: a run can keep going through it unless the operator
-  tells you to stop it, and you say that it is still running.
+  from their backups. A window the operator can't see still holds ports, files
+  and devices, and the operator's own programs then fail in ways they can't
+  trace. So release a run made for a single task once it has served its
+  purpose. A run you need from turn to turn, as when exploring a program the
+  operator asked about, stays up until you no longer need it, rather than
+  starting again each turn. A halt by itself releases neither. Before your
+  turn ends, check that only what you still need is left there, and say what
+  it is.
 - **Commands for the operator to paste:** split a long Windows command with its
   shell's continuation character: `^` in cmd, a backtick in PowerShell (never
   `^` there). If you don't know the shell, give the cmd form. Claude Code's

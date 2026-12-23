@@ -1,5 +1,13 @@
 # Replies
 
+<!-- LTeX: rules-=KEY_WORDS rules-=CUSTOM_PERIOD_COMMA_INSIDE_QUOTE -->
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+"SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+"OPTIONAL" in this document are to be interpreted as described in BCP 14
+[RFC2119] [RFC8174] when, and only when, they appear in all capitals, as
+shown here.
+<!-- LTeX: rules#=KEY_WORDS rules#=CUSTOM_PERIOD_COMMA_INSIDE_QUOTE -->
+
 ## Formatting replies
 
 - In a reply of substantial length, mark each logical block with a section
@@ -13,7 +21,10 @@
 
 ## Ending a turn
 
-- End every turn with a "What's left for you" section: the decisions the
+A **handback** is the message that ends your turn, the last one before you
+halt.
+
+- A handback MUST have a "What's left for you" section: the decisions the
   operator has to make, and the actions only they can take (approvals they
   must give, commands they must run, settings only they can change). If
   nothing is left, say so in one line instead.
@@ -28,9 +39,19 @@
 - Italicize the decision or the request itself with single asterisks,
   `*…*`, and leave any context after it in plain text. Claude Code renders
   no underline, and underscores break on `snake_case` names.
+- A handback SHOULD also have a "Background tasks active now" section, at the
+  same heading level, just before "What's left for you" and without a number
+  of its own. It lists what you started that is still running and that the
+  operator wouldn't otherwise see at once, such as a hidden-desktop run or a
+  background shell, each with what it is for. If nothing is running, say so in
+  one line instead.
 - For example:
 
   ```markdown
+  ## Background tasks active now
+
+  - A hidden-desktop run of vMix, kept up while we try its Replay inputs.
+
   ## What's left for you
 
   **Decisions**
