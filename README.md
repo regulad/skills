@@ -22,9 +22,13 @@ codex plugin add regulad@regulad
 
 ## LLM usage
 
+<!-- LTeX: rules-=TOO_LONG_SENTENCE -->
 <!--AI_USAGE_DISCLOSED-->
-Anthropic's Claude Code using the models Claude Opus 5.5 and Claude Fable 5.2
-was used to accelerate the iteration of this project.
+Anthropic's Claude Code using the models Claude Sonnet 5, Claude Opus 5,
+Claude Fable 5.1, Claude Opus 5.5, Claude Fable 5.2, Claude Opus 5.6, and
+Claude Sonnet 5.6, and OpenAI's Codex using the models GPT-6 Astra and
+GPT-6.3 Astra, were used to accelerate the iteration of this project.
+<!-- LTeX: rules#=TOO_LONG_SENTENCE -->
 
 ## License
 

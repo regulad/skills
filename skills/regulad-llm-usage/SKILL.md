@@ -200,20 +200,30 @@ organization's project.
   ```markdown
   ## LLM usage
 
+  <!-- LTeX: rules-=TOO_LONG_SENTENCE -->
   <!--AI_USAGE_DISCLOSED-->
-  Anthropic's Claude Code using the model Claude Opus 5.5 was used to accelerate the iteration of this project.
+  Anthropic's Claude Code using the models Claude Sonnet 5, Claude Opus 5,
+  Claude Fable 5.1, Claude Opus 5.5, Claude Fable 5.2, Claude Opus 5.6, and
+  Claude Sonnet 5.6, and OpenAI's Codex using the models GPT-6 Astra and
+  GPT-6.3 Astra, were used to accelerate the iteration of this project.
+  <!-- LTeX: rules#=TOO_LONG_SENTENCE -->
   ```
 
   - **Never write the tag without the sentence.** The hook looks only for the
     tag, so a tag alone passes it and discloses nothing.
-  - It names each harness by its maker (`Anthropic's Claude Code` for
-    `anthropic.com`, `OpenAI's Codex` for `openai.com`, `Alibaba's Qwen Code`
-    for `alibabacloud.com` and `alibaba-inc.com`) and each model the
-    repository's trailers name, spelled as they spell it, the oldest first:
-    `using the models Claude Opus 5 and Claude Opus 5.5`. Two harnesses take
-    `were`: `Anthropic's Claude Code using the model Claude Opus 5.5 and
-    OpenAI's Codex using the model GPT-5.5 were used to accelerate the
-    iteration of this project.`
+  - **List the models under the harness each was used with,** never pooled in
+    one list. It names each harness by its maker (`Anthropic's Claude Code`
+    for `anthropic.com`, `OpenAI's Codex` for `openai.com`, `Alibaba's Qwen
+    Code` for `alibabacloud.com` and `alibaba-inc.com`), then every model used
+    with that harness, the oldest first: each one the repository's trailers
+    name, spelled as they spell it, and each one the operator says was used.
+    One harness with one model reads `Anthropic's Claude Code using the model
+    Claude Opus 5.5 was used to ...`; two harnesses take `were`, as above.
+  - **Never drop a harness or model the sentence already names.** The trailers
+    don't record every model that worked on a project.
+  - **Turn `TOO_LONG_SENTENCE` off only to keep this sentence,** around it and
+    nothing else, as the example does. The list of models is what makes it
+    long. The override is never a way to keep any other long sentence.
   - Where the project's AGENTS.md limits what agents write, the sentence says
     so and points at it. regulad/landing's, whose prose is the operator's, ends:
     `was used to accelerate the iteration of this project's code, not its
