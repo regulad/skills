@@ -24,21 +24,22 @@ Claude Code's in `rules/99-claude-code.md` (below).
   `claude-plugins.sh` and `codex-plugins.sh` add it, and
   `claude-plugin-update.sh` moves Claude Code's copy to the latest commit on
   `master` at every apply.
-- So a push to `master` reaches each machine at its next apply, or sooner
-  with `claude plugin marketplace update` and
-  `claude plugin update regulad@regulad`
-  ([manage plugins](https://code.claude.com/docs/en/plugins/install)).
+- So a push to `master` reaches each machine at its next apply.
 - Every commit on `master` reaches every machine, so each one stands on its
   own: manifests that validate, hooks that run, rules that read complete.
-- After pushing, update the installations on the machine you're on, so the
-  change is live without waiting for the next apply: run
+- After pushing, update the installation on Windows or macOS, so the change
+  is live without waiting for the next apply: run
   `claude plugin marketplace update regulad`, then
-  `claude plugin update regulad@regulad`. On a Windows host, run the same in
-  each WSL instance that has Claude Code (`wsl --list` names them), through
-  that instance's login shell, so `PATH` is what an interactive session
-  sees: `wsl -d <distro> -e <login shell> -lc 'claude plugin …'`. A session
-  that is already running picks the change up after `/reload-plugins` or a
-  restart.
+  `claude plugin update regulad@regulad`
+  ([manage plugins](https://code.claude.com/docs/en/plugins/install)). A
+  session that is already running picks the change up after
+  `/reload-plugins` or a restart.
+<!-- LTeX: rules-=A_INFINITIVE -->
+- A Linux installation, WSL's included, gets it only from a dotfiles apply:
+  Claude Code reads its plugins from a seed that only an apply writes, and
+  `claude plugin marketplace update` refuses there. An apply needs Parker's
+  input, so don't run one: tell Parker to update it manually.
+<!-- LTeX: rules#=A_INFINITIVE -->
 
 ## What goes where
 
