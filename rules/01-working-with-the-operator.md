@@ -110,6 +110,13 @@ Codex all share it, through the `memory` MCP server.
   on a RAM disk.
 - Use them for state within a session: intermediate output, downloads,
   scratch scripts, results carried from one turn to the next.
+- **A script whose output ships isn't scratch.** A screenshot, figure, sample
+  or other generated file that goes into a repository, a post, or a document
+  will need making again, for a later release or a correction. So commit what
+  makes it to the repository of what it shows, in that project's harness
+  where it has one, such as regulad/ChronoTV's
+  `test/sandbox/screenshots.ps1`, in the same piece of work as its output.
+  Work it out in the scratchpad, but don't leave it there.
 - **Never name a temporary path yourself.** Let the platform allocate it:
   `mktemp -d` or `mktemp` on Unix-like systems,
   `[IO.Directory]::CreateTempSubdirectory()` or `New-TemporaryFile` in
