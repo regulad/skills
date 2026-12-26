@@ -271,13 +271,20 @@ The ones known so far:
   below, with no footer, and post it once the operator approves, as
   `obsproject/obs-studio#14326` was. Feature requests go to
   `ideas.obsproject.com`, and API changes through `obsproject/rfcs`.
+- Flathub: its [Generative AI
+  policy](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
+  forbids AI-written manifest content. As the operator decided, an agent may
+  still draft a manifest, as tersely as possible, so long as the project
+  properly discloses AI usage.
 
-Where a project prefers or requires human-written text, draft as tersely as
-the report allows: the template's fields filled with facts (versions,
-settings, steps, log excerpts, links to lines of code), and prose only where
-a fact needs it. A human's own terse draft would be the same, so unless the
-project forbids posting an LLM's text verbatim, as podman-container-tools
-does, the operator may approve posting it as drafted.
+Where a project prefers or requires human-written work, draft as tersely as it
+allows. For a report, that is the template's fields filled with facts
+(versions, settings, steps, log excerpts, links to lines of code), and prose
+only where a fact needs it. The same goes for anything purely data, such as a
+manifest or a metadata file. A person's own terse draft would be the same, so
+unless the project forbids using an LLM's work verbatim, as
+podman-container-tools does for posted text, the operator may approve using it
+as drafted.
 
 ## License and other canonical text
 
