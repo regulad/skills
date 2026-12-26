@@ -277,6 +277,14 @@ The ones known so far:
   still draft a manifest, as tersely as possible, so long as the project
   properly discloses AI usage.
 
+The list of known projects records how to work with a project, not bans.
+
+An AI disclosure in a project, as outlined [here](#llm-use-in-the-readme), is
+nominally a simple boolean where it either was or wasn't used to assist in a
+project. However, in cases like `landing`, where there are discrete lines
+along which AI wasn't used (like prose), a more granular disclosure could be
+justified. Converse with the operator.
+
 Where a project prefers or requires human-written work, draft as tersely as it
 allows. For a report, that is the template's fields filled with facts
 (versions, settings, steps, log excerpts, links to lines of code), and prose
