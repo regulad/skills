@@ -66,7 +66,8 @@ vMix's third-party forum.
 ## Reading and writing tasks
 
 The operator prunes the queue by hand: read it again before any write, change
-only tasks still there, and never recreate one.
+only tasks still there, and never recreate one. A task the operator has checked
+off counts as pruned: don't change it or its subtasks.
 
 The `nextcloud-caldav` MCP lists, creates, edits, completes and deletes tasks.
 It can't set a parent or `PRIORITY`, or move a task to another list. For
