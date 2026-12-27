@@ -34,6 +34,14 @@ Several bar mostly AI-written software, such as the OBS forum's resources and
 vMix's third-party forum.
 <!-- LTeX: rules#=MANY_NN -->
 
+## Posting to Reddit
+
+An agent drafts, and the operator posts. Draft the post in a quote block, and
+once the operator approves it, they publish it by hand: Reddit forbids an
+agent driving a logged-in browser without its approval. A post an AI drafted
+or rewrote says so, and no two subreddits get the same or nearly the same
+text.
+
 ## Gathering information
 
 - **Candidates:** GraphQL's
