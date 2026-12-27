@@ -8,6 +8,7 @@
 - **Read-only SSH** to one of the operator's hosts is permitted whenever you ask
   for it: name the host and what you'll read. Changing anything on a host
   still requires their approval for that change.
+- **Read Discord only in public server channels, never DMs or group DMs.**
 - **Elevated work goes in one script and one process:** one UAC or sudo
   prompt, progress written to a file, and in-process APIs rather than a loop
   of console programs (`EventLogSession.GlobalSession.ClearLog()`, not
