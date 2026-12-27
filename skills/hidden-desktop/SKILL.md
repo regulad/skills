@@ -63,7 +63,9 @@ tone over the operator's work.
 - **Firefox,** Playwright's included, takes the preference
   `media.cubeb.output_device`, set to `Speakers (beamdump)`, for Web Audio
   (`dom/media/GraphDriver.cpp`). It uses the default device when no device has
-  that name. Read from its source, not tried.
+  that name. Tried with Playwright's Firefox 162.0.1 (2026-12-26): a tone
+  played into beamdump, and the session it also opened on the default speakers
+  stayed silent.
 - **Chromium** under Playwright is muted when headless (`--mute-audio`,
   playwright-core 1.66.1). Pass that flag when you start it any other way.
 - **A program with no setting for its output device:** mute it, or ask the
