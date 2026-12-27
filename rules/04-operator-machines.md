@@ -9,6 +9,11 @@
   for it: name the host and what you'll read. Changing anything on a host
   still requires their approval for that change.
 - **Read Discord only in public server channels, never DMs or group DMs.**
+- **Read no DMs or group DMs through Matrix,** bridged ones included, which
+  covers Discord's. A bridged group chat counts as a group DM. The tools
+  don't say which rooms are DMs, so check a room's members before reading it,
+  always give `matrix_search_messages` a `room_id`, and if in doubt, don't
+  read the room.
 - **Elevated work goes in one script and one process:** one UAC or sudo
   prompt, progress written to a file, and in-process APIs rather than a loop
   of console programs (`EventLogSession.GlobalSession.ClearLog()`, not
