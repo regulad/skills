@@ -2,10 +2,12 @@
 name: hidden-desktop
 description: >-
   How to run a GUI program on the operator's Windows machines out of their
-  sight, on a Win32 desktop that nothing shows, and how to leave nothing
-  behind on it, whatever fails. Use before starting a GUI program for a test,
-  a measurement or any automation that the operator doesn't need to watch, and
-  before writing a script that does, or one that drives its windows.
+  sight, on a Win32 desktop that nothing shows, how to send its sound to the
+  beamdump sink instead of their speakers, and how to leave nothing behind on
+  it, whatever fails. Use before starting a GUI program for a test, a
+  measurement or any automation that the operator doesn't need to watch,
+  before writing a script that does, or one that drives its windows, and
+  before any automated run that can make sound, a headless browser's included.
 ---
 
 # Running a GUI program out of sight on Windows
@@ -36,6 +38,37 @@ below. This skill uses a desktop object.
 - **Not for** a program whose window another program captures through DWM,
   such as Windows Graphics Capture or vMix's Local Desktop Capture: it fails
   there (Tried, and not, below).
+
+## Send its sound to beamdump
+
+Out of sight isn't out of earshot: a program on a hidden desktop plays through
+the operator's speakers like any other, and so does a headless browser. So a
+run that can make sound plays it into **beamdump**, a sink that plays nowhere,
+as the operator decided. On 2026-12-26 an agent's browser tests played a test
+tone over the operator's work.
+
+- **On Windows** it's the speaker `Speakers (beamdump)`, from
+  regulad/beamdump, whose `beamdump` service keeps it attached. Set it as the
+  program's own output device, as for vMix's Master Output and Headphones.
+- **On Linux** it's the PipeWire sink `beamdump`, from regulad/dotfiles. Start
+  the program with `PIPEWIRE_NODE=beamdump` if it's a PipeWire client, or
+  `PULSE_SINK=beamdump` if it's a PulseAudio one.
+- **Check that it's there before starting anything:**
+  `Get-PnpDevice -Class AudioEndpoint -PresentOnly` lists
+  `Speakers (beamdump)`, and `pactl list short sinks` lists `beamdump`. A
+  program told to use a device that's missing may fall back to the default one
+  without a word.
+- **Never make beamdump the default device.** Everything the operator plays
+  would go into it and be lost.
+- **Firefox,** Playwright's included, takes the preference
+  `media.cubeb.output_device`, set to `Speakers (beamdump)`, for Web Audio
+  (`dom/media/GraphDriver.cpp`). It uses the default device when no device has
+  that name. Read from its source, not tried.
+- **Chromium** under Playwright is muted when headless (`--mute-audio`,
+  playwright-core 1.66.1). Pass that flag when you start it any other way.
+- **A program with no setting for its output device:** mute it, or ask the
+  operator before running it. Windows has no documented way to set another
+  program's output device.
 
 ## Release everything, whatever happens
 

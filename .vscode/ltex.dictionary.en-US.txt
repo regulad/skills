@@ -1,7 +1,9 @@
+beamdump
 ChronoTV
 handback
 Jupytext
 libsodium
+PipeWire
 PyNaCl
 Qwen
 subreddits
