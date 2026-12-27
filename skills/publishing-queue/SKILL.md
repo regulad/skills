@@ -1,0 +1,89 @@
+---
+name: publishing-queue
+description: >-
+  The operator's publishing queue, the Publishing list in Nextcloud Tasks: when
+  to propose a project for it, how to gather what an entry needs, where a
+  project may be posted, and how to format and edit entries. Use when a project
+  may be worth publishing, and when proposing, adding, scoring or changing an
+  entry.
+---
+
+# The publishing queue
+
+The queue is the `Publishing` list in the operator's Nextcloud Tasks.
+
+## Proposing a project
+
+When a project with potential mass merchantability has gone gold, propose
+adding it: what it does, who would want it, its score and where it could be
+posted. Add it only once the operator agrees. Check Basic Memory's
+`areas/project-publishing-history/` first, and don't propose again a project
+the operator has removed from the queue.
+
+Score it from 00 to 99 for general use, appeal and how current it is.
+
+## Where to post
+
+Posting about a project is unequivocally solicitation, as the operator
+decided: never propose or post it to a venue that bans solicitation, such as
+`r/Fios`.
+
+<!-- LTeX: rules-=MANY_NN -->
+Read each venue's current rules before proposing it, its AI policy above all.
+Several bar mostly AI-written software, such as the OBS forum's resources and
+vMix's third-party forum.
+<!-- LTeX: rules#=MANY_NN -->
+
+## Gathering information
+
+- **Candidates:** GraphQL's
+  `viewer.repositories(privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER)`,
+  25 to a page (100, with release assets, answered HTTP 502). `latestRelease`
+  is null for a repository with only pre-releases.
+- **Published** means a release, registry package, store listing or live site
+  exists. **Shared** means announced or listed somewhere besides the operator's
+  GitHub, package sources and website.
+- **Registries:** PyPI's JSON API and the crates.io sparse index answer
+  `HEAD`. `registry.terraform.io` answers it with 405, so use `GET`. Check a
+  name that exists as a control.
+- **Signs of sharing:** `repos/<owner>/<repo>/traffic/popular/referrers` (the
+  last 14 days), the operator's pull requests and issues in others'
+  repositories, their blog, and a web search. None shows posts made by hand, so
+  ask.
+
+## Entries
+
+- One task per project, titled `NN Publish: <project>`, `NN` being its
+  two-digit score. Its notes start `Priority score: NN/100`, then say where the
+  project stands and link its repository. Set `PRIORITY` to
+  `round(10 - score / 10)`, kept within 1 to 9.
+- One subtask per place, `Post: <place>`. Its notes hold a link and any catch,
+  such as a venue where the operator writes the post by hand.
+- One subtask `Prerequisites: <what is needed first>`, only if something is.
+- Projects combined into one task keep their subtasks apart:
+  `Post: <project>: <place>` and `Prerequisites: <project>: ...`.
+
+## Reading and writing tasks
+
+The operator prunes the queue by hand: read it again before any write, change
+only tasks still there, and never recreate one.
+
+The `nextcloud-caldav` MCP lists, creates, edits, completes and deletes tasks.
+It can't set a parent or `PRIORITY`, or move a task to another list. For
+those, use a logged-in Nextcloud Tasks tab in the operator's browser (in
+Claude Code, `javascript_tool` in Claude in Chrome), which they permit for
+reading and writing their tasks. Send CalDAV requests from the page with its
+`requesttoken` (`OC.requestToken`):
+
+- **List:** `REPORT` with a `calendar-query` and `Depth: 1` on
+  `/remote.php/dav/calendars/<user>/<list>/`.
+- **Create:** `PUT <uuid>.ics` with `If-None-Match: *`. A subtask carries
+  `RELATED-TO;RELTYPE=PARENT:<parent UID>`.
+- **Edit:** `GET`, change only what's needed, and `PUT` with `If-Match`.
+- **Move:** `MOVE` with `Destination` and `Overwrite: F`, which keeps UIDs and
+  parent links.
+- **Delete:** subtasks before their parent.
+
+Return only counts and statuses, since the tool blocks raw calendar data. Run
+a long batch as a job kept on `window` and poll it: a function declared in one
+call may be undefined in the next.

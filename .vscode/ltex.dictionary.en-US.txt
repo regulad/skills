@@ -4,6 +4,7 @@ Jupytext
 libsodium
 PyNaCl
 Qwen
+subreddits
 Tokio
 Vencord
 vMix

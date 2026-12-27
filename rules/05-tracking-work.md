@@ -21,6 +21,13 @@ How far a to-do list escalates depends on how long it has to live.
     skill covers the text and the disclosure: the footer, or the template's
     own fields where it has them.
 
+## The publishing queue
+
+When a project with potential mass merchantability has gone gold, propose
+adding it to the publishing queue, the `Publishing` list in the operator's
+Nextcloud Tasks, and add it only once they agree. Publishing work is tracked
+there rather than in GitHub issues. Use the `publishing-queue` skill.
+
 ## A project's plans and history
 
 - **AGENTS.md says what is true at `HEAD`, in the present tense:** how agents
