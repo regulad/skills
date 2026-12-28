@@ -44,15 +44,18 @@ text.
 
 ## Posting to MacAdmins
 
-As the operator decided, a Mac project has two places on the MacAdmins Slack,
-each a subtask of its entry:
+As the operator decided, a Mac project's entry gets one subtask for the
+MacAdmins Slack:
 
-- **`Post: MacAdmins #vendor-announce`:** a well-scoped, well-written
+- **`Post: MacAdmins Slack #vendor-announce`:** a well-scoped, well-written
   announcement of one new project or release, free or paid: what it does, who
   it's for, and its link. Post it once and cross-post it nowhere, with no link
   to a giveaway, a survey, or anything else that collects personal data.
-- **`Post: MacAdmins #blog-posts`:** a blog post about the project, with a line
-  or two of context rather than a bare link.
+
+A project that already has a blog post can also go in `#blog-posts`, as
+`Post: MacAdmins Slack #blog-posts`, with a line or two of context rather than
+a bare link. The operator won't write posts after the fact, so add no task to
+write one.
 
 In other channels, mention a project only where it fits the conversation, and
 never by DM without permission. Draft the post in a quote block; it goes out
