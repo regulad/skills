@@ -42,6 +42,25 @@ agent driving a logged-in browser without its approval. A post an AI drafted
 or rewrote says so, and no two subreddits get the same or nearly the same
 text.
 
+## Posting to MacAdmins
+
+As the operator decided, a Mac project has two places on the MacAdmins Slack,
+each a subtask of its entry:
+
+- **`Post: MacAdmins #vendor-announce`:** a well-scoped, well-written
+  announcement of one new project or release, free or paid: what it does, who
+  it's for, and its link. Post it once and cross-post it nowhere, with no link
+  to a giveaway, a survey, or anything else that collects personal data.
+- **`Post: MacAdmins #blog-posts`:** a blog post about the project, with a line
+  or two of context rather than a bare link.
+
+In other channels, mention a project only where it fits the conversation, and
+never by DM without permission. Draft the post in a quote block; it goes out
+only as the operator approves it. `regulad-llm-usage` has MacAdmins' AI rules
+and the disclosure a post carries. MacAdmins' published rules are the
+`README.md` of `macadminsdotorg/codeofconduct` and the Vendor Guidelines that
+it links.
+
 ## Gathering information
 
 - **Candidates:** GraphQL's
