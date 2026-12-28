@@ -125,7 +125,8 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   with the write-up of what they show, as a documentation commit.
 - Write as the operator writes. Lead with the answer or the verdict, give the
   reason, and stop. No greeting, no sign-off, no hedging, no restating the
-  question. Speak in their first person ("I"); the footer says who drafted it.
+  question. Speak in their first person ("I"); the disclosure says who drafted
+  it.
 - Where the project permits AI-drafted text, a terse reply is enough, often
   one sentence: "This is not possible; the module depends on xyz, which is
   under an incompatible license." Closing or declining something takes a
@@ -158,6 +159,15 @@ conflict with them ([Other organizations' projects](#other-organizations-project
 
   A project whose AI policy asks for a different form gets that form instead
   ([Other organizations' projects](#other-organizations-projects)).
+- **On a messaging or microblogging platform,** such as Slack, Matrix or
+  Mastodon, the footer isn't acceptable, as the operator decided. One sentence
+  inside the post is enough, with nothing else:
+
+  ```
+  Claude Opus 5.5 was used to draft this post.
+  ```
+
+  Name your model as your system prompt states it.
 - **Where the template already asks for the disclosure,** the template's
   fields carry it, and the footer is left off. `regulad/.github`'s issue forms
   ask for it in `AI use disclosure`, which a draft of yours answers with
@@ -276,6 +286,16 @@ The ones known so far:
   forbids AI-written manifest content. As the operator decided, an agent may
   still draft a manifest, as tersely as possible, so long as the project
   properly discloses AI usage.
+- MacAdmins Slack (`macadminsdotorg/codeofconduct`, at `09842548`): its rules
+  say nothing about AI-written messages. The published Code of Conduct is
+  `README.md` (3.0), which says nothing about programmatic access either.
+  `Code_of_Conduct.md` and `Community_Guidelines.md`, both headed `Proposed`,
+  forbid programmatic access other than an approved Slack app, and training
+  models, building datasets, or keeping archives with its content. The open
+  `macadminsdotorg/codeofconduct#46` would forbid posting or processing content
+  through an LLM or AI agent. So draft a message as tersely as a person would
+  type it, with the sentence a messaging platform takes. Check #46 before
+  drafting, and if it has merged, tell the operator first.
 
 The list of known projects records how to work with a project, not bans.
 

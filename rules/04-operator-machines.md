@@ -14,6 +14,11 @@
   don't say which rooms are DMs, so check a room's members before reading it,
   always give `matrix_search_messages` a `room_id`, and if in doubt, don't
   read the room.
+- **Read the MacAdmins Slack through Matrix.** As the operator decided, on the
+  same footing as Reddit through Codex, an agent may read its public channels
+  in the operator's bridged rooms, as far as a task needs. Copy nothing from it
+  into files, notes, or issues. Its community's rules are in
+  `regulad-llm-usage`, under Other organizations' projects.
 - **Elevated work goes in one script and one process:** one UAC or sudo
   prompt, progress written to a file, and in-process APIs rather than a loop
   of console programs (`EventLogSession.GlobalSession.ClearLog()`, not

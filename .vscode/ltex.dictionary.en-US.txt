@@ -3,6 +3,7 @@ ChronoTV
 handback
 Jupytext
 libsodium
+MacAdmins
 PipeWire
 PyNaCl
 Qwen
