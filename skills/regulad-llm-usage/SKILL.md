@@ -194,6 +194,24 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   `Generated with [Codex](https://openai.com/codex/).` A session link that
   Claude Code asks for in a web or Remote Control session stays, after the
   footer.
+- **A terse announcement** on a microblogging platform or a microforum, such
+  as a Slack channel, looks like this golden example, as Parker determined:
+  `lime`, in MacAdmins' `#vendor-announce`. It opens with a hello and ends by
+  asking for feedback. Follow its shape and length, not its sentences, since
+  posts that read alike give an agent away. The second sentence, on why Parker
+  built it, is Parker's own: ask for one, and never make it up.
+
+  ```text
+  Hi all, I've released lime, which unlocks FileVault on Apple silicon Macs that restarted on their own, so a kernel panic or a power cut doesn't leave them waiting for someone to walk over and type a password. This was one of the main sources of friction I encountered operating headless Macs, since they can't auto-unlock with a TPM-bound key.
+
+  It runs on an always-on Linux box on the same subnet. When a Mac shows up over mDNS at the pre-boot unlock, lime checks its SSH host key against the one you pinned and sends the password. Each Mac gets a hidden, unlock-only account, so your own password never goes to the Linux box, and that account's password is encrypted there with systemd-creds (use a TPM if you have one).
+
+  You need macOS 26+ with Remote Login on, and systemd 258+ on the Linux side (Ubuntu 26.04 has it; Debian 13 and Ubuntu 24.04 don't). So far I've only tested it on one real Mac, an M1 MacBook Air on 26.6.1 and 27.0.1. Release builds send crash reports and usage counts unless you set `DO_NOT_TRACK=1`.
+
+  It's free, AGPL-3.0, with .deb and .rpm packages: https://github.com/regulad/lime
+
+  I'd like to hear how it does on your Macs.
+  ```
 
 ## LLM use in the README
 
