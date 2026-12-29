@@ -26,19 +26,25 @@ Score it from 00 to 99 for general use, appeal and how current it is.
 
 Posting about a project is unequivocally solicitation, as the operator
 decided: never propose or post it to a venue that bans solicitation, such as
-`r/Fios`.
+[`r/Fios`](https://www.reddit.com/r/Fios/about/rules/) (checked December 26,
+2026).
 
 <!-- LTeX: rules-=MANY_NN -->
 Read each venue's current rules before proposing it, its AI policy above all.
-Several bar mostly AI-written software, such as the OBS forum's resources and
-vMix's third-party forum.
+Several bar mostly AI-written software, such as
+[the OBS forum's resources](https://obsproject.com/forum/threads/forum-resource-and-ip-policy.178569/)
+and
+[vMix's third-party forum](https://forums.vmix.com/posts/t34149-FORUM-RULES---PLEASE-READ-BEFORE-POSTING)
+(checked December 26, 2026).
 <!-- LTeX: rules#=MANY_NN -->
 
 ## Posting to Reddit
 
 An agent drafts, and the operator posts. Draft the post in a quote block, and
 once the operator approves it, they publish it by hand: Reddit forbids an
-agent driving a logged-in browser without its approval. A post an AI drafted
+agent driving a logged-in browser without its approval
+([Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy),
+checked December 26, 2026). A post an AI drafted
 or rewrote says so, and no two subreddits get the same or nearly the same
 text.
 
@@ -60,9 +66,11 @@ write one.
 In other channels, mention a project only where it fits the conversation, and
 never by DM without permission. Draft the post in a quote block; it goes out
 only as the operator approves it. `regulad-llm-usage` has MacAdmins' AI rules
-and the disclosure a post carries. MacAdmins' published rules are the
-`README.md` of `macadminsdotorg/codeofconduct` and the Vendor Guidelines that
-it links.
+and the disclosure a post carries. MacAdmins' published rules are its
+[code of conduct](https://github.com/macadminsdotorg/codeofconduct/blob/master/README.md)
+and the
+[Vendor Guidelines](https://github.com/macadminsdotorg/codeofconduct/blob/master/Vendor_Guidelines.md)
+that it links (checked December 28, 2026).
 
 ## Awesome
 
@@ -75,24 +83,30 @@ explain the rules and check eligibility, and leave the writing to the operator.
 
 Five of them had these rules, checked December 28, 2026:
 
-- **`jaywcjlove/awesome-mac`:** one pull request for each addition, title-cased,
-  in alphabetical order in its category, saying why it belongs. AI-assisted
-  contributions are welcome. Its README comes in four languages, kept in step.
-- **`serhii-londar/open-source-mac-os-apps`:** add to `applications.json`, not
-  `README.md`, sorted by `title`, with a description that ends in a period. It
-  wants a recent commit, a clear English README and a license, and its pull
-  request checklist asks for five stars. No AI rule found.
-- **`awesome-selfhosted/awesome-selfhosted`** (submit to
-  `awesome-selfhosted-data`): free software that is maintained, has working
-  install instructions, and was first released more than four months ago.
-  Machine-generated contributions get a ban, and its `CONTRIBUTING.md` tells
-  agents to write neither the entry nor the pull request.
-- **`rust-unofficial/awesome-rust`:** at least 50 stars or 2,000 crates.io
-  downloads, in its entry format, sorted alphabetically. No AI rule found.
-- **`0PandaDEV/awesome-windows`:** at least 50 stars, and either 30 days old or
-  committed to in the last 30. AI-written issues and pull requests are closed,
-  and what it calls `vibecoded slop` is rejected. Its `AGENTS.md` tells agents to prepare
-  nothing, so the operator does it all.
+- **[`jaywcjlove/awesome-mac`](https://github.com/jaywcjlove/awesome-mac/blob/master/docs/CONTRIBUTING.md):**
+  one pull request for each addition, title-cased, in alphabetical order in its
+  category, saying why it belongs. AI-assisted contributions are welcome. Its
+  README comes in four languages, kept in step.
+- **[`serhii-londar/open-source-mac-os-apps`](https://github.com/serhii-londar/open-source-mac-os-apps/blob/master/CONTRIBUTING.md):**
+  add to `applications.json`, not `README.md`, sorted by `title`, with a
+  description that ends in a period. It wants a recent commit, a clear English
+  README and a license, and its
+  [pull request checklist](https://github.com/serhii-londar/open-source-mac-os-apps/blob/master/PULL_REQUEST_TEMPLATE.md)
+  asks for five stars. No AI rule found.
+- **[`awesome-selfhosted/awesome-selfhosted`](https://github.com/awesome-selfhosted/awesome-selfhosted-data/blob/master/CONTRIBUTING.md)**
+  (submit to `awesome-selfhosted-data`): free software that is maintained, has
+  working install instructions, and was first released more than four months
+  ago. Machine-generated contributions get a ban, and its `CONTRIBUTING.md`
+  tells agents to write neither the entry nor the pull request.
+- **[`rust-unofficial/awesome-rust`](https://github.com/rust-unofficial/awesome-rust/blob/main/CONTRIBUTING.md):**
+  at least 50 stars or 2,000 crates.io downloads, in its entry format, sorted
+  alphabetically. No AI rule found.
+- **[`0PandaDEV/awesome-windows`](https://github.com/0PandaDEV/awesome-windows/blob/main/CONTRIBUTING.md):**
+  at least 50 stars, and either 30 days old or committed to in the last 30.
+  AI-written issues and pull requests are closed, and what it calls
+  `vibecoded slop` is rejected. Its
+  [`AGENTS.md`](https://github.com/0PandaDEV/awesome-windows/blob/main/AGENTS.md)
+  tells agents to prepare nothing, so the operator does it all.
 
 ## Gathering information
 
