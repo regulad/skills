@@ -204,6 +204,35 @@ Hackaday.
 In an entry, its subtask is titled `Tip: <place>`, not `Post: <place>`, and its
 notes say what the tip needs.
 
+### Hackaday
+
+As Parker determined, a Hackaday tip follows these rules. Sources: their
+[tip page](https://hackaday.com/submit-a-tip/),
+[advice to tipsters](https://hackaday.com/2021/04/27/how-best-to-get-your-project-on-hackaday/)
+and [AI editorial](https://hackaday.com/2026/08/29/same-as-it-ever-was/),
+checked December 29, 2026.
+
+- **Scope:** tip a project only when it has something non-obvious to tell,
+  such as a hardware build, a reverse-engineered behavior, or a stunt on an
+  unlikely platform. A tool that only does its job isn't enough, however
+  useful. A small project qualifies when the tip leads with what it
+  uncovered.
+- **The tip:** email it to `tips@hackaday.com`. An agent drafts it in a quote
+  block and sends it, photo attached, once Parker approves. Give a descriptive
+  subject, link a public page that says what the project is, why it exists and
+  how it works, lead with what their readers would find interesting, keep it
+  short, and write no press release. `regulad-llm-usage` has the golden
+  example.
+- **Photo:** a project that is code needs none, as their writers can make an
+  image from logos. Attach one when there's something physical to show. Only a
+  real photograph, never generated imagery.
+- **Aspect and crop:** 16:9, at least 800x450, and 1920x1080 or more where the
+  original allows. Center the subject, so that a square crop keeps it.
+- **Before a photo goes out:** strip its metadata, location above all. Look
+  over the frame for portraits and faces, screens, names, serial numbers and
+  addresses, and crop them out. Crop, rotate and adjust exposure, but make no
+  generative edit.
+
 ## Non-locations
 
 As Parker determined, these are not worth the effort. Never propose one or add

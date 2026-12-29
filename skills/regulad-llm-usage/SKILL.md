@@ -227,6 +227,31 @@ conflict with them ([Other organizations' projects](#other-organizations-project
 
   https://github.com/regulad/lime
   ```
+- **A tip to a publication,** by email, has a descriptive subject, leads with
+  what the project uncovered rather than with the tool, and keeps one limit.
+  The golden example, `lime`'s tip to Hackaday, as Parker determined. The
+  sentence on why Parker cares is again Parker's own:
+
+  ```text
+  Subject: Unlocking FileVault over SSH before macOS boots, automatically from a Linux box
+
+  Hi,
+
+  Since macOS 26, an Apple silicon Mac with Remote Login on waits after a restart at a pre-boot stage, where a small SSH server takes a password and unlocks FileVault. It has some odd habits:
+
+  - The Mac's usual host keys are copied to the Preboot volume, which FileVault doesn't encrypt, so you can tell which Mac you're talking to before it's unlocked.
+  - "System successfully unlocked." arrives in the middle of logging in, sent by PAM, and the Mac restarts into macOS without ever giving you a shell.
+  - Give the unlock account /usr/bin/false as its shell and a booted Mac turns it away as expired.
+
+  I built lime on this. It's a Linux daemon that watches mDNS for a Mac waiting there, checks its host key, and sends the password, so a headless Mac comes back on its own after a power cut. Not being able to auto-unlock with a TPM-bound key was one of my main sources of friction running headless Macs.
+
+  https://github.com/regulad/lime
+
+  The photo is my headless Mac in its rack. So far I've only tested lime on one real Mac, an M1 MacBook Air.
+
+  Thanks,
+  Parker
+  ```
 
 ## LLM use in the README
 
