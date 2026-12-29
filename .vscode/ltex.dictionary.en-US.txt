@@ -4,6 +4,7 @@ handback
 Jupytext
 libsodium
 MacAdmins
+OpenTofu
 PipeWire
 PyNaCl
 Qwen
@@ -12,5 +13,6 @@ Tokio
 Vencord
 vMix
 WinForms
+WinGet
 WinRT
 Zig

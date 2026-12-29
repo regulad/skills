@@ -108,16 +108,65 @@ Five of them had these rules, checked December 28, 2026:
   [`AGENTS.md`](https://github.com/0PandaDEV/awesome-windows/blob/main/AGENTS.md)
   tells agents to prepare nothing, so the operator does it all.
 
+## Depots
+
+A **depot** is a public repository that a package manager, store, or container
+runtime gets packages, apps, or images from. Depots are kept apart from the
+places the queue posts to.
+
+As the operator sees it, publishing a project to a reputable depot is a full and
+total endorsement of it, and takes responsibility, in advance, for the
+first-order effects of what's published. So don't propose or suggest submitting
+a project to one unless the package has merchantability and the operator
+understands the project and its inner workings completely, well enough to
+maintain it without an LLM. Only the operator can say so: don't infer it from
+their commits, reviews, or approvals.
+
+The operator's own depots, with their own changes, such as their Scoop bucket,
+WinGet source and Homebrew tap, are more acceptable places for
+experimentation. So are their GitHub releases.
+
+A language's depot fits a library that others would depend on, or a tool that
+people would install with that language's package manager.
+
+- **Python, PyPI:** name squatting, empty projects included, gets a project
+  removed ([PEP 541](https://peps.python.org/pep-0541/), checked December 28,
+  2026).
+- **Rust, crates.io:** publishing is generally permanent
+  ([The Cargo Book](https://doc.rust-lang.org/cargo/reference/publishing.html),
+  checked December 28, 2026).
+- **JavaScript and TypeScript, npm:** a published version can't change, and
+  unpublishing is restricted after 72 hours
+  ([unpublish policy](https://docs.npmjs.com/policies/unpublish), checked
+  December 28, 2026).
+- **.NET, NuGet:** a package can be unlisted, but not permanently deleted
+  ([deleting packages](https://learn.microsoft.com/en-us/nuget/nuget-org/policies/deleting-packages),
+  checked December 28, 2026).
+- **Java and Kotlin, Maven Central:** a released component can't be altered
+  ([FAQ](https://central.sonatype.org/faq/can-i-change-a-component/), checked
+  December 28, 2026).
+- **Go:** has no depot to submit to, since pkg.go.dev picks up a public module
+  from the module proxy ([pkg.go.dev](https://pkg.go.dev/about), checked
+  December 28, 2026).
+
+The same bar covers the depots of operating systems, apps, and images:
+`winget-pkgs`, Flathub, Scoop's public buckets such as Nonportable, Homebrew's
+core and cask taps, the Nextcloud App Store, Docker Hub, the Terraform and
+OpenTofu registries, Canister, and Havoc. The rules of those in the queue are
+on its entries.
+
+In an entry, a depot's subtask is titled `Depot: <name>`, not `Post: <place>`.
+
 ## Gathering information
 
 - **Candidates:** GraphQL's
   `viewer.repositories(privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER)`,
   25 to a page (100, with release assets, answered HTTP 502). `latestRelease`
   is null for a repository with only pre-releases.
-- **Published** means a release, registry package, store listing or live site
+- **Published** means a release, depot package, store listing or live site
   exists. **Shared** means announced or listed somewhere besides the operator's
   GitHub, package sources and website.
-- **Registries:** PyPI's JSON API and the crates.io sparse index answer
+- **Name lookups:** PyPI's JSON API and the crates.io sparse index answer
   `HEAD`. `registry.terraform.io` answers it with 405, so use `GET`. Check a
   name that exists as a control.
 - **Signs of sharing:** `repos/<owner>/<repo>/traffic/popular/referrers` (the
@@ -131,7 +180,8 @@ Five of them had these rules, checked December 28, 2026:
   two-digit score. Its notes start `Priority score: NN/100`, then say where the
   project stands and link its repository. Set `PRIORITY` to
   `round(10 - score / 10)`, kept within 1 to 9.
-- One subtask per place, `Post: <place>`. Its notes hold a link and any catch,
+- One subtask per place other than a [depot](#depots), `Post: <place>`. Its
+  notes hold a link and any catch,
   such as a venue where the operator writes the post by hand.
 - One subtask `Prerequisites: <what is needed first>`, only if something is.
 - Projects combined into one task keep their subtasks apart:
