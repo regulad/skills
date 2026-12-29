@@ -64,6 +64,36 @@ and the disclosure a post carries. MacAdmins' published rules are the
 `README.md` of `macadminsdotorg/codeofconduct` and the Vendor Guidelines that
 it links.
 
+## Awesome
+
+As the operator decided, the only awesome lists the queue considers are those
+that [`sindresorhus/awesome`](https://github.com/sindresorhus/awesome) links
+to. Before you propose one, check that it's still linked there, under its
+current name or an old one that GitHub redirects, and read its contribution
+rules. Some lists forbid an agent to write any part of a submission. For those,
+explain the rules and check eligibility, and leave the writing to the operator.
+
+Five of them had these rules, checked December 28, 2026:
+
+- **`jaywcjlove/awesome-mac`:** one pull request for each addition, title-cased,
+  in alphabetical order in its category, saying why it belongs. AI-assisted
+  contributions are welcome. Its README comes in four languages, kept in step.
+- **`serhii-londar/open-source-mac-os-apps`:** add to `applications.json`, not
+  `README.md`, sorted by `title`, with a description that ends in a period. It
+  wants a recent commit, a clear English README and a license, and its pull
+  request checklist asks for five stars. No AI rule found.
+- **`awesome-selfhosted/awesome-selfhosted`** (submit to
+  `awesome-selfhosted-data`): free software that is maintained, has working
+  install instructions, and was first released more than four months ago.
+  Machine-generated contributions get a ban, and its `CONTRIBUTING.md` tells
+  agents to write neither the entry nor the pull request.
+- **`rust-unofficial/awesome-rust`:** at least 50 stars or 2,000 crates.io
+  downloads, in its entry format, sorted alphabetically. No AI rule found.
+- **`0PandaDEV/awesome-windows`:** at least 50 stars, and either 30 days old or
+  committed to in the last 30. AI-written issues and pull requests are closed,
+  and what it calls `vibecoded slop` is rejected. Its `AGENTS.md` tells agents to prepare
+  nothing, so the operator does it all.
+
 ## Gathering information
 
 - **Candidates:** GraphQL's
