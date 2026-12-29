@@ -23,7 +23,7 @@ wants it, as homelab pins `alock` in its `.claude/settings.json`.
 A tag is fine in two cases. Say which one applies, in a comment beside it:
 - **The ecosystem makes the tag immutable,** so a published version can't be
   moved or replaced. Examples are a GitHub release marked immutable, or a
-  registry that refuses to republish a version.
+  depot that refuses to republish a version.
 - **The reference deliberately follows a major version** rather than a
   precise one. For example:
   - a container image tag `:1` that auto-updates within its line;
@@ -52,9 +52,9 @@ the canonical example: SemVer-shaped versions without SemVer's guarantees.
   Where the format can't hold a comment, as with `package.json`, record it
   in the project's docs.
 
-Registry packages resolved through a lockfile with checksums are already
-pinned by their content: crates.io through `Cargo.lock`, PyPI through
-`poetry.lock` or `uv.lock`, Go modules through `go.sum`. Their version
+Packages resolved through a lockfile with checksums are already pinned by their
+content: those from crates.io through `Cargo.lock`, those from PyPI through
+`poetry.lock` or `uv.lock`, and Go modules through `go.sum`. Their version
 numbers are fine as they are.
 
 ## Data files and constants
