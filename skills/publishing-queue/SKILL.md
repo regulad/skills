@@ -178,6 +178,22 @@ Nothing is submitted without the operator's permission.
 
 In an entry, a depot's subtask is titled `Depot: <name>`, not `Post: <place>`.
 
+## Tips
+
+A **tip-based site** publishes what its own writers choose from what readers
+send in. As Parker determined, these are fine to include. The only one now is
+Hackaday.
+
+In an entry, its subtask is titled `Tip: <place>`, not `Post: <place>`, and its
+notes say what the tip needs.
+
+## Non-locations
+
+As Parker determined, these are not worth the effort. Never propose one or add
+it to an entry: Changelog News, PyCoder's Weekly, `selfh.st`, Console
+(`console.dev`), Terminal Trove, This Week in Rust, iDownloadBlog, and
+Terraform Weekly.
+
 ## Gathering information
 
 - **Candidates:** GraphQL's
@@ -201,12 +217,13 @@ In an entry, a depot's subtask is titled `Depot: <name>`, not `Post: <place>`.
   two-digit score. Its notes start `Priority score: NN/100`, then say where the
   project stands and link its repository. Set `PRIORITY` to
   `round(10 - score / 10)`, kept within 1 to 9.
-- One subtask per place other than a [depot](#depots), `Post: <place>`. Its
-  notes hold a link and any catch,
-  such as a venue where the operator writes the post by hand.
+- One subtask per place other than a [depot](#depots): `Tip: <place>` for a
+  [tip-based site](#tips), otherwise `Post: <place>`. Its notes hold a link and
+  any catch, such as a venue where the operator writes the post by hand.
 - One subtask `Prerequisites: <what is needed first>`, only if something is.
 - Projects combined into one task keep their subtasks apart:
-  `Post: <project>: <place>` and `Prerequisites: <project>: ...`.
+  `Post: <project>: <place>` (`Tip:` and `Depot:` likewise) and
+  `Prerequisites: <project>: ...`.
 
 ## Reading and writing tasks
 

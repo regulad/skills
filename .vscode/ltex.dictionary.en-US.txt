@@ -1,12 +1,15 @@
 beamdump
 ChronoTV
 GameBanana
+Hackaday
 handback
+iDownloadBlog
 Jupytext
 libsodium
 MacAdmins
 OpenTofu
 PipeWire
+PyCoder
 PyNaCl
 Qwen
 subreddits
