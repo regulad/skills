@@ -180,6 +180,9 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   ```
 
   Name your model as your system prompt states it.
+- **A terse post about a project whose README discloses LLM use carries no
+  disclosure,** as Parker determined, neither the footer nor that sentence,
+  unless the venue's rules require one.
 - **Where the template already asks for the disclosure,** the template's
   fields carry it, and the footer is left off. `regulad/.github`'s issue forms
   ask for it in `AI use disclosure`, which a draft of yours answers with
@@ -326,9 +329,10 @@ The ones known so far:
   Slack app, and training models, building datasets, or keeping archives with
   its content. The open
   [`#46`](https://github.com/macadminsdotorg/codeofconduct/pull/46) would
-  forbid posting or processing content through an LLM or AI agent. So draft a message as tersely as a person would
-  type it, with the sentence a messaging platform takes. Check #46 before
-  drafting, and if it has merged, tell the operator first.
+  forbid posting or processing content through an LLM or AI agent. So draft a
+  message as tersely as a person would type it, with the sentence a messaging
+  platform takes where one is due. Check #46 before drafting, and if it has
+  merged, tell the operator first.
 
 The list of known projects records how to work with a project, not bans.
 
