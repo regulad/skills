@@ -22,7 +22,7 @@ post anything public, or choose a version, use the `regulad-llm-usage` skill.
   instructions out of the repository. The operator's other rules still apply
   wherever the organization's rules don't conflict with them. Where one does,
   follow the organization's rule and tell the operator which of their rules
-  gave way.
+  gave way, unless the operator has vetoed the organization's rule.
 - **In a fork,** keep the diff from upstream minimal, and commit no tooling
   files: pipelines, pre-commit hooks, AGENTS.md rules, editor settings.
   Writing them is fine while they stay untracked; list them in
