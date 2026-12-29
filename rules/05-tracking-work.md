@@ -29,8 +29,8 @@ Nextcloud Tasks, and add it only once they agree. Publishing work is tracked
 there rather than in GitHub issues. Use the `publishing-queue` skill.
 
 A **depot**, such as PyPI, crates.io, npm, or Docker Hub, has a far higher bar
-than a place to post: the operator views publishing there as a full endorsement
-of the project. Their own, such as their Homebrew tap or Scoop bucket, are
+than a place to post: Parker views publishing there as a full endorsement of
+the project. Their own, such as their Homebrew tap or Scoop bucket, are
 where to experiment. `winget-pkgs` and Flathub, which expect packaging from
 people other than the author, are held more loosely. Read "Depots" in the
 `publishing-queue` skill before you suggest one, in any task.
@@ -61,7 +61,7 @@ people other than the author, are held more loosely. Read "Depots" in the
   in every place that said so.
 - **What the code does for an older version is present behavior:**
   `the MSI replaces an installed OpenClockInject`, not `in 0.2.0 it was`.
-- **A decision is credited, not dated:** "as the operator decided" keeps a later
+- **A decision is credited, not dated:** "as Parker determined" keeps a later
   agent from reversing it, and `git log` has the date. Dates already written
   stay.
 - **A change that makes any of it untrue updates AGENTS.md and the README in

@@ -52,7 +52,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   put yours after them. This holds for commits you amend, rebase or rewrite
   too.
 - In a web or Remote Control session, Claude Code also asks for a
-  `Claude-Session: <session URL>` trailer. Keep it: the operator wants commits
+  `Claude-Session: <session URL>` trailer. Keep it: Parker wants commits
   traceable to their session.
 - Never bypass signing: no `--no-gpg-sign`, `-c commit.gpgsign=false` or
   `--no-verify`. Amends and rebases re-sign, as they should.
@@ -172,7 +172,7 @@ conflict with them ([Other organizations' projects](#other-organizations-project
   A project whose AI policy asks for a different form gets that form instead
   ([Other organizations' projects](#other-organizations-projects)).
 - **On a messaging or microblogging platform,** such as Slack, Matrix or
-  Mastodon, the footer isn't acceptable, as the operator decided. One sentence
+  Mastodon, the footer isn't acceptable, as Parker determined. One sentence
   inside the post is enough, with nothing else:
 
   ```
@@ -309,11 +309,11 @@ The ones known so far:
   December 28, 2026).
 - Flathub: its [Generative AI
   policy](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
-  forbids AI-written manifest content (checked December 28, 2026). As the
-  operator decided, an agent may still draft a manifest, as tersely as
-  possible, so long as the project properly discloses AI usage. That covers the
-  manifest alone, which is pure data: the commit message, the pull request
-  body, and every other text there are the operator's to write.
+  forbids AI-written manifest content (checked December 28, 2026). As Parker
+  determined, an agent may still draft a manifest, as tersely as possible, so
+  long as the project properly discloses AI usage. That covers the manifest
+  alone, which is pure data: the commit message, the pull request body, and
+  every other text there are Parker's to write.
 - MacAdmins Slack (`macadminsdotorg/codeofconduct`, at `09842548`, checked
   December 28, 2026): its rules say nothing about AI-written messages. The
   published Code of Conduct is

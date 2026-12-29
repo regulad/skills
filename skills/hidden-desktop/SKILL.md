@@ -14,8 +14,8 @@ description: >-
 
 A GUI program an agent starts for a test, a measurement, or other automation
 runs on a Win32 desktop of its own, which nothing ever shows, so that it
-doesn't cover the operator's screen while they work. The operator asked for
-this on 2026-12-09, after vMix took over their screen during the interposer's
+doesn't cover the operator's screen while they work. Parker asked for this on
+2026-12-09, after vMix took over their screen during the interposer's
 measurements, where it was worked out (`test/measure/hidden-desktop.ps1`,
 `start-vmix.ps1`, `stop-vmix.ps1` and `ui/window.ps1` in the interposer's
 repository).
@@ -44,7 +44,7 @@ below. This skill uses a desktop object.
 Out of sight isn't out of earshot: a program on a hidden desktop plays through
 the operator's speakers like any other, and so does a headless browser. So a
 run that can make sound plays it into **beamdump**, a sink that plays nowhere,
-as the operator decided. On 2026-12-26 an agent's browser tests played a test
+as Parker determined. On 2026-12-26 an agent's browser tests played a test
 tone over the operator's work.
 
 - **On Windows** it's the speaker `Speakers (beamdump)`, from

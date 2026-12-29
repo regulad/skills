@@ -14,7 +14,7 @@
   don't say which rooms are DMs, so check a room's members before reading it,
   always give `matrix_search_messages` a `room_id`, and if in doubt, don't
   read the room.
-- **Read the MacAdmins Slack through Matrix.** As the operator decided, on the
+- **Read the MacAdmins Slack through Matrix.** As Parker determined, on the
   same footing as Reddit through Codex, an agent may read its public channels
   in the operator's bridged rooms, as far as a task needs. Copy nothing from it
   into files, notes, or issues. Its community's rules are in
@@ -28,7 +28,7 @@
   runs out of sight,** on a Win32 desktop of its own that nothing shows: one
   for a test, a measurement, or other automation, driven through its API, its
   files or its outputs rather than its window. The `hidden-desktop` skill says
-  how. The operator asked for this after vMix covered their screen during a
+  how. Parker asked for this after vMix covered their screen during a
   measurement (2026-12-09).
 - **Whatever starts a program out of sight always releases everything it took
   when it fails,** at any step, and when it's interrupted: the program and

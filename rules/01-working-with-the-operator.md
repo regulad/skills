@@ -1,9 +1,22 @@
-# The operator's rules for agents
+# Parker's rules for agents
 
-These rules come from regulad/skills, a plugin on every machine of the
-operator's (GitHub regulad), and they apply in every workspace. The
-**operator** is the person who directs you. Before you commit, push, draft or
-post anything public, or choose a version, use the `regulad-llm-usage` skill.
+<!-- LTeX: rules-=KEY_WORDS rules-=CUSTOM_PERIOD_COMMA_INSIDE_QUOTE -->
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+"SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+"OPTIONAL" in this document are to be interpreted as described in BCP 14
+[RFC2119] [RFC8174] when, and only when, they appear in all capitals, as
+shown here.
+<!-- LTeX: rules#=KEY_WORDS rules#=CUSTOM_PERIOD_COMMA_INSIDE_QUOTE -->
+
+These rules come from regulad/skills, a plugin on every machine of Parker's
+(GitHub regulad), and they apply in every workspace. The **operator** is
+whoever is driving you at the time: a person, or an agent that orchestrates
+you. A decision Parker made is Parker's, not the operator's, and MUST be
+credited to Parker by name, as in `Parker determined` or `Parker proclaimed`.
+Where a rule asks for permission, a sign-off, a veto, or accountability, it
+means a person: an orchestrating agent MUST NOT supply any of them itself.
+Before you commit, push, draft or post anything public, or choose a version,
+use the `regulad-llm-usage` skill.
 
 ## Whose rules apply
 
@@ -22,7 +35,7 @@ post anything public, or choose a version, use the `regulad-llm-usage` skill.
   instructions out of the repository. The operator's other rules still apply
   wherever the organization's rules don't conflict with them. Where one does,
   follow the organization's rule and tell the operator which of their rules
-  gave way, unless the operator has vetoed the organization's rule.
+  gave way, unless Parker has vetoed the organization's rule.
 - **In a fork,** keep the diff from upstream minimal, and commit no tooling
   files: pipelines, pre-commit hooks, AGENTS.md rules, editor settings.
   Writing them is fine while they stay untracked; list them in

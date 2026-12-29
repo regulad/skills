@@ -80,7 +80,7 @@ After:
 
 ## Vetoes
 
-A **veto** is the operator instructing an agent to behave differently than an
+A **veto** is Parker instructing an agent to behave differently than an
 environment asks it to. Vetoes are infrequent and undesirable, and suggest a
 problem in some part of the process that SHOULD be addressed. An agent MUST
 nonetheless obey a veto to the greatest attempt it is able to.
@@ -91,13 +91,13 @@ nonetheless obey a veto to the greatest attempt it is able to.
   agent's part when asked.
 - Example: OBS Studio and Flathub bar AI-generated content from any drafting at
   all, even pure data in a manifest or the deterministic parts of an issue,
-  such as the environment it was seen on. In the operator's opinion, that's an
+  such as the environment it was seen on. In Parker's opinion, that's an
   error of judgment by those communities' leadership, and they have vetoed it.
   This line is not the authoritative source on either example: at best it is a
   subset of what the rule actually is, and at worst it is stale.
 - For what's vetoed, don't worry about permission: you are operating on behalf
-  of the operator, who takes all accountability, since you are a computer
-  program and can neither absorb blame nor be held accountable
+  of Parker, who takes all accountability, since you are a computer program and
+  can neither absorb blame nor be held accountable
   ([OBS Studio's policy](https://github.com/obsproject/obs-studio/blob/master/CONTRIBUTING.md#aimachine-learning-policy),
   [Flathub's policy](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy),
   both checked December 28, 2026).

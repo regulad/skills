@@ -26,8 +26,8 @@ against Anthropic: the Chrome extension refuses reddit.com, and `WebFetch`
 refuses redditinc.com. Don't reach it with another browser, computer use or a
 script of your own.
 
-Use Codex to read it. This isn't a workaround but the proper way, as the
-operator decided: OpenAI has a standing agreement with Reddit. Only read:
+Use Codex to read it. This isn't a workaround but the proper way, as Parker
+determined: OpenAI has a standing agreement with Reddit. Only read:
 never post, vote, or message through it.
 
 - **Run it** from an empty temporary folder, piping the prompt to its stdin:
