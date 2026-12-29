@@ -212,6 +212,21 @@ conflict with them ([Other organizations' projects](#other-organizations-project
 
   I'd like to hear how it does on your Macs.
   ```
+- **A LinkedIn post** reaches people outside the trade, so it's shorter and
+  plainer. It opens with why Parker built the thing, in Parker's own words,
+  says how it works in a few sentences, drops the version requirements, keeps
+  one limit, and ends with the link. The golden example, `lime`'s, as Parker
+  determined:
+
+  ```text
+  One of the main sources of friction I encountered operating headless Macs: they can't auto-unlock with a TPM-bound key. After a power cut or a kernel panic, an encrypted Mac just sits there until someone walks over and types a password.
+
+  So I released lime. Since macOS 26, an Apple silicon Mac with Remote Login on can be unlocked over SSH after a restart, and lime does that for you. A Linux box on the same network spots the waiting Mac, checks that it's really yours, and sends the password.
+
+  It's written in Rust, free and open source. I've only tested it on one Mac so far, so I'd like to hear how it goes on others.
+
+  https://github.com/regulad/lime
+  ```
 
 ## LLM use in the README
 

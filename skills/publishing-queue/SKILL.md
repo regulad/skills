@@ -77,6 +77,18 @@ and the
 [Vendor Guidelines](https://github.com/macadminsdotorg/codeofconduct/blob/master/Vendor_Guidelines.md)
 that it links (checked December 28, 2026).
 
+## Posting to LinkedIn
+
+As Parker determined, LinkedIn is a place to post, and an entry's subtask for
+it is `Post: LinkedIn`. Draft the post in a quote block; it goes out only as
+the operator approves it, and never through a browser: LinkedIn's
+[User Agreement](https://www.linkedin.com/legal/user-agreement) bars
+unauthorized automated posting (checked December 29, 2026). Its
+[help page on AI](https://www.linkedin.com/help/linkedin/answer/a1481496)
+recommends, without requiring, saying when AI was relied on heavily (checked
+December 29, 2026, through a search engine's summary). `regulad-llm-usage` has
+the golden example of a post.
+
 ## Awesome
 
 As Parker determined, the only awesome lists the queue considers are those
