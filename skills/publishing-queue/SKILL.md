@@ -38,6 +38,11 @@ and
 (checked December 26, 2026).
 <!-- LTeX: rules#=MANY_NN -->
 
+As Parker determined, **leave out a venue whose rules may shut the project
+out,** not only one that bans it outright, such as one that may remove mostly
+AI-written work, or that generally disallows self-promotion without a
+moderator's approval.
+
 ## Posting to Reddit
 
 An agent drafts, and the operator posts. Draft the post in a quote block, and
@@ -224,6 +229,8 @@ Terraform Weekly.
 - Projects combined into one task keep their subtasks apart:
   `Post: <project>: <place>` (`Tip:` and `Depot:` likewise) and
   `Prerequisites: <project>: ...`.
+- As Parker determined, **remove an entry that has no `Post:`, `Tip:` or
+  `Depot:` subtask left.**
 
 ## Reading and writing tasks
 
