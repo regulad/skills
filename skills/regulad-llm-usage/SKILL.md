@@ -311,7 +311,9 @@ The ones known so far:
   policy](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
   forbids AI-written manifest content (checked December 28, 2026). As the
   operator decided, an agent may still draft a manifest, as tersely as
-  possible, so long as the project properly discloses AI usage.
+  possible, so long as the project properly discloses AI usage. That covers the
+  manifest alone, which is pure data: the commit message, the pull request
+  body, and every other text there are the operator's to write.
 - MacAdmins Slack (`macadminsdotorg/codeofconduct`, at `09842548`, checked
   December 28, 2026): its rules say nothing about AI-written messages. The
   published Code of Conduct is

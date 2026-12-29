@@ -28,12 +28,12 @@ adding it to the publishing queue, the `Publishing` list in the operator's
 Nextcloud Tasks, and add it only once they agree. Publishing work is tracked
 there rather than in GitHub issues. Use the `publishing-queue` skill.
 
-A **depot**, a public repository of packages, apps, or images such as PyPI,
-crates.io, npm, `winget-pkgs`, Flathub, or Docker Hub, has a far higher bar than
-a place to post: the operator views publishing there as a full endorsement of
-the project. Their own, such as their Homebrew tap or Scoop bucket, are where
-to experiment. Read "Depots" in the `publishing-queue` skill before you suggest
-a depot, in any task.
+A **depot**, such as PyPI, crates.io, npm, or Docker Hub, has a far higher bar
+than a place to post: the operator views publishing there as a full endorsement
+of the project. Their own, such as their Homebrew tap or Scoop bucket, are
+where to experiment. `winget-pkgs` and Flathub, which expect packaging from
+people other than the author, are held more loosely. Read "Depots" in the
+`publishing-queue` skill before you suggest one, in any task.
 
 ## A project's plans and history
 

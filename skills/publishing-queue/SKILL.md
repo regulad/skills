@@ -110,9 +110,9 @@ Five of them had these rules, checked December 28, 2026:
 
 ## Depots
 
-A **depot** is a public repository that a package manager, store, or container
-runtime gets packages, apps, or images from. Depots are kept apart from the
-places the queue posts to.
+A **depot** is a public repository of packages, apps, images, or mods that
+people install or download from. Depots are kept apart from the places the
+queue posts to.
 
 As the operator sees it, publishing a project to a reputable depot is a full and
 total endorsement of it, and takes responsibility, in advance, for the
@@ -149,11 +149,32 @@ people would install with that language's package manager.
   from the module proxy ([pkg.go.dev](https://pkg.go.dev/about), checked
   December 28, 2026).
 
-The same bar covers the depots of operating systems, apps, and images:
-`winget-pkgs`, Flathub, Scoop's public buckets such as Nonportable, Homebrew's
-core and cask taps, the Nextcloud App Store, Docker Hub, the Terraform and
-OpenTofu registries, Canister, and Havoc. The rules of those in the queue are
-on its entries.
+The same bar covers the depots of operating systems, apps, images, and game
+mods: `winget-pkgs`, Flathub, Scoop's public buckets such as Nonportable,
+Homebrew's core and cask taps, the Nextcloud App Store, Docker Hub, the
+Terraform and OpenTofu registries, Canister, Havoc, Nexus Mods, and
+GameBanana. The rules of those in the queue are on its entries.
+
+**`winget-pkgs` and Flathub are special cases.** Both accept, and expect,
+packaging from people other than a program's author, so a submission there
+doesn't vouch for the program as its author would, and the bar above applies
+more loosely. An agent may propose one without the operator having that
+complete understanding:
+
+- **`winget-pkgs`:** consider each new or corrected manifest for submission,
+  other people's programs above all. Check existing packages and pull requests
+  first, don't submit a pre-release, and track what's outstanding in
+  [`winget-regulad#2`](https://github.com/regulad/winget-regulad/issues/2).
+- **Flathub:** an agent may draft a manifest, tersely, for a project that
+  discloses its AI use, keeping its trailer on the commit. As the operator
+  decided, a manifest is pure data, so this holds despite Flathub's
+  [policy](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
+  on AI-written manifests (checked December 28, 2026). The operator writes the
+  commit message, the pull request body, and every other text there. One of the
+  operator's own OBS plugins that `regulad/flatpak-regulad` serves gets an
+  issue on its repository about submitting it.
+
+Nothing is submitted without the operator's permission.
 
 In an entry, a depot's subtask is titled `Depot: <name>`, not `Post: <place>`.
 
