@@ -75,6 +75,22 @@ numbers are fine as they are.
   service issues (a GitHub token, a provider's API key) gets no comment:
   there's nothing of ours to record.
 
+## Citing outside sources
+
+- **A statement taken from an outside source, and written as fact, carries a
+  link to that source and the date it was fetched,** wherever it's written: a
+  reply, a document, a task's notes, a skill, a history note. An outside source
+  is anything beyond the work at hand, such as a web page, another project's
+  file, a vendor's policy or a chat message.
+- **Link to the place that says it:** the file rather than the repository, a
+  message link for a chat message, and the page itself where a community keeps
+  its rules somewhere else.
+- **Write the date as `checked December 28, 2026`.** It's the day the source
+  was fetched. A fact carried over from earlier work keeps that day: don't
+  restamp it without reading the source again.
+- **Say so where the source wasn't read directly,** as with a search engine's
+  summary of a page that refuses automated fetches.
+
 ## Secrets in a session's output
 
 - **Never print a secret.** Read or decrypt one only where nothing echoes
