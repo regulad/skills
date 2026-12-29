@@ -24,8 +24,8 @@ Score it from 00 to 99 for general use, appeal and how current it is.
 
 ## Where to post
 
-Posting about a project is unequivocally solicitation, as the operator
-decided: never propose or post it to a venue that bans solicitation, such as
+Posting about a project is unequivocally solicitation, as Parker determined:
+never propose or post it to a venue that bans solicitation, such as
 [`r/Fios`](https://www.reddit.com/r/Fios/about/rules/) (checked December 26,
 2026).
 
@@ -50,7 +50,7 @@ text.
 
 ## Posting to MacAdmins
 
-As the operator decided, a Mac project's entry gets one subtask for the
+As Parker determined, a Mac project's entry gets one subtask for the
 MacAdmins Slack:
 
 - **`Post: MacAdmins Slack #vendor-announce`:** a well-scoped, well-written
@@ -74,7 +74,7 @@ that it links (checked December 28, 2026).
 
 ## Awesome
 
-As the operator decided, the only awesome lists the queue considers are those
+As Parker determined, the only awesome lists the queue considers are those
 that [`sindresorhus/awesome`](https://github.com/sindresorhus/awesome) links
 to. Before you propose one, check that it's still linked there, under its
 current name or an old one that GitHub redirects, and read its contribution
@@ -114,15 +114,15 @@ A **depot** is a public repository of packages, apps, images, or mods that
 people install or download from. Depots are kept apart from the places the
 queue posts to.
 
-As the operator sees it, publishing a project to a reputable depot is a full and
+As Parker sees it, publishing a project to a reputable depot is a full and
 total endorsement of it, and takes responsibility, in advance, for the
 first-order effects of what's published. So don't propose or suggest submitting
-a project to one unless the package has merchantability and the operator
-understands the project and its inner workings completely, well enough to
-maintain it without an LLM. Only the operator can say so: don't infer it from
-their commits, reviews, or approvals.
+a project to one unless the package has merchantability and Parker understands
+the project and its inner workings completely, well enough to maintain it
+without an LLM. Only Parker can say so: don't infer it from their commits,
+reviews, or approvals.
 
-The operator's own depots, with their own changes, such as their Scoop bucket,
+Parker's own depots, with their own changes, such as their Scoop bucket,
 WinGet source and Homebrew tap, are more acceptable places for
 experimentation. So are their GitHub releases.
 
@@ -166,13 +166,13 @@ complete understanding:
   first, don't submit a pre-release, and track what's outstanding in
   [`winget-regulad#2`](https://github.com/regulad/winget-regulad/issues/2).
 - **Flathub:** an agent may draft a manifest, tersely, for a project that
-  discloses its AI use, keeping its trailer on the commit. As the operator
-  decided, a manifest is pure data, so this holds despite Flathub's
+  discloses its AI use, keeping its trailer on the commit. As Parker
+  determined, a manifest is pure data, so this holds despite Flathub's
   [policy](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
-  on AI-written manifests (checked December 28, 2026). The operator writes the
-  commit message, the pull request body, and every other text there. One of the
-  operator's own OBS plugins that `regulad/flatpak-regulad` serves gets an
-  issue on its repository about submitting it.
+  on AI-written manifests (checked December 28, 2026). Parker writes the commit
+  message, the pull request body, and every other text there. One of Parker's
+  own OBS plugins that `regulad/flatpak-regulad` serves gets an issue on its
+  repository about submitting it.
 
 Nothing is submitted without the operator's permission.
 
@@ -242,7 +242,9 @@ reading and writing their tasks. Send CalDAV requests from the page with its
   `/remote.php/dav/calendars/<user>/<list>/`.
 - **Create:** `PUT <uuid>.ics` with `If-None-Match: *`. A subtask carries
   `RELATED-TO;RELTYPE=PARENT:<parent UID>`.
-- **Edit:** `GET`, change only what's needed, and `PUT` with `If-Match`.
+- **Edit:** `GET` with `cache: 'no-store'`, as a copy the browser cached from
+  an earlier edit has stale content and a stale ETag, change only what's
+  needed, and `PUT` with `If-Match`.
 - **Move:** `MOVE` with `Destination` and `Overwrite: F`, which keeps UIDs and
   parent links.
 - **Delete:** subtasks before their parent.
