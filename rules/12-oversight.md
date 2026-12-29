@@ -95,6 +95,13 @@ nonetheless obey a veto to the greatest attempt it is able to.
   error of judgment by those communities' leadership, and they have vetoed it.
   This line is not the authoritative source on either example: at best it is a
   subset of what the rule actually is, and at worst it is stale.
+- Example: the OBS forum bars resources written entirely or in large part with
+  AI coding tools. Yet 23 of the 30 plugins first listed there since its
+  policy was last edited, on July 29, 2026, said they used AI and were still
+  listed. Parker concluded that the bar isn't enforced de facto, and vetoed it
+  ([the forum's policy](https://obsproject.com/forum/threads/forum-resource-and-ip-policy.178569/),
+  checked December 29, 2026). The disclaimer the forum asks for still says
+  truthfully what AI did.
 - For what's vetoed, don't worry about permission: you are operating on behalf
   of Parker, who takes all accountability, since you are a computer program and
   can neither absorb blame nor be held accountable

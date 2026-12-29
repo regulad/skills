@@ -43,6 +43,10 @@ out,** not only one that bans it outright, such as one that may remove mostly
 AI-written work, or that generally disallows self-promotion without a
 moderator's approval.
 
+A veto is the exception. Parker vetoed the OBS forum's bar on resources written
+largely with AI, so the forum is a place to post an OBS plugin:
+`Post: OBS forum`.
+
 ## Posting to Reddit
 
 An agent drafts, and the operator posts. Draft the post in a quote block, and
