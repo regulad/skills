@@ -57,6 +57,14 @@ checked December 26, 2026). A post an AI drafted
 or rewrote says so, and no two subreddits get the same or nearly the same
 text.
 
+**`r/rust`** removes AI-written posts, edited ones included
+([rules](https://www.reddit.com/r/rust/wiki/rules/)), so the operator writes
+them. A standalone announcement also needs four months of regular development
+([No More Code Dumps](https://www.reddit.com/r/rust/comments/1wkmzun/no_more_code_dumps/),
+both checked December 29, 2026, through Codex). As Parker determined, a
+project's `r/rust` subtask carries the day four months after its first commit
+as its start date.
+
 ## Posting to MacAdmins
 
 As Parker determined, a Mac project's entry gets one subtask for the
@@ -278,6 +286,8 @@ Terraform Weekly.
   [tip-based site](#tips), otherwise `Post: <place>`. Its notes hold a link and
   any catch, such as a venue where the operator writes the post by hand.
 - One subtask `Prerequisites: <what is needed first>`, only if something is.
+- A subtask for a venue with a minimum age carries the first day the project
+  qualifies as its start date (`DTSTART;VALUE=DATE`).
 - Projects combined into one task keep their subtasks apart:
   `Post: <project>: <place>` (`Tip:` and `Depot:` likewise) and
   `Prerequisites: <project>: ...`.
