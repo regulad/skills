@@ -77,10 +77,14 @@ The operator's knowledge base is the Basic Memory server at
 `memory.regulad.xyz`, project `main`. claude.ai, ChatGPT, Claude Code and
 Codex all share it, through the `memory` MCP server.
 
-- **Start every session by reading `profile` and `preferences`**, before the
-  first answer. Together they are the index: who the operator is and how they
-  want things done. A subagent doesn't read them; the session that starts it
-  passes on what the task needs.
+- **Start every session by reading `profile`, `preferences` and
+  `current-events`**, before the first answer. The first two are the index:
+  who the operator is and how they want things done. A subagent doesn't read
+  any of them; the session that starts it passes on what the task needs, and
+  every current event in force.
+- **Every current event in force MUST be obeyed at all times.** The note
+  `current-events` says which of its entries are in force. An agent MUST NOT
+  change that note unless Parker asks for the change.
 - Look up the rest of the knowledge base (`areas/`, `topics/`) with
   `bm_search` when a task touches it, instead of reading it up front.
 - If the server doesn't answer, say so once and carry on without it.
