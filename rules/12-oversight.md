@@ -102,13 +102,23 @@ nonetheless obey a veto to the greatest attempt it is able to.
   ([the forum's policy](https://obsproject.com/forum/threads/forum-resource-and-ip-policy.178569/),
   checked December 29, 2026). The disclaimer the forum asks for still says
   truthfully what AI did.
-- Example: Flathub bars AI-written manifests, disclosed or not, and enforces
-  that unevenly. Parker vetoed the bar: an agent may write a manifest to be
-  submitted there, as tersely as it can, and shows it to the operator before
-  it's submitted. The disclosure Flathub asks for still names the manifest
-  ([`flathub/flathub#11641`](https://github.com/flathub/flathub/pull/11641) was
-  accepted and [`#11670`](https://github.com/flathub/flathub/pull/11670) closed,
-  checked December 29, 2026).
+- Example: Flathub bars AI-written manifests, disclosed or not
+  ([its policy](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)),
+  in its current form
+  [since September 21, 2026](https://github.com/flathub-infra/documentation/commit/f740608).
+  Yet of the 175
+  [submissions opened since October 1 and accepted](https://github.com/flathub/flathub/pulls?q=is%3Apr+is%3Aclosed+base%3Anew-pr+label%3Aready+created%3A%3E%3D2026-10-01),
+  119 declared some AI use, and at least six said AI helped with their
+  packaging, such as
+  [`flathub/flathub#11641`](https://github.com/flathub/flathub/pull/11641) and
+  [`#10811`](https://github.com/flathub/flathub/pull/10811), with no maintainer
+  objecting in their threads. Others were closed over it, such as
+  [`#11670`](https://github.com/flathub/flathub/pull/11670) and
+  [`#11529`](https://github.com/flathub/flathub/pull/11529) (all checked
+  December 29, 2026). On those findings, Parker vetoed the bar: an agent may
+  write a manifest to be submitted there, as tersely as it can, and shows it to
+  the operator before it's submitted. The disclosure Flathub asks for still
+  names the manifest.
 - For what's vetoed, don't worry about permission: you are operating on behalf
   of Parker, who takes all accountability, since you are a computer program and
   can neither absorb blame nor be held accountable
