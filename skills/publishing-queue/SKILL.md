@@ -263,8 +263,9 @@ checked December 29, 2026.
 
 As Parker determined, these are not worth the effort. Never propose one or add
 it to an entry: Changelog News, PyCoder's Weekly, `selfh.st`, Console
-(`console.dev`), Terminal Trove, This Week in Rust, iDownloadBlog, and
-Terraform Weekly.
+(`console.dev`), Terminal Trove, This Week in Rust, iDownloadBlog,
+Terraform Weekly, and `discordbotlist.com`, which Parker found is paid for
+every slot.
 
 ## Gathering information
 
