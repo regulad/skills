@@ -43,6 +43,14 @@ out,** not only one that bans it outright, such as one that may remove mostly
 AI-written work, or that generally disallows self-promotion without a
 moderator's approval.
 
+As Parker determined, that leaves
+[`r/rust`](https://www.reddit.com/r/rust/wiki/rules/) out for a mostly
+AI-written project: its moderators may remove a submission that appears
+AI-generated, and a
+[moderator announcement](https://www.reddit.com/r/rust/comments/1qptoes/) says
+that work where AI obviously did all the heavy lifting doesn't belong there
+(checked December 30, 2026, through Codex).
+
 A veto is the exception. Parker vetoed the OBS forum's bar on resources written
 largely with AI, so the forum is a place to post an OBS plugin:
 `Post: OBS forum`.
