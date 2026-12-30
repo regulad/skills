@@ -186,14 +186,21 @@ complete understanding:
   other people's programs above all. Check existing packages and pull requests
   first, don't submit a pre-release, and track what's outstanding in
   [`winget-regulad#2`](https://github.com/regulad/winget-regulad/issues/2).
-- **Flathub:** an agent may draft a manifest, tersely, for a project that
-  discloses its AI use, keeping its trailer on the commit. As Parker
-  determined, a manifest is pure data, so this holds despite Flathub's
+- **Flathub:** as Parker determined, an agent may write a manifest to be
+  submitted there, despite Flathub's
   [policy](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
-  on AI-written manifests (checked December 28, 2026). Parker writes the commit
-  message, the pull request body, and every other text there. One of Parker's
-  own OBS plugins that `regulad/flatpak-regulad` serves gets an issue on its
-  repository about submitting it.
+  on AI-written manifests (checked December 29, 2026). It writes it as tersely
+  as it can, and shows it to the operator before it's submitted. The project
+  discloses its AI use, the commit keeps the agent's trailer, and the
+  submission's disclosure names the manifest. Parker writes the commit message,
+  the pull request body, and every other text there. One of Parker's own OBS
+  plugins that `regulad/flatpak-regulad` serves gets an issue on its repository
+  about submitting it.
+- **A project's age:** as Parker determined, submit a project to Flathub only
+  once it's 60 days old, counted from its first commit. Until then, its subtask
+  carries that day as its start date (`DTSTART;VALUE=DATE`).
+  [Flathub's checker](https://github.com/flathub-infra/flathub-submission-checker/blob/HEAD/flathub_submission_checker/constants.py)
+  flags a first commit under 50 days old (checked December 29, 2026).
 
 Nothing is submitted without the operator's permission.
 

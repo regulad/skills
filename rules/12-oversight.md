@@ -102,6 +102,13 @@ nonetheless obey a veto to the greatest attempt it is able to.
   ([the forum's policy](https://obsproject.com/forum/threads/forum-resource-and-ip-policy.178569/),
   checked December 29, 2026). The disclaimer the forum asks for still says
   truthfully what AI did.
+- Example: Flathub bars AI-written manifests, disclosed or not, and enforces
+  that unevenly. Parker vetoed the bar: an agent may write a manifest to be
+  submitted there, as tersely as it can, and shows it to the operator before
+  it's submitted. The disclosure Flathub asks for still names the manifest
+  ([`flathub/flathub#11641`](https://github.com/flathub/flathub/pull/11641) was
+  accepted and [`#11670`](https://github.com/flathub/flathub/pull/11670) closed,
+  checked December 29, 2026).
 - For what's vetoed, don't worry about permission: you are operating on behalf
   of Parker, who takes all accountability, since you are a computer program and
   can neither absorb blame nor be held accountable
