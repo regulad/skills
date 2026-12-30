@@ -119,6 +119,18 @@ nonetheless obey a veto to the greatest attempt it is able to.
   write a manifest to be submitted there, as tersely as it can, and shows it to
   the operator before it's submitted. The disclosure Flathub asks for still
   names the manifest.
+- Example: top.gg bars bots that distribute copyrighted downloads without a
+  license
+  ([its guidelines](https://support.top.gg/hc/en-us/articles/23146912808988-Discord-Bot-Guidelines)),
+  and discordbotlist's terms have submitters confirm that a bot infringes no
+  third-party rights ([its terms](https://discordbotlist.com/terms)). PepperCord
+  downloads from public websites, which technically breaks both. No enforcement
+  against downloader bots was found on either, and both list them (all checked
+  December 30, 2026). Parker vetoed the two bars for listing PepperCord's
+  primary instance. The veto reaches neither Discord's terms nor the source
+  sites'. For strict compliance with Discord's, PepperCord has a compliant mode,
+  `PEPPERCORD_COMPLIANT`, described in its `AGENTS.md`. discordbotlist's
+  confirmation is Parker's own to make.
 - For what's vetoed, don't worry about permission: you are operating on behalf
   of Parker, who takes all accountability, since you are a computer program and
   can neither absorb blame nor be held accountable

@@ -1,8 +1,10 @@
 beamdump
 ChronoTV
 denoising
+discordbotlist
 ETag
 GameBanana
+gg
 Hackaday
 handback
 iDownloadBlog
@@ -11,6 +13,7 @@ libsodium
 MacAdmins
 microforum
 OpenTofu
+PepperCord
 PipeWire
 PyCoder
 PyNaCl
