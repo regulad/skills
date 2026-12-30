@@ -75,6 +75,13 @@ MacAdmins Slack:
   it's for, and its link. Post it once and cross-post it nowhere, with no link
   to a giveaway, a survey, or anything else that collects personal data.
 
+As Parker determined, leave at least a week between any two posts in
+`#vendor-announce`, whatever their projects. The
+[Vendor Guidelines](https://github.com/macadminsdotorg/codeofconduct/blob/master/Vendor_Guidelines.md#3-the-vendor-announce-channel)
+set no interval, only that posting repeatedly can count as spam (checked
+December 29, 2026). A post that has to wait has the first day it can go out as
+its subtask's start date.
+
 A project that already has a blog post can also go in `#blog-posts`, as
 `Post: MacAdmins Slack #blog-posts`, with a line or two of context rather than
 a bare link. The operator won't write posts after the fact, so add no task to
